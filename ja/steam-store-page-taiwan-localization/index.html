@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="Steamストアページを台湾プレイヤーが読む繁体字に。簡体字だけでは届かない理由、4つのステップ、台湾用語の落とし穴8組、Steamworksの設定、料金と日程を日本語で解説。" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="HankLoc" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:title" content="Steamストアページ 台湾繁体字ローカライズ｜日本の開発者のための実践ガイド｜HankLoc" />
+<meta property="og:description" content="Steamストアページを台湾プレイヤーが読む繁体字に。簡体字だけでは届かない理由、4つのステップ、台湾用語の落とし穴8組、Steamworksの設定、料金と日程を日本語で解説。" />
+<meta property="og:url" content="https://locrank.com/ja/steam-store-page-taiwan-localization/" />
+<meta property="og:image" content="https://locrank.com/assets/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Steamストアページ 台湾繁体字ローカライズ｜日本の開発者のための実践ガイド｜HankLoc" />
+<meta name="twitter:description" content="Steamストアページを台湾プレイヤーが読む繁体字に。簡体字だけでは届かない理由、4つのステップ、台湾用語の落とし穴8組、Steamworksの設定、料金と日程を日本語で解説。" />
+<meta name="twitter:image" content="https://locrank.com/assets/og-cover.png" />
+<link rel="canonical" href="https://locrank.com/ja/steam-store-page-taiwan-localization/" />
+<title>Steamストアページ 台湾繁体字ローカライズ｜日本の開発者のための実践ガイド｜HankLoc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Steamストアページの台湾繁体字ローカライズ：日本の開発者のための実践ガイド","author":{"@type":"Person","name":"Hank Chen"},"datePublished":"2026-11-29","inLanguage":"ja","mainEntityOfPage":"https://locrank.com/ja/steam-store-page-taiwan-localization/"}
+</script>
+<style>
+  :root{--navy:#0F2A44;--navy-2:#16365A;--navy-deep:#0A1E33;--yellow:#FFC400;--yellow-dark:#E0AA00;--bg:#F6F7F9;--surface:#FFFFFF;--surface-2:#EEF2F6;--ink:#14232F;--muted:#5A6B7A;--line:#DCE3EA;--radius:14px;color-scheme:light}
+  @media (prefers-color-scheme: dark){:root{--bg:#0B1B2E;--surface:#12293F;--surface-2:#0F2A44;--ink:#F2F5F8;--muted:#A9BAC9;--line:#24405C;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans JP","Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  .nav{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;border-bottom:3px solid var(--yellow)}
+  .nav-inner{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px;max-width:1080px;margin:0 auto;padding-left:20px;padding-right:20px}
+  .brand{font-weight:900;font-size:1.08rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .brand .mark{background:var(--yellow);color:var(--navy);font-weight:900;padding:2px 9px;border-radius:6px;font-size:.95rem}
+  .nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  .nav-links a{text-decoration:none;font-size:.92rem;font-weight:500;color:#E7EEF5;padding:9px 12px;border-radius:8px}
+  .nav-links a:hover{background:var(--navy-2);color:#fff}
+  article{padding:44px 0 8px}
+  .tag{display:inline-block;background:rgba(255,196,0,.2);color:var(--yellow-dark);border:1px solid var(--yellow-dark);font-size:.82rem;font-weight:700;padding:4px 13px;border-radius:999px;margin-bottom:14px}
+  @media (prefers-color-scheme: dark){.tag{color:var(--yellow)}}
+  h1{font-size:1.9rem;line-height:1.35;font-weight:900;margin:0 0 10px}
+  .meta{color:var(--muted);font-size:.9rem;margin:0 0 28px}
+  h2{font-size:1.35rem;font-weight:900;margin:36px 0 12px}
+  h2 .bar{color:var(--yellow-dark)}
+  p{margin:0 0 16px}
+  table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:.95rem;background:var(--surface);border-radius:12px;overflow:hidden}
+  th,td{border:1px solid var(--line);padding:10px 14px;text-align:left}
+  th{background:var(--navy);color:#fff;font-weight:700}
+  td.tw{font-weight:700;color:var(--ink)}
+  .note{background:var(--surface-2);border-left:4px solid var(--yellow);border-radius:0 10px 10px 0;padding:14px 18px;margin:20px 0;font-size:.95rem;color:var(--muted)}
+  .note b{color:var(--ink)}
+  .cta{background:var(--navy);color:#fff;border-radius:16px;padding:28px;margin:36px 0}
+  .cta h3{margin:0 0 8px;font-size:1.15rem}
+  .cta h3 span{color:var(--yellow)}
+  .cta p{color:#C9D7E4;margin:0 0 18px;font-size:.95rem}
+  .cta .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 24px;border-radius:10px;font-weight:700;font-size:.98rem;text-decoration:none}
+  .btn-yellow{background:var(--yellow);color:var(--navy)}
+  .btn-outline{border:2px solid #7E97AE;color:#fff}
+  .author{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;gap:16px;align-items:start;margin-bottom:20px}
+  .avatar{width:56px;height:56px;border-radius:12px;background:var(--navy);color:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;flex-shrink:0}
+  .author h3{margin:0 0 2px;font-size:1.05rem}
+  .author p{margin:0;color:var(--muted);font-size:.92rem}
+  .back{margin-bottom:40px}
+  .back a{font-weight:700;color:var(--navy);text-decoration:none}
+  @media (prefers-color-scheme: dark){.back a{color:var(--yellow)}}
+  footer{background:var(--navy-deep);color:#9DB2C6;padding:28px 0 32px;font-size:.88rem;margin-top:40px}
+  footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+  footer b{color:#fff}
+  footer a{color:var(--yellow);text-decoration:none;font-weight:700}
+  @media (max-width:640px){h1{font-size:1.55rem}}
+</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zju3bk7mj0");
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KXDGRZBR4K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KXDGRZBR4K');
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" /></head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="https://locrank.com/ja/"><span class="mark">HankLoc</span>Hank Chen</a>
+    <nav class="nav-links" aria-label="メインメニュー">
+      <a href="https://locrank.com/ja/">ホーム</a>
+      <a href="https://locrank.com/ja/steam-store-tc-pack/">Steam パック</a>
+      <a href="https://locrank.com/ja/quote/">お見積もり</a>
+      <a href="mailto:hello@hankloc.com">無料トライアル</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<article>
+<span class="tag">ローカライズガイド</span>
+  <h1>Steamストアページの台湾繁体字ローカライズ：日本の開発者のための実践ガイド</h1>
+  <p class="meta">Hank Chen ・ 2026年11月29日 ・ 約6分で読めます</p>
+
+  <p>台湾は、日本のゲームにとって見逃せない市場です。人口は約2,300万人、日本のゲームやアニメへの関心は高く、Steam でも繁体字（台湾）に対応したタイトルが増えています。ところが、日本の開発者のストアページを見ると、英語だけ、あるいは簡体字だけで止まっているものが少なくありません。</p>
+  <p>この記事では、Steam ストアページを台湾繁体字に対応させる実践的な手順を、4つのステップで解説します。対象読者は、日本のインディー開発者と小規模チームです。結論を先に言えば、やる順番は「ストアページ→ゲーム内テキスト→Steamworks の設定」で、鍵になるのは「簡体字を変換する」のではなく「台湾の言葉で書き直す」ことです。</p>
+
+  <h2><span class="bar">▍</span>1. ストアページを先にやる</h2>
+  <p><b>ストアページが先です。ゲーム内テキストより先に、ストアページの繁体字版を作ります。</b>ストアページは「買うかどうか」を決める場所だからです。台湾のプレイヤーがストアページを開いたとき、そこに繁体字がなければ、ゲームの中身がどんなに良くても、まず「自分たちに向けたゲームではない」と判断されます。</p>
+  <p>対象になるのは、短い説明文、長い説明文（「このゲームについて」全文）、特徴の箇条書き、システム要件のコピーです。Steamworks の公式ドキュメントは、ストアページのローカライズとゲーム内のローカライズは別々にできると明記しています。どちらか一方だけでも可能で、両方そろえるのが理想です。また、同じドキュメントには「Steam favors products that are localized.（Steam はローカライズされた製品を優遇する）」と書かれています。</p>
+  <div class="note"><b>なぜストアページが先か：</b>Steam Next Fest 2027年2月版の申込締切は 2027年1月10日 23:59 PST（台北時間 2027年1月11日 15:59）です。申込条件の1つが「ストアページが公開済みであること」で、デモは後から提出できます。つまり、繁体字対応は申込の時点でストアページに載っていなければならず、活動が始まってからでは遅いのです。</div>
+
+  <h2><span class="bar">▍</span>2. ゲーム内テキストはその次</h2>
+  <p><b>ストアページができたら、次はゲーム内テキストです。</b>UI、字幕、シナリオが対象です。ストアページだけ繁体字で、ゲーム内が英語のまま、という組み合わせも技術的には可能ですが、プレイヤーのレビューで指摘されます。順番を間違えないことが大切です。</p>
+  <p>ただし、予算や納期が限られているなら、ストアページだけ先に繁体字化する判断もあり得ます。ストアページは「買うかどうか」を決める場所で、ゲーム内テキストは「買った後の体験」だからです。どちらか一方しかできないなら、まずストアページです。</p>
+
+  <h2><span class="bar">▍</span>3. 台湾用語——文字を変えるだけでは終わらない</h2>
+  <p><b>ここが一番の落とし穴です。</b>簡体字と繁体字の違いは、文字の形だけではありません。台湾のプレイヤーが日常で使う言葉は、大陸の言葉と違います。変換ツールは字形だけを変えるので、「視頻」「軟件」「質量」といった言葉は繁体字のまま残ります。台湾のプレイヤーから見れば、それだけで「このページは自分たちに向けて作られていない」と分かります。</p>
+  <table>
+    <tr><th>簡体字でよくある表記</th><th>台湾繁体字</th><th>意味</th></tr>
+    <tr><td class="tw">激活</td><td class="tw">啟用</td><td>有効化する</td></tr>
+    <tr><td class="tw">登錄</td><td class="tw">登入</td><td>ログイン</td></tr>
+    <tr><td class="tw">設置</td><td class="tw">設定</td><td>設定</td></tr>
+    <tr><td class="tw">默認</td><td class="tw">預設</td><td>デフォルト</td></tr>
+    <tr><td class="tw">視頻</td><td class="tw">影片</td><td>動画</td></tr>
+    <tr><td class="tw">軟件</td><td class="tw">軟體</td><td>ソフトウェア</td></tr>
+    <tr><td class="tw">質量</td><td class="tw">品質</td><td>品質</td></tr>
+    <tr><td class="tw">性價比</td><td class="tw">CP值</td><td>コストパフォーマンス</td></tr>
+  </table>
+  <p>用語の対照表は、サイトの<a href="https://locrank.com/glossary/">用語集</a>にもまとめています。チェックツールで拾えるのは一覧にある言葉だけで、全文のローカライズの代わりにはなりません。</p>
+  <div class="note"><b>具体例：</b>Metacritic 92点の話題作『Blue Prince』は、2026年11月21日時点で英語にしか対応しておらず、中国語すらありませんでした。一方、同じく話題の『33號遠征隊』と『シルクソング』は繁体字のインターフェースと字幕に対応済みです。台湾のプレイヤーは、繁体字対応を「特別な対応」ではなく「当たり前の対応」と見るようになっています。</div>
+
+  <h2><span class="bar">▍</span>4. Steamworks の設定——言語は tchinese（zh-TW）を選ぶ</h2>
+  <p><b>言語の選択を間違えないことが、最後の関門です。</b>Steamworks の対応言語一覧には、「Chinese (Traditional) 繁體中文」が API 言語コード tchinese（zh-TW）として明記されています。簡体字は schinese（zh-CN）で、別の枠です。繁体字の文章を簡体字の枠に入れると、台湾のプレイヤーの言語設定では表示されません。</p>
+  <p>タイトルも、Steamworks の「ローカライズ名」を設定します。公式ドキュメントによれば、ローカライズ名を設定すると、ストアページだけでなくライブラリでの表示もその名前になります。告知やアップデート文もローカライズできます。セールやアップデートのたびに英語だけの告知を出すと、繁体字対応の効果は半減します。</p>
+
+  <h2><span class="bar">▍</span>日程——ウィンターセールと Next Fest に間に合わせる</h2>
+  <p><b>締切から逆算すると、繁体字版の準備は「今」です。</b>ウィンターセールに間に合わせるなら、12月上旬までにストアページの繁体字版を仕上げておくのが安全です。</p>
+  <table>
+    <tr><th>イベント</th><th>日程</th><th>備考</th></tr>
+    <tr><td>Steam ウィンターセール</td><td>2026年12月17日〜2027年1月4日</td><td>太平洋時間 10:00 開始・終了。台北時間では 12月18日 02:00〜1月5日 02:00</td></tr>
+    <tr><td>Steam Awards 決選投票</td><td>2026年12月17日〜</td><td>ウィンターセールと同時開始</td></tr>
+    <tr><td>Steam Next Fest 申込締切</td><td>2027年1月10日 23:59 PST</td><td>台北時間 2027年1月11日 15:59。申込には公開済みストアページが必須</td></tr>
+    <tr><td>Steam Next Fest（2月版）</td><td>2027年2月22日〜3月1日</td><td>デモが遊べる期間</td></tr>
+  </table>
+  <p>セール期間中の割引には Steamworks のクールダウン規則があるため、割引の予定がある場合は早めに確認してください。</p>
+
+  <h2><span class="bar">▍</span>公開前チェックリスト</h2>
+  <table>
+    <tr><th>チェック項目</th><th>通過基準</th></tr>
+    <tr><td>短い説明文</td><td>台湾用語になっている（上記の対照表で確認）</td></tr>
+    <tr><td>長い説明文の第一段</td><td>最初の3行に大陸の言葉が残っていない</td></tr>
+    <tr><td>特徴の箇条書き</td><td>機能の説明が台湾の言い回しになっている</td></tr>
+    <tr><td>システム要件</td><td>数値とスペックは原文どおり、単位と用語だけ台湾式</td></tr>
+    <tr><td>タグとカテゴリ</td><td>台湾プレイヤーが検索する言葉に合っている</td></tr>
+    <tr><td>タイトルのローカライズ名</td><td>Steamworks で tchinese（zh-TW）の名前が設定済み</td></tr>
+    <tr><td>日付と価格の表記</td><td>台湾時間で書かれている。価格は NT$ 表記を確認</td></tr>
+  </table>
+
+  <div class="cta">
+    <h3>まず無料トライアルで、出来を確認してください<span>。</span></h3>
+    <p>ストアページのパックは US$149 固定（1,000語まで、48時間納品、修正1回付き）。ゲーム内テキストは US$0.08／語。ストアページは約150〜200語のセグメント、ゲーム内テキストは500語まで無料でお試しいただけます。英語版の実践ガイドはこちら：<a href="https://locrank.com/en/localize-game-taiwan-market/" style="color:#FFC400">How to Localize Your Game for the Taiwan Market</a>。</p>
+    <div class="btns">
+      <a class="btn btn-yellow" href="https://locrank.com/ja/steam-store-tc-pack/">Steam ストアページパックを見る →</a>
+      <a class="btn btn-outline" href="mailto:hello@hankloc.com">無料トライアルを申し込む</a>
+    </div>
+  </div>
+
+  <div class="author">
+    <div class="avatar" aria-hidden="true">H</div>
+    <div>
+      <h3>Hank Chen</h3>
+      <p>台湾在住のフリーランス・ローカライザー。英語 ↔ 台湾繁体字のゲーム・マーケティング分野を専門にしています。機械翻訳の出力そのままではなく、台湾の言葉で書き直すことを仕事にしています。</p>
+    </div>
+  </div>
+  <p class="back"><a href="https://locrank.com/ja/">← 台湾ローカライズサービスに戻る</a></p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Hank Chen</b> ・ 英語 ↔ 台湾繁体字 翻訳・ローカライズ</div>
+    <div>当サイトでは直接お支払いは受け付けていません。ご注文はすべて <a href="https://www.fiverr.com/chenhank372/writing-and-translation-expert" target="_blank" rel="noopener">Fiverr</a> 経由です。</div>
+  </div>
+<p class="fine">プライバシー：当サイトは匿名のトラフィック分析のため Google Analytics と Microsoft Clarity を使用しています。お問い合わせ：<a href="mailto:hello@hankloc.com">hello@hankloc.com</a></p>
+</footer>
+<script src="/assets/lang-switch.js" defer></script><script>
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(!a||typeof gtag!=='function')return;var href=a.getAttribute('href')||'';if(href.indexOf('gumroad.com')>-1){var m=href.match(/gumroad\.com\/l\/([^\/\?#]+)/);gtag('event','gumroad_click',{product_slug:m?m[1]:'store',link_url:href});}else if(href.indexOf('docs.google.com/forms')>-1){gtag('event','trial_form_click',{link_url:href});}});
+</script>
+</body>
+</html>
