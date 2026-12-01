@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="Tu página de Steam en el chino tradicional que los jugadores taiwaneses realmente leen. Por qué el chino simplificado no basta, 4 pasos, 8 trampas de vocabulario taiwanés, ajustes de Steamworks, precios y fechas — explicado en español." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="HankLoc" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:title" content="Localizar tu página de Steam en chino tradicional (Taiwán)｜Guía práctica para desarrolladores hispanohablantes｜HankLoc" />
+<meta property="og:description" content="Tu página de Steam en el chino tradicional que los jugadores taiwaneses realmente leen. Por qué el chino simplificado no basta, 4 pasos, 8 trampas de vocabulario taiwanés, ajustes de Steamworks, precios y fechas — explicado en español." />
+<meta property="og:url" content="https://locrank.com/es/steam-store-page-taiwan-localization/" />
+<meta property="og:image" content="https://locrank.com/assets/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Localizar tu página de Steam en chino tradicional (Taiwán)｜Guía práctica para desarrolladores hispanohablantes｜HankLoc" />
+<meta name="twitter:description" content="Tu página de Steam en el chino tradicional que los jugadores taiwaneses realmente leen. Por qué el chino simplificado no basta, 4 pasos, 8 trampas de vocabulario taiwanés, ajustes de Steamworks, precios y fechas — explicado en español." />
+<meta name="twitter:image" content="https://locrank.com/assets/og-cover.png" />
+<link rel="canonical" href="https://locrank.com/es/steam-store-page-taiwan-localization/" />
+<title>Localizar tu página de Steam en chino tradicional (Taiwán)｜Guía práctica para desarrolladores hispanohablantes｜HankLoc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Localizar tu página de Steam en chino tradicional (Taiwán): guía práctica para desarrolladores hispanohablantes","author":{"@type":"Person","name":"Hank Chen"},"datePublished":"2026-12-01","inLanguage":"es","mainEntityOfPage":"https://locrank.com/es/steam-store-page-taiwan-localization/"}
+</script>
+<style>
+  :root{--navy:#0F2A44;--navy-2:#16365A;--navy-deep:#0A1E33;--yellow:#FFC400;--yellow-dark:#E0AA00;--bg:#F6F7F9;--surface:#FFFFFF;--surface-2:#EEF2F6;--ink:#14232F;--muted:#5A6B7A;--line:#DCE3EA;--radius:14px;color-scheme:light}
+  @media (prefers-color-scheme: dark){:root{--bg:#0B1B2E;--surface:#12293F;--surface-2:#0F2A44;--ink:#F2F5F8;--muted:#A9BAC9;--line:#24405C;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Inter","Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  .nav{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;border-bottom:3px solid var(--yellow)}
+  .nav-inner{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px;max-width:1080px;margin:0 auto;padding-left:20px;padding-right:20px}
+  .brand{font-weight:900;font-size:1.08rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .brand .mark{background:var(--yellow);color:var(--navy);font-weight:900;padding:2px 9px;border-radius:6px;font-size:.95rem}
+  .nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  .nav-links a{text-decoration:none;font-size:.92rem;font-weight:500;color:#E7EEF5;padding:9px 12px;border-radius:8px}
+  .nav-links a:hover{background:var(--navy-2);color:#fff}
+  article{padding:44px 0 8px}
+  .tag{display:inline-block;background:rgba(255,196,0,.2);color:var(--yellow-dark);border:1px solid var(--yellow-dark);font-size:.82rem;font-weight:700;padding:4px 13px;border-radius:999px;margin-bottom:14px}
+  @media (prefers-color-scheme: dark){.tag{color:var(--yellow)}}
+  h1{font-size:1.9rem;line-height:1.35;font-weight:900;margin:0 0 10px}
+  .meta{color:var(--muted);font-size:.9rem;margin:0 0 28px}
+  h2{font-size:1.35rem;font-weight:900;margin:36px 0 12px}
+  h2 .bar{color:var(--yellow-dark)}
+  p{margin:0 0 16px}
+  table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:.95rem;background:var(--surface);border-radius:12px;overflow:hidden}
+  th,td{border:1px solid var(--line);padding:10px 14px;text-align:left}
+  th{background:var(--navy);color:#fff;font-weight:700}
+  td.tw{font-weight:700;color:var(--ink)}
+  .note{background:var(--surface-2);border-left:4px solid var(--yellow);border-radius:0 10px 10px 0;padding:14px 18px;margin:20px 0;font-size:.95rem;color:var(--muted)}
+  .note b{color:var(--ink)}
+  .cta{background:var(--navy);color:#fff;border-radius:16px;padding:28px;margin:36px 0}
+  .cta h3{margin:0 0 8px;font-size:1.15rem}
+  .cta h3 span{color:var(--yellow)}
+  .cta p{color:#C9D7E4;margin:0 0 18px;font-size:.95rem}
+  .cta .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 24px;border-radius:10px;font-weight:700;font-size:.98rem;text-decoration:none}
+  .btn-yellow{background:var(--yellow);color:var(--navy)}
+  .btn-outline{border:2px solid #7E97AE;color:#fff}
+  .author{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;gap:16px;align-items:start;margin-bottom:20px}
+  .avatar{width:56px;height:56px;border-radius:12px;background:var(--navy);color:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;flex-shrink:0}
+  .author h3{margin:0 0 2px;font-size:1.05rem}
+  .author p{margin:0;color:var(--muted);font-size:.92rem}
+  .back{margin-bottom:40px}
+  .back a{font-weight:700;color:var(--navy);text-decoration:none}
+  @media (prefers-color-scheme: dark){.back a{color:var(--yellow)}}
+  footer{background:var(--navy-deep);color:#9DB2C6;padding:28px 0 32px;font-size:.88rem;margin-top:40px}
+  footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+  footer b{color:#fff}
+  footer a{color:var(--yellow);text-decoration:none;font-weight:700}
+  @media (max-width:640px){h1{font-size:1.55rem}}
+</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zju3bk7mj0");
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KXDGRZBR4K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KXDGRZBR4K');
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" /></head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="https://locrank.com/es/"><span class="mark">HankLoc</span>Hank Chen</a>
+    <nav class="nav-links" aria-label="Menú principal">
+      <a href="https://locrank.com/es/">Inicio</a>
+      <a href="https://locrank.com/es/steam-store-tc-pack/">Paquete Steam</a>
+      <a href="https://locrank.com/es/quote/">Solicitar cotización</a>
+      <a href="mailto:hello@hankloc.com">Página de prueba gratuita</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<article>
+<span class="tag">Guía de localización</span>
+  <h1>Localizar tu página de Steam en chino tradicional (Taiwán): guía práctica para desarrolladores hispanohablantes</h1>
+  <p class="meta">Hank Chen ・ 1 de diciembre de 2026 ・ unos 6 minutos de lectura</p>
+
+  <p>Taiwán es un mercado que los desarrolladores hispanohablantes no deberían pasar por alto. Unos 23 millones de habitantes, una cultura del videojuego muy viva — y el chino tradicional (Taiwán) forma parte de los idiomas oficialmente compatibles con Steam. Sin embargo, muchos desarrolladores se quedan en el inglés — o en el chino simplificado.</p>
+  <p>Esta guía explica en 4 pasos cómo localizar tu página de Steam en chino tradicional (Taiwán). Está dirigida a desarrolladores independientes y a pequeños equipos hispanohablantes. En resumen: el orden es «página de la tienda → textos del juego → ajustes de Steamworks», y lo esencial no es «convertir chino simplificado», sino «reescribir en chino taiwanés».</p>
+  <div class="note"><b>Divulgación honesta:</b> esta página es una guía informativa para desarrolladores hispanohablantes. El entregable es una localización en chino tradicional (Taiwán); el núcleo del trabajo es el inglés ↔ chino tradicional (Taiwán) y el chino simplificado → chino tradicional (Taiwán). No hay un equipo de traductores nativos de español, y prefiero decirlo con claridad. Comprueba primero el resultado con el fragmento de prueba gratuito.</div>
+
+  <h2><span class="bar">▍</span>1. Primero, la página de la tienda</h2>
+  <p><b>Primero la página de la tienda — antes que los textos del juego.</b> La página de la tienda es donde se decide la compra. Cuando un jugador taiwanés abre tu página y no encuentra chino tradicional, piensa — por bueno que sea el juego — primero: «Este juego no está hecho para nosotros.»</p>
+  <p>Están en juego la descripción corta, la descripción larga («Acerca de este juego»), la lista de funciones y las formulaciones de los requisitos del sistema. La documentación oficial de Steamworks precisa que la localización de la página de la tienda y la del juego son posibles por separado. Cada una por sí sola es posible; las dos juntas son lo ideal. El mismo documento dice: «Steam favors products that are localized.» (Steam prefiere los productos localizados.)</p>
+  <div class="note"><b>Por qué primero la página de la tienda:</b> la fecha límite de inscripción al Steam Next Fest (febrero de 2027) es el 10 de enero de 2027, 23:59 PST (hora de Taiwán: 11 de enero de 2027, 15:59). Una de las condiciones es tener una página de la tienda publicada; la demo puede enviarse más tarde. La versión en chino tradicional debe estar en la página de la tienda en el momento de la inscripción — después de que empiece el evento, ya es demasiado tarde.</div>
+
+  <h2><span class="bar">▍</span>2. Después, los textos del juego</h2>
+  <p><b>Una vez terminada la página de la tienda, llegan los textos del juego.</b> Interfaz, subtítulos e historia son las zonas afectadas. Una combinación de «página de la tienda en chino tradicional y juego en inglés» es técnicamente posible, pero los jugadores la critican en las reseñas. El orden es decisivo.</p>
+  <p>Si el presupuesto o el calendario son limitados, puede ser sensato localizar primero solo la página de la tienda. La página de la tienda es donde se decide la compra; los textos del juego son la experiencia después de la compra. Si solo uno de los dos es posible, empieza por la página de la tienda.</p>
+
+  <h2><span class="bar">▍</span>3. El vocabulario taiwanés — mucho más que caracteres</h2>
+  <p><b>Aquí está la mayor trampa.</b> La diferencia entre el chino simplificado y el chino tradicional no es solo una cuestión de forma de los caracteres. Las palabras que los jugadores taiwaneses usan a diario difieren de las de China continental. Las herramientas de conversión solo cambian la forma de los caracteres — palabras como «視頻», «軟件» o «質量» quedan tal cual. Para un jugador taiwanés, eso por sí solo es la prueba: «Esta página no se hizo para nosotros.»</p>
+  <table>
+    <tr><th>Escritura habitual en China continental</th><th>Chino tradicional (Taiwán)</th><th>Significado</th></tr>
+    <tr><td class="tw">激活</td><td class="tw">啟用</td><td>activar</td></tr>
+    <tr><td class="tw">登錄</td><td class="tw">登入</td><td>iniciar sesión</td></tr>
+    <tr><td class="tw">設置</td><td class="tw">設定</td><td>ajustes</td></tr>
+    <tr><td class="tw">默認</td><td class="tw">預設</td><td>por defecto</td></tr>
+    <tr><td class="tw">視頻</td><td class="tw">影片</td><td>vídeo</td></tr>
+    <tr><td class="tw">軟件</td><td class="tw">軟體</td><td>software</td></tr>
+    <tr><td class="tw">質量</td><td class="tw">品質</td><td>calidad</td></tr>
+    <tr><td class="tw">性價比</td><td class="tw">CP值</td><td>relación calidad-precio</td></tr>
+  </table>
+  <p>La tabla de equivalencias también está reunida en el <a href="https://locrank.com/glossary/">glosario</a> del sitio. Una herramienta de control solo detecta las palabras de la lista — no sustituye una localización profesional.</p>
+  <div class="note"><b>Ejemplo concreto:</b> el muy destacado «Blue Prince» (Metacritic: 92) solo estaba disponible el 21 de noviembre de 2026 en inglés — ni siquiera en chino. En cambio, «Clair Obscur: Expedition 33» y «Hollow Knight: Silksong» ya cuentan con interfaz y subtítulos en chino tradicional. Los jugadores taiwaneses consideran cada vez más la versión en chino tradicional como algo evidente, no como un extra.</div>
+
+  <h2><span class="bar">▍</span>4. Ajustes de Steamworks — elegir el idioma: tchinese (zh-TW)</h2>
+  <p><b>La elección correcta del idioma es el último obstáculo.</b> En la lista de idiomas compatibles de Steamworks, «Chinese (Traditional) 繁體中文» figura con el código de idioma de la API tchinese (zh-TW). El chino simplificado es una entrada distinta: schinese (zh-CN). Si escribes textos en chino tradicional dentro de la entrada del chino simplificado, no se mostrarán a los jugadores taiwaneses que tengan configurado ese idioma.</p>
+  <p>Crea también el título como «nombre localizado» en Steamworks. Según la documentación oficial, el nombre localizado aparece entonces no solo en la página de la tienda, sino también en la biblioteca. Los anuncios y los textos de actualización también pueden localizarse. Si solo publicas anuncios en inglés con cada rebaja o actualización, el efecto de la versión en chino tradicional se reduce a la mitad.</p>
+
+  <h2><span class="bar">▍</span>Calendario — en fase con las rebajas de invierno y el Next Fest</h2>
+  <p><b>Si cuentas hacia atrás desde la fecha límite, el momento de preparar la versión en chino tradicional es ahora.</b> Para estar listo para las rebajas de invierno, la versión en chino tradicional de la página de la tienda debería estar terminada a principios de diciembre.</p>
+  <table>
+    <tr><th>Evento</th><th>Fecha</th><th>Nota</th></tr>
+    <tr><td>Rebajas de invierno de Steam</td><td>17 de diciembre de 2026 – 4 de enero de 2027</td><td>Inicio/fin a las 10:00, hora del Pacífico. Hora de Taiwán: 18 de diciembre 02:00 – 5 de enero 02:00</td></tr>
+    <tr><td>Votación final de los Steam Awards</td><td>a partir del 17 de diciembre de 2026</td><td>Empieza en paralelo a las rebajas de invierno</td></tr>
+    <tr><td>Fecha límite de inscripción al Steam Next Fest</td><td>10 de enero de 2027, 23:59 PST</td><td>Hora de Taiwán: 11 de enero de 2027, 15:59. Se requiere una página de la tienda publicada</td></tr>
+    <tr><td>Steam Next Fest (febrero)</td><td>22 de febrero – 1 de marzo de 2027</td><td>Periodo en el que la demo es jugable</td></tr>
+  </table>
+  <p>Durante las rebajas, se aplican las reglas de Steamworks sobre los intervalos entre descuentos — revísalas con antelación si tienes previsto ofrecer descuentos.</p>
+
+  <h2><span class="bar">▍</span>Lista de verificación antes de publicar</h2>
+  <table>
+    <tr><th>Punto de control</th><th>Correcto si</th></tr>
+    <tr><td>Descripción corta</td><td>En vocabulario taiwanés (compruébalo con la tabla anterior)</td></tr>
+    <tr><td>Primer párrafo de la descripción larga</td><td>Ni una palabra de China continental en las 3 primeras líneas</td></tr>
+    <tr><td>Lista de funciones</td><td>Descripciones de las funciones en expresión taiwanesa</td></tr>
+    <tr><td>Requisitos del sistema</td><td>Cifras y especificaciones sin cambios; solo las unidades y los términos son taiwaneses</td></tr>
+    <tr><td>Etiquetas y categorías</td><td>Corresponden a las palabras que buscan los jugadores taiwaneses</td></tr>
+    <tr><td>Nombre localizado de la aplicación</td><td>El nombre está definido para tchinese (zh-TW) en Steamworks</td></tr>
+    <tr><td>Fechas y precios</td><td>Redactados en hora de Taiwán. Comprueba los precios en NT$</td></tr>
+  </table>
+
+  <div class="cta">
+    <h3>Comprueba primero el resultado con el fragmento de prueba gratuito<span>.</span></h3>
+    <p>El paquete de la página de Steam cuesta US$149 a precio fijo (hasta 1.000 palabras, entrega en 48 horas, una ronda de revisión incluida). Textos del juego: US$0,08/palabra. Prueba gratuita: página de la tienda unas 150–200 palabras, textos del juego hasta 500 palabras. La versión en inglés de la guía práctica está aquí: <a href="https://locrank.com/en/localize-game-taiwan-market/" style="color:#FFC400">How to Localize Your Game for the Taiwan Market</a>.</p>
+    <div class="btns">
+      <a class="btn btn-yellow" href="https://locrank.com/es/steam-store-tc-pack/">Ver el paquete de la página de Steam →</a>
+      <a class="btn btn-outline" href="mailto:hello@hankloc.com">Solicitar la prueba gratuita</a>
+    </div>
+  </div>
+
+  <div class="author">
+    <div class="avatar" aria-hidden="true">H</div>
+    <div>
+      <h3>Hank Chen</h3>
+      <p>Traductor independiente en Taiwán. Especializado en inglés ↔ chino tradicional (Taiwán) para juegos y marketing. No entrego traducciones automáticas: las reescribo en chino taiwanés.</p>
+    </div>
+  </div>
+  <p class="back"><a href="https://locrank.com/es/">← Volver a la localización para Taiwán</a></p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Hank Chen</b> ・ Inglés ↔ chino tradicional (Taiwán): traducción y localización</div>
+    <div>Este sitio no acepta pagos directos. Los pedidos se realizan a través de <a href="https://www.fiverr.com/chenhank372/writing-and-translation-expert" target="_blank" rel="noopener">Fiverr</a>.</div>
+  </div>
+<p class="fine">Privacy: this site uses Google Analytics and Microsoft Clarity for anonymous traffic analysis. Contact: <a href="mailto:hello@hankloc.com">hello@hankloc.com</a></p>
+</footer>
+<script src="/assets/lang-switch.js" defer></script><script>
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(!a||typeof gtag!=='function')return;var href=a.getAttribute('href')||'';if(href.indexOf('gumroad.com')>-1){var m=href.match(/gumroad\.com\/l\/([^\/\?#]+)/);gtag('event','gumroad_click',{product_slug:m?m[1]:'store',link_url:href});}else if(href.indexOf('docs.google.com/forms')>-1){gtag('event','trial_form_click',{link_url:href});}});
+</script>
+</body>
+</html>
