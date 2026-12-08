@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Free Steam Page Health Check (Sample Report) | LocRank</title>
+<meta name="description" content="Free sample health check for your Steam page Traditional Chinese (Taiwan) text. Paste your Steam store URL or your text, leave your email, and get a sample report: score, total issue count, and the first findings with fixes." />
+<link rel="canonical" href="https://locrank.com/health-check/" />
+<meta property="og:url" content="https://locrank.com/health-check/" />
+<meta property="og:title" content="Free Steam Page Health Check (Sample Report) | LocRank" />
+<meta property="og:description" content="See what Taiwan players see: a sample check of your Traditional Chinese store text, free. Full report available as a paid step." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Noto Sans TC", sans-serif; background: #10201E; color: #E7EEF5; min-height: 100vh; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 60px; }
+  a.back { color: #A9BAC9; text-decoration: none; font-size: 14px; }
+  h1 { font-size: 29px; font-weight: 900; margin: 16px 0 8px; line-height: 1.4; }
+  h1 .accent { color: #2DD4BF; }
+  p.lead { color: #B9CADA; line-height: 1.8; margin-bottom: 22px; }
+  h2 { font-size: 21px; font-weight: 900; margin: 34px 0 12px; line-height: 1.5; }
+  .card { background: #132E2A; border: 1px solid #1F403A; border-radius: 12px; padding: 18px; line-height: 1.8; margin-bottom: 14px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .tab { background: #0C1A18; color: #A9BAC9; border: 1px solid #1F403A; border-radius: 8px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 15px; }
+  .tab.on { background: #2DD4BF; color: #132E2A; border-color: #2DD4BF; }
+  label { display: block; font-weight: 700; margin: 12px 0 6px; font-size: 14px; color: #B9CADA; }
+  input[type="url"], input[type="email"], textarea { width: 100%; background: #0C1A18; border: 1px solid #1F403A; border-radius: 8px; color: #E7EEF5; padding: 12px; font-size: 15px; font-family: inherit; }
+  textarea { min-height: 130px; resize: vertical; }
+  .run-btn { display: inline-block; background: #2DD4BF; color: #132E2A; font-weight: 900; font-size: 17px; padding: 13px 26px; border-radius: 10px; border: none; cursor: pointer; margin-top: 16px; }
+  .run-btn:disabled { opacity: 0.5; cursor: wait; }
+  .err { color: #F2A03D; margin-top: 10px; min-height: 20px; font-size: 14px; }
+  #result { display: none; }
+  .score { font-size: 40px; font-weight: 900; color: #2DD4BF; }
+  .hit { border-left: 4px solid #F2A03D; background: #0C1A18; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; line-height: 1.7; }
+  .hit .fix { color: #2DD4BF; font-weight: 700; }
+  .sev { display: inline-block; font-size: 12px; font-weight: 900; border: 1px solid #1F403A; border-radius: 6px; padding: 1px 7px; margin-left: 8px; color: #F2A03D; }
+  .ladder a { color: #2DD4BF; font-weight: 700; }
+  .fine { color: #A9BAC9; font-size: 13px; line-height: 1.7; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">← LocRank</a>
+  <h1>Free <span class="accent">Steam page health check</span> (sample report)</h1>
+  <p class="lead">Paste your Steam store page URL, or paste your Traditional Chinese (Taiwan) text directly. Leave your email and the sample report runs on the spot: a health score, the total issue count, and the first findings with the fix for each. The full report is a paid step, so the free layer stays a sample.</p>
+
+  <div class="card">
+    <div class="tabs">
+      <button class="tab on" id="tabUrl" type="button">Steam URL</button>
+      <button class="tab" id="tabText" type="button">Paste text</button>
+    </div>
+    <div id="paneUrl">
+      <label for="steamUrl">Steam store page URL</label>
+      <input type="url" id="steamUrl" placeholder="https://store.steampowered.com/app/..." />
+    </div>
+    <div id="paneText" style="display:none">
+      <label for="rawText">Your Traditional Chinese text (store page, UI strings, or marketing copy)</label>
+      <textarea id="rawText" placeholder="Paste your text here"></textarea>
+    </div>
+    <label for="email">Email (required, the sample report is generated after this step)</label>
+    <input type="email" id="email" placeholder="you@studio.com" />
+    <button class="run-btn" id="runBtn" type="button">Run my free sample check</button>
+    <p class="err" id="err"></p>
+  </div>
+
+  <div class="card" id="result">
+    <p>Health score</p>
+    <p class="score" id="score">-</p>
+    <p id="totalLine"></p>
+    <div id="hits"></div>
+    <p id="lockedLine" style="margin-top:10px"></p>
+  </div>
+
+  <h2>Want the full report?</h2>
+  <div class="card ladder">
+    <p>The free sample shows the first findings only. The full steps:</p>
+    <ul style="margin:8px 0 0 18px; color:#B9CADA">
+      <li><a href="https://zidug.gumroad.com/l/owcuj">Steam TC Health Check Pro, US$29</a>: the complete check of your store page text, every finding with its fix.</li>
+      <li><a href="https://zidug.gumroad.com/l/mjdksd">LocRank Verify Tier 1, from US$149</a>: an independent verification report with a Pass or Fail statement, for teams that need documented QA.</li>
+      <li><a href="/trial/">Or start with a US$30 paid trial</a>: a trial edit or trial translation, delivered in 2 business days.</li>
+    </ul>
+  </div>
+
+  <h2>免費健檢（樣本報告）</h2>
+  <div class="card">
+    <p style="color:#B9CADA">貼上 Steam 商店頁網址，或直接貼繁體中文文本，留下信箱即可產出樣本健檢報告：健康分數、問題總數、前幾項問題與修法方向。完整報告為付費階梯，免費層只給樣本量。本頁檢查的是台灣繁體用詞與字形，事實正確性請自行核對。</p>
+  </div>
+
+  <p class="fine">The check covers Taiwan Traditional Chinese usage and glyph forms against the LocRank termbase. It does not verify facts; please verify factual claims in your text manually. Your email is used for the report follow-up and LocRank updates; the checked text is processed for the check and not published.</p>
+</div>
+<script>
+  var API = "https://locrank-checker-api.z2idugagr.workers.dev";
+  var mode = "url";
+  var tabUrl = document.getElementById("tabUrl"), tabText = document.getElementById("tabText");
+  var paneUrl = document.getElementById("paneUrl"), paneText = document.getElementById("paneText");
+  function setMode(m) {
+    mode = m;
+    tabUrl.classList.toggle("on", m === "url");
+    tabText.classList.toggle("on", m === "text");
+    paneUrl.style.display = m === "url" ? "" : "none";
+    paneText.style.display = m === "text" ? "" : "none";
+  }
+  tabUrl.addEventListener("click", function () { setMode("url"); });
+  tabText.addEventListener("click", function () { setMode("text"); });
+  var runBtn = document.getElementById("runBtn"), err = document.getElementById("err");
+  function showError(msg) { err.textContent = msg; }
+  function render(d) {
+    document.getElementById("result").style.display = "";
+    document.getElementById("score").textContent = d.summary ? d.summary.score : "-";
+    var total = d.summary ? d.summary.total : 0;
+    document.getElementById("totalLine").textContent = total === 0
+      ? "No known issues found in the checked text."
+      : total + " issue(s) found in the checked text. Sample findings:";
+    var box = document.getElementById("hits");
+    box.innerHTML = "";
+    (d.hits || []).forEach(function (h) {
+      var div = document.createElement("div");
+      div.className = "hit";
+      var sev = document.createElement("span");
+      sev.className = "sev"; sev.textContent = h.severity || "";
+      div.appendChild(document.createTextNode((h.wrong || "") + " "));
+      div.appendChild(sev);
+      div.appendChild(document.createElement("br"));
+      var fix = document.createElement("span");
+      fix.className = "fix";
+      fix.textContent = "Fix: " + (h.right || "");
+      div.appendChild(fix);
+      if (h.category) div.appendChild(document.createTextNode("  (" + h.category + ")"));
+      box.appendChild(div);
+    });
+    var locked = d.preview ? d.preview.locked : 0;
+    document.getElementById("lockedLine").textContent = locked > 0
+      ? locked + " more finding(s) are in the full report (paid step below)."
+      : "";
+  }
+  runBtn.addEventListener("click", function () {
+    showError("");
+    var email = document.getElementById("email").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showError("Please enter a valid email first."); return; }
+    runBtn.disabled = true;
+    runBtn.textContent = "Checking...";
+    var done = function () { runBtn.disabled = false; runBtn.textContent = "Run my free sample check"; };
+    if (mode === "url") {
+      var u = document.getElementById("steamUrl").value.trim();
+      fetch(API + "/v1/check-url", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url: u, email: email }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { done(); if (d.error) { showError("Could not check that URL (" + d.error + "). Check the link is a Steam app page, or use the paste-text tab."); return; } render(d); })
+        .catch(function () { done(); showError("Network error. Please try again."); });
+    } else {
+      var t = document.getElementById("rawText").value;
+      if (!t.trim()) { done(); showError("Please paste some text first."); return; }
+      fetch(API + "/v1/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: email, source: "health-check-entry" }) })
+        .then(function () {
+          return fetch(API + "/v1/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: t, client: "health-check-entry" }) });
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { done(); if (d.error) { showError("Check failed (" + d.error + ")."); return; } render(d); })
+        .catch(function () { done(); showError("Network error. Please try again."); });
+    }
+  });
+</script>
+</body>
+</html>
