@@ -59,6 +59,10 @@
     </div>
     <label for="email">Email (required, the sample report is generated after this step)</label>
     <input type="email" id="email" placeholder="you@studio.com" />
+    <label style="font-weight:400; display:flex; gap:8px; align-items:flex-start; cursor:pointer">
+      <input type="checkbox" id="consent" style="margin-top:4px" />
+      <span>Email me the sample report follow-up and occasional LocRank updates on Taiwan Traditional Chinese QA. I agree to receive them. (Required: the report follow-up is sent by email.)</span>
+    </label>
     <button class="run-btn" id="runBtn" type="button">Run my free sample check</button>
     <p class="err" id="err"></p>
   </div>
@@ -138,6 +142,7 @@
     showError("");
     var email = document.getElementById("email").value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showError("Please enter a valid email first."); return; }
+    if (!document.getElementById("consent").checked) { showError("Please tick the consent box so we can email your report follow-up."); return; }
     runBtn.disabled = true;
     runBtn.textContent = "Checking...";
     var done = function () { runBtn.disabled = false; runBtn.textContent = "Run my free sample check"; };
