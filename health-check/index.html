@@ -118,12 +118,12 @@
       div.className = "hit";
       var sev = document.createElement("span");
       sev.className = "sev"; sev.textContent = h.severity || "";
-      div.appendChild(document.createTextNode((h.wrong || "") + " "));
+      div.appendChild(document.createTextNode((h.found || "") + " "));
       div.appendChild(sev);
       div.appendChild(document.createElement("br"));
       var fix = document.createElement("span");
       fix.className = "fix";
-      fix.textContent = "Fix: " + (h.right || "");
+      fix.textContent = "Fix: " + (h.suggest || "") + (h.note ? " (" + h.note + ")" : "");
       div.appendChild(fix);
       if (h.category) div.appendChild(document.createTextNode("  (" + h.category + ")"));
       box.appendChild(div);
