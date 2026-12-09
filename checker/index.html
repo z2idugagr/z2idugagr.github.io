@@ -113,8 +113,19 @@
     <button class="ghost" id="fixBtn" style="display:none;">套用已顯示的修正</button>
     <button class="ghost" id="sampleBtn">放一段範例試試</button>
   </div>
+  <p class="fine" id="freeQuotaNote">公開免費版：每台裝置免費檢查 3 次。</p>
 
   <div class="report" id="report" aria-live="polite"></div>
+
+  <section class="upgrade-box" id="quotaGate" style="display:none" aria-live="polite">
+    <h2>免費檢查次數已用完（每台裝置 3 次）</h2>
+    <p>想繼續檢查整批內容，兩條路：</p>
+    <p style="margin-top:10px"><a class="gate-btn" href="/ai-content-pipeline/">AI Content Pipeline 試點 US$1,500 →</a></p>
+    <p class="fine">一條產線、兩週、24 個雙語成品檔案，全檔真人品管。先洽談、後付款。</p>
+    <p style="margin-top:10px"><a class="gate-btn" href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener">Verify 驗證報告 Tier 1 · US$149 →</a></p>
+    <p class="fine">八節驗證報告＋風險等級＋Pass／Fail 判定，針對你剛檢查的這類內容。</p>
+    <p style="margin-top:10px">或改走 <a href="/health-check/" style="color:#2DD4BF;font-weight:700;">Steam 健檢入口</a>（留 email 免費檢查整段 Steam 介紹文）。</p>
+  </section>
 
   <section class="report-gate" id="reportGate" aria-live="polite">
     <h2>報告摘要已即時顯示，資產用 email 領取</h2>
@@ -258,7 +269,7 @@
     </tbody>
   </table>
 
-  <p class="fine">說明：本工具以詞彙比對找出常見用詞問題，語境判斷（例如「菜單」在餐廳情境是正確的）仍需人工確認；工具標出的是「值得檢查」的位置。檢查優先送雲端 API 處理，文字僅用於本次檢查、伺服器不留存；雲端連不上時改在你的瀏覽器本機進行。</p>
+  <p class="fine">說明：本工具以詞彙比對找出常見用詞問題，語境判斷（例如「菜單」在餐廳情境是正確的）仍需人工確認；工具標出的是「值得檢查」的位置。檢查優先送雲端 API 處理，檢查文字本身不留存伺服器；每次免費檢查僅記錄命中詞彙與字數統計（不含原文），用於擴充詞庫。雲端連不上時改在你的瀏覽器本機進行（本機檢查不計入免費次數、也不回流）。</p>
 
   <div class="cta-box">
     <strong>對照表看完了？把整份文案一次顧好</strong><br/>
@@ -395,6 +406,27 @@ function fetchWithTimeout(url, opts, ms){
   return fetch(url, opts).then(function(r){ clearTimeout(t); return r; }, function(e){ clearTimeout(t); throw e; });
 }
 
+// === 公開免費版配額（Top 1 第一層，2026-12-10）：每台裝置免費 3 次 ===
+// 只計雲端 API 檢查（會回流詞庫者）；本地降級檢查不計次、不回流。
+var FREE_CHECK_LIMIT = 3;
+var FREE_CHECK_KEY = "lrk_free_checks_v1";
+function freeUsed(){ try { return parseInt(localStorage.getItem(FREE_CHECK_KEY) || "0", 10) || 0; } catch (e) { return 0; } }
+function freeLeft(){ return Math.max(0, FREE_CHECK_LIMIT - freeUsed()); }
+function refreshQuota(){
+  var note = document.getElementById("freeQuotaNote");
+  var left = freeLeft();
+  if (note) note.textContent = left > 0
+    ? "公開免費版：每台裝置免費檢查 3 次，剩餘 " + left + " 次。"
+    : "免費檢查次數已用完（每台裝置 3 次）。";
+  var btn = document.getElementById("checkBtn");
+  var gate = document.getElementById("quotaGate");
+  if (left <= 0) {
+    btn.disabled = true; btn.textContent = "免費次數已用完";
+    if (gate) gate.style.display = "block";
+  }
+}
+refreshQuota();
+
 function run(){
   var text = document.getElementById("input").value;
   var report = document.getElementById("report");
@@ -403,8 +435,15 @@ function run(){
     report.innerHTML = '<p>先貼一段文字進來吧。</p>';
     return;
   }
+  if (freeLeft() <= 0){
+    document.getElementById("quotaGate").style.display = "block";
+    report.style.display = "block";
+    report.innerHTML = '<p>免費檢查次數已用完（每台裝置 3 次）。下方有 Pipeline 試點與 Verify 驗證報告兩條路，或改走 Steam 健檢入口。</p>';
+    return;
+  }
   var btn = document.getElementById("checkBtn");
   btn.disabled = true; btn.textContent = "檢查中…";
+  var counted = false;
   fetchWithTimeout(API_BASE + "/v1/check", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -413,12 +452,17 @@ function run(){
     if (!resp.ok) throw new Error("api_" + resp.status);
     return resp.json();
   }).then(function(data){
+    counted = true;
     renderReport(data, "api");
   }).catch(function(){
     // 優雅降級：API 未部署或連不上時退回本地檢查，頁面不壞死，並誠實標示模式。
     renderReport(localCheck(text), "local");
   }).then(function(){
-    btn.disabled = false; btn.textContent = "開始檢查";
+    if (counted) {
+      try { localStorage.setItem(FREE_CHECK_KEY, String(freeUsed() + 1)); } catch (e) {}
+      refreshQuota();
+    }
+    btn.disabled = freeLeft() <= 0; btn.textContent = freeLeft() <= 0 ? "免費次數已用完" : "開始檢查";
   });
 }
 document.getElementById("checkBtn").addEventListener("click", run);
