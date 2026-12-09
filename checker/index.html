@@ -269,7 +269,7 @@
     </tbody>
   </table>
 
-  <p class="fine">說明：本工具以詞彙比對找出常見用詞問題，語境判斷（例如「菜單」在餐廳情境是正確的）仍需人工確認；工具標出的是「值得檢查」的位置。檢查優先送雲端 API 處理，檢查文字本身不留存伺服器；每次免費檢查僅記錄命中詞彙與字數統計（不含原文），用於擴充詞庫。雲端連不上時改在你的瀏覽器本機進行（本機檢查不計入免費次數、也不回流）。</p>
+  <p class="fine">說明：本工具以詞彙比對找出常見用詞問題，語境判斷（例如「菜單」在餐廳情境是正確的）仍需人工確認；工具標出的是「值得檢查」的位置。檢查優先送雲端 API 處理，檢查文字本身不留存伺服器；雲端檢查僅記錄命中詞彙與字數統計（不含原文），用於擴充詞庫。每次產出報告即計入每台裝置 3 次免費配額（雲端或本機皆計）；雲端連不上時改在你的瀏覽器本機進行，本機檢查不回流詞庫。</p>
 
   <div class="cta-box">
     <strong>對照表看完了？把整份文案一次顧好</strong><br/>
@@ -407,7 +407,8 @@ function fetchWithTimeout(url, opts, ms){
 }
 
 // === 公開免費版配額（Top 1 第一層，2026-12-10）：每台裝置免費 3 次 ===
-// 只計雲端 API 檢查（會回流詞庫者）；本地降級檢查不計次、不回流。
+// 每次產出報告即計次（雲端 API 或本地降級皆計）：配額是漏斗時刻，
+// API 觸不到時也不能無限免費查。回流只發生在雲端檢查（本機檢查不回流）。
 var FREE_CHECK_LIMIT = 3;
 var FREE_CHECK_KEY = "lrk_free_checks_v1";
 function freeUsed(){ try { return parseInt(localStorage.getItem(FREE_CHECK_KEY) || "0", 10) || 0; } catch (e) { return 0; } }
@@ -443,7 +444,6 @@ function run(){
   }
   var btn = document.getElementById("checkBtn");
   btn.disabled = true; btn.textContent = "檢查中…";
-  var counted = false;
   fetchWithTimeout(API_BASE + "/v1/check", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -452,16 +452,13 @@ function run(){
     if (!resp.ok) throw new Error("api_" + resp.status);
     return resp.json();
   }).then(function(data){
-    counted = true;
     renderReport(data, "api");
   }).catch(function(){
     // 優雅降級：API 未部署或連不上時退回本地檢查，頁面不壞死，並誠實標示模式。
     renderReport(localCheck(text), "local");
   }).then(function(){
-    if (counted) {
-      try { localStorage.setItem(FREE_CHECK_KEY, String(freeUsed() + 1)); } catch (e) {}
-      refreshQuota();
-    }
+    try { localStorage.setItem(FREE_CHECK_KEY, String(freeUsed() + 1)); } catch (e) {}
+    refreshQuota();
     btn.disabled = freeLeft() <= 0; btn.textContent = freeLeft() <= 0 ? "免費次數已用完" : "開始檢查";
   });
 }
