@@ -397,6 +397,8 @@ function renderReport(r, mode){
   document.getElementById("fixBtn").style.display = official.length ? "inline-block" : "none";
   document.getElementById("reportGate").style.display = "block";
   document.getElementById("siteAuditUpgrade").style.display = "block";
+  // 手機上報告在摺線下：不自動捲動，使用者會以為按了沒反應（2026-12-12 客戶回報「没办法使用」）
+  try { report.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { report.scrollIntoView(); }
 }
 
 function fetchWithTimeout(url, opts, ms){
@@ -448,7 +450,7 @@ function run(){
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ text: text, client: "web-free" })
-  }, 6000).then(function(resp){
+  }, 12000).then(function(resp){
     if (!resp.ok) throw new Error("api_" + resp.status);
     return resp.json();
   }).then(function(data){
