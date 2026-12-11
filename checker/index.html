@@ -16,6 +16,9 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: "Inter", "Noto Sans TC", sans-serif; background: #10201E; color: #E7EEF5; min-height: 100vh; }
   .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 60px; }
+  /* 手機浮動元件（語言鈕／AI 助理鈕，fixed 底部兩角，最高約 78px）不得遮擋報告底部：
+     頁尾留白讓最後一行能捲到元件上方（2026-12-12 總控台裁示） */
+  @media (max-width: 640px) { .wrap { padding-bottom: 120px; } }
   a.back { color: #A9BAC9; text-decoration: none; font-size: 14px; }
   h1 { font-size: 29px; font-weight: 900; margin: 16px 0 8px; line-height: 1.4; }
   h1 .accent { color: #2DD4BF; }
