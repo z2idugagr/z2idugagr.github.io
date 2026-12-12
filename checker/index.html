@@ -139,7 +139,7 @@
     <p id="gateText">健康分數、問題總數與前 2 項明細免費看；留 email 立即解鎖完整逐項明細、修正後全文與可下載報告，並可領取兩份資產：42 組對照精華表（領取頁即時下載）與 152 條規則清單完整版（Email 寄送）。email 只用於寄送報告與資產，可隨時取消訂閱。</p>
     <!-- Systeme main-list form embed slot: source=checker; insert the approved Systeme embed code here when available. -->
     <div id="systeme-checker-form" class="systeme-slot" data-form-source="checker" data-magnet="fostxk"></div>
-    <a class="gate-btn" href="/free/?source=checker">前往留 email 領取 →</a>
+    <a class="gate-btn" href="/free/?utm_source=checker&utm_medium=tool&utm_campaign=email-gate">前往留 email 領取 →</a>
     <p class="fine">目前先接既有 /free/ 領取流程；若你需要針對剛貼文字的真人逐項審閱，可申請第一頁免費試審。</p>
   </section>
 
@@ -281,7 +281,7 @@
   <div class="cta-box">
     <strong>對照表看完了？把整份文案一次顧好</strong><br/>
     完整精華表有逐項檢查流程與改稿範例，留 email 免費領取；要真人逐項審閱，第一頁免費試審。<br/>
-    <a class="gate-btn" href="/free/?utm_source=checker_footer">免費領取對照精華表 →</a><br/>
+    <a class="gate-btn" href="/free/?utm_source=checker&utm_medium=tool&utm_campaign=checker-footer">免費領取對照精華表 →</a><br/>
     <a class="upgrade-btn" href="/quote/?utm_source=checker_footer">申請第一頁免費試審 →</a>
   </div>
 </div>
@@ -585,7 +585,7 @@ document.getElementById("waitlistForm").addEventListener("submit", function(ev){
     if (!resp.ok) throw new Error("wl_" + resp.status);
     msg.innerHTML = "已加入上市通知名單，Pro 上市時會第一時間寄信通知你。";
   }).catch(function(){
-    msg.innerHTML = '通知名單系統即將開放；先到 <a href="/free/?source=checker-pro" style="color:#2DD4BF;font-weight:700;">免費領取頁</a> 留下 email，Pro 上市通知會一併寄給你。';
+    msg.innerHTML = '通知名單系統即將開放；先到 <a href="/free/?utm_source=checker&utm_medium=tool&utm_campaign=checker-pro" style="color:#2DD4BF;font-weight:700;">免費領取頁</a> 留下 email，Pro 上市通知會一併寄給你。';
   }).then(function(){ btn.disabled = false; });
 });
 </script>
