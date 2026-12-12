@@ -5,7 +5,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>簡轉繁台灣用詞檢查工具｜免費線上檢查大陸用詞｜Hank Chen 翻譯</title>
-<meta name="description" content="免註冊、免費檢查 3 次：貼上簡體或大陸用詞文字，立即產生台灣用詞驗證報告（健康分數、問題總數、前 5 項逐項明細與修正文）。" />
+<meta name="description" content="免註冊、免費檢查 3 次：貼上簡體或大陸用詞文字，健康分數與問題總數免費看，完整逐項明細與修正文留 email 立即解鎖。" />
 <script type="text/javascript">
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zju3bk7mj0");
 </script>
@@ -91,6 +91,10 @@
   .summary-box .sb-t { font-weight: 900; color: #E7EEF5; }
   .locked-box { border: 1px dashed #2DD4BF; border-radius: 8px; padding: 12px 16px; margin-top: 12px; line-height: 1.8; color: #B9CADA; }
   .locked-box a { color: #2DD4BF; font-weight: 700; }
+  /* 信箱門（2026-12-12 創辦人令）：分數免費看、完整報告換信箱 */
+  #emailGate input[type="email"] { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid #1F403A; background: #132E2A; color: #E7EEF5; font-size: 16px; font-family: inherit; margin: 10px 0 8px; }
+  #emailGate label { display: block; font-size: 14px; line-height: 1.6; margin-bottom: 10px; }
+  #emailGate button { width: 100%; }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"簡轉繁用詞檢查工具 — 台灣用詞檢查","url":"https://locrank.com/checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"zh-Hant-TW","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Hank Chen","url":"https://locrank.com/"}},{"@type":"Organization","name":"Hank Chen 翻譯","url":"https://locrank.com/","sameAs":["https://www.instagram.com/a2idugagr/","https://www.tiktok.com/@oni.exe7","https://www.youtube.com/@HankChenTW-k8l","https://www.fiverr.com/chenhank372","https://www.linkedin.com/in/hank-chen-063307382","https://bsky.app/profile/hankchentw.bsky.social"],"areaServed":"TW","knowsLanguage":["zh-Hant-TW","en"]}]}
@@ -131,8 +135,8 @@
   </section>
 
   <section class="report-gate" id="reportGate" aria-live="polite">
-    <h2>報告摘要已即時顯示，資產用 email 領取</h2>
-    <p id="gateText">上方迷你報告已即時顯示健康分數、問題總數、前 5 項明細與整體摘要。留 email 免費領取兩份資產：42 組對照精華表（領取頁即時下載）與 152 條規則清單完整版（Email 寄送）。email 只寄送資產、不解鎖逐項內容；完整逐項明細與可下載報告屬付費層。</p>
+    <h2>完整報告用 email 解鎖，資產一併領取</h2>
+    <p id="gateText">健康分數、問題總數與前 2 項明細免費看；留 email 立即解鎖完整逐項明細、修正後全文與可下載報告，並可領取兩份資產：42 組對照精華表（領取頁即時下載）與 152 條規則清單完整版（Email 寄送）。email 只用於寄送報告與資產，可隨時取消訂閱。</p>
     <!-- Systeme main-list form embed slot: source=checker; insert the approved Systeme embed code here when available. -->
     <div id="systeme-checker-form" class="systeme-slot" data-form-source="checker" data-magnet="fostxk"></div>
     <a class="gate-btn" href="/free/?source=checker">前往留 email 領取 →</a>
@@ -344,14 +348,17 @@ function riskOf(counts, chars){
   return { level: "低", cls: "risk-low", advice: "可發布，抽查即可。" };
 }
 
-// ---- 迷你驗證報告渲染（API 與本地降級共用；TIER-SPEC 三層邊界）----
-// 免費層：健康分數＋問題總數＋前 5 項逐項＋摘要（形狀）即時顯示；第 6 項起只顯示付費提示、不露內容。
-function renderReport(r, mode){
+// ---- 驗證報告渲染（API 與本地降級共用）----
+// 信箱門（2026-12-12 創辦人令）：分數＋總數＋前 2 項免費看；完整逐項明細＋
+// 修正後全文＋可下載報告，留 email（附同意）經 /v1/check-full 解鎖。
+// 已留過 email 的裝置後續檢查自動解鎖（web-free-unlock-auto）。
+var TEASER_LIMIT = 2;
+function renderReport(r, mode, full){
   var report = document.getElementById("report");
   var counts = r.severity_counts || {S1: 0, S2: 0, S3: 0};
   var risk = riskOf(counts, r.char_count || 0);
   var officialAll = (r.hits || []).filter(function(h){ return h.provenance_grade !== "pending"; });
-  var official = officialAll.slice(0, FREE_PREVIEW_LIMIT);
+  var official = full ? officialAll : officialAll.slice(0, TEASER_LIMIT);
   var pending = (r.hits || []).filter(function(h){ return h.provenance_grade === "pending"; });
   var summary = r.summary || { total: (counts.S1 || 0) + (counts.S2 || 0) + (counts.S3 || 0), severity_counts: counts, category_counts: null, worst_category: null, score: Math.max(0, 100 - 10 * (counts.S1 || 0) - 4 * (counts.S2 || 0) - 1 * (counts.S3 || 0)) };
   var locked = Math.max(0, (summary.total || 0) - official.length);
@@ -359,7 +366,7 @@ function renderReport(r, mode){
   var modeBadge = mode === "api"
     ? '<span class="mode-badge">雲端 API・詞庫 ' + esc(r.termbase_version || "") + '</span>'
     : '<span class="mode-badge">本地降級模式・瀏覽器詞表 ' + DICT.length + ' 組</span>';
-  var html = '<h2>迷你驗證報告</h2>';
+  var html = full ? '<h2>完整驗證報告</h2>' : '<h2>驗證報告（免費預覽）</h2>';
   html += '<p class="meta">受驗文字 ' + (r.char_count || 0) + ' 字' + (r.truncated ? '（免費版單次上限 ' + FREE_MAX_CHARS + ' 字，本次僅檢查前 ' + FREE_MAX_CHARS + ' 字）' : '') + modeBadge + '</p>';
   html += '<p class="score-line">健康分數 <span class="score-n">' + summary.score + '</span> / 100・問題總數 ' + summary.total + ' 項</p>';
   html += '<div><span class="risk ' + risk.cls + '">風險級：' + risk.level + '</span></div>';
@@ -376,28 +383,51 @@ function renderReport(r, mode){
   sb += '</div>';
   html += sb;
   if (official.length){
-    html += '<p style="margin-top:12px;"><strong>逐項明細（前 ' + official.length + ' 項）</strong></p>';
+    html += '<p style="margin-top:12px;"><strong>逐項明細（' + (full ? '全部 ' + official.length + ' 項' : '前 ' + official.length + ' 項預覽') + '）</strong></p>';
     html += official.map(function(h, i){
       return '<div class="hit"><span class="sev sev-' + esc(h.severity || "S2") + '">' + esc(h.severity || "S2") + '</span><span class="w">' + esc(h.found) + '</span> → <span class="r">' + esc(h.suggest) + '</span>' + (h.note ? '<br/><span class="note">' + esc(h.note) + '</span>' : '') + '</div>';
     }).join("");
   } else if (!pending.length && summary.total === 0){
     html += '<p>這段文字未檢出已知問題，做得好！</p>';
   }
-  if (locked > 0){
-    html += '<div class="locked-box">還有 ' + locked + ' 項問題未在此顯示。<a href="#proSection">付費層</a>提供完整逐項明細與可下載報告（.md）；留 email 不會解鎖逐項內容，只寄送對照精華表與規則清單。</div>';
+  if (!full && locked > 0){
+    html += '<div class="locked-box" id="emailGate">'
+      + '<p><strong>還有 ' + locked + ' 項問題未顯示。</strong>完整逐項明細＋修正後全文＋可下載報告，留 email 立即解鎖（免費）。</p>'
+      + '<input type="email" id="gateEmail" placeholder="you@example.com" autocomplete="email" />'
+      + '<label><input type="checkbox" id="gateConsent" /> 我同意接收完整報告與後續資訊，可隨時取消訂閱。檢查文字本身不儲存。</label>'
+      + '<button class="primary" id="gateBtn" type="button">留 email 解鎖完整報告</button>'
+      + '<p class="fine" id="gateMsg" aria-live="polite"></p>'
+      + '<p style="margin-top:10px;">需要真人把關？<a href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'verify_click\',{source:\'checker-gate\'})">Verify 驗證報告 Tier 1 · US$149 →</a>（八節報告＋風險等級＋Pass／Fail 判定）</p>'
+      + '</div>';
   }
-  if (pending.length){
+  if (full && pending.length){
     html += '<p style="margin-top:10px;"><strong>待核提示</strong>（尚未完成出處核對，不計入風險級）：</p>' + pending.map(function(h){
       return '<div class="hit"><span class="w">' + esc(h.found) + '</span> → <span class="r">' + esc(h.suggest) + '</span><br/><span class="note">待核</span></div>';
     }).join("");
   }
-  if (lastCorrected){
-    html += '<p style="margin-top:12px;"><strong>修正後全文</strong>（已套用上方顯示的修正）：</p><div class="corrected">' + esc(lastCorrected) + '</div>';
+  if (full && lastCorrected){
+    html += '<p style="margin-top:12px;"><strong>修正後全文</strong>（已套用全部修正）：</p><div class="corrected">' + esc(lastCorrected) + '</div>';
+  }
+  if (full && r.report_md){
+    html += '<p style="margin-top:12px;"><button class="ghost" id="dlReportBtn" type="button">下載完整報告（.md）</button></p>';
+  }
+  if (full){
+    html += '<p style="margin-top:12px;">需要真人把關？<a href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" style="color:#2DD4BF;font-weight:700;" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'verify_click\',{source:\'checker-full\'})">Verify 驗證報告 Tier 1 · US$149 →</a>（八節報告＋風險等級＋Pass／Fail 判定）</p>';
   }
   html += '<p class="fine">限制聲明：本報告不驗證事實真偽、不斷言文本由 AI 或人工產生；判讀以報告所載詞庫版號為基準。</p>';
   report.innerHTML = html;
   report.style.display = "block";
-  document.getElementById("fixBtn").style.display = official.length ? "inline-block" : "none";
+  document.getElementById("fixBtn").style.display = (full && official.length) ? "inline-block" : "none";
+  var gateBtn = document.getElementById("gateBtn");
+  if (gateBtn) gateBtn.addEventListener("click", unlockEmail);
+  var dlBtn = document.getElementById("dlReportBtn");
+  if (dlBtn) dlBtn.addEventListener("click", function(){
+    var blob = new Blob([r.report_md], { type: "text/markdown;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "locrank-verification-report.md";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
   document.getElementById("reportGate").style.display = "block";
   document.getElementById("siteAuditUpgrade").style.display = "block";
   // 手機上報告在摺線下：不自動捲動，使用者會以為按了沒反應（2026-12-12 客戶回報「没办法使用」）
@@ -433,6 +463,37 @@ function refreshQuota(){
 }
 refreshQuota();
 
+// 信箱門狀態：留過 email 的裝置存本機，後續檢查自動解鎖完整報告。
+var EMAIL_KEY = "lrk_email_v1";
+var lastText = "";
+function storedEmail(){ try { return localStorage.getItem(EMAIL_KEY) || ""; } catch (e) { return ""; } }
+
+function unlockEmail(){
+  var emailEl = document.getElementById("gateEmail");
+  var consentEl = document.getElementById("gateConsent");
+  var msg = document.getElementById("gateMsg");
+  var btn = document.getElementById("gateBtn");
+  var email = (emailEl.value || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ msg.textContent = "請填有效的 email。"; return; }
+  if (!consentEl.checked){ msg.textContent = "請先勾選同意接收。"; return; }
+  btn.disabled = true; btn.textContent = "解鎖中…";
+  fetchWithTimeout(API_BASE + "/v1/check-full", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ text: lastText, email: email, consent: true, client: "web-free-unlock" })
+  }, 12000).then(function(resp){
+    if (!resp.ok) throw new Error("api_" + resp.status);
+    return resp.json();
+  }).then(function(data){
+    try { localStorage.setItem(EMAIL_KEY, email); } catch (e) {}
+    if (typeof gtag === "function") gtag("event", "checker_email_unlock", { source: "checker-gate" });
+    renderReport(data, "api", true);
+  }).catch(function(){
+    btn.disabled = false; btn.textContent = "留 email 解鎖完整報告";
+    msg.textContent = "連線失敗，完整報告尚未解鎖，請再試一次。";
+  });
+}
+
 function run(){
   var text = document.getElementById("input").value;
   var report = document.getElementById("report");
@@ -447,20 +508,35 @@ function run(){
     report.innerHTML = '<p>免費檢查次數已用完（每台裝置 3 次）。下方有 Pipeline 試點與 Verify 驗證報告兩條路，或改走 Steam 健檢入口。</p>';
     return;
   }
+  lastText = text;
   var btn = document.getElementById("checkBtn");
   btn.disabled = true; btn.textContent = "檢查中…";
-  fetchWithTimeout(API_BASE + "/v1/check", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ text: text, client: "web-free" })
-  }, 12000).then(function(resp){
-    if (!resp.ok) throw new Error("api_" + resp.status);
-    return resp.json();
-  }).then(function(data){
-    renderReport(data, "api");
-  }).catch(function(){
-    // 優雅降級：API 未部署或連不上時退回本地檢查，頁面不壞死，並誠實標示模式。
-    renderReport(localCheck(text), "local");
+  var em = storedEmail();
+  var firstCall = em
+    ? fetchWithTimeout(API_BASE + "/v1/check-full", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text: text, email: em, consent: true, client: "web-free-unlock-auto" })
+      }, 12000).then(function(resp){
+        if (!resp.ok) throw new Error("api_" + resp.status);
+        return resp.json();
+      }).then(function(data){ renderReport(data, "api", true); })
+    : Promise.reject(new Error("no_email"));
+  firstCall.catch(function(){
+    return fetchWithTimeout(API_BASE + "/v1/check", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text: text, client: "web-free" })
+    }, 12000).then(function(resp){
+      if (!resp.ok) throw new Error("api_" + resp.status);
+      return resp.json();
+    }).then(function(data){
+      renderReport(data, "api", (data.summary && data.summary.total <= TEASER_LIMIT));
+    }).catch(function(){
+      // 優雅降級：API 未部署或連不上時退回本地檢查，頁面不壞死，並誠實標示模式。
+      var local = localCheck(text);
+      renderReport(local, "local", (local.summary && local.summary.total <= TEASER_LIMIT));
+    });
   }).then(function(){
     try { localStorage.setItem(FREE_CHECK_KEY, String(freeUsed() + 1)); } catch (e) {}
     refreshQuota();
