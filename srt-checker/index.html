@@ -262,7 +262,7 @@ function renderReport(r, mode, full){
   var counts = r.severity_counts || {S1: 0, S2: 0, S3: 0};
   var risk = riskOf(counts, r.char_count || 0);
   var officialAll = (r.hits || []).filter(function(h){ return h.provenance_grade !== "pending"; });
-  var official = full ? officialAll : officialAll.slice(0, TEASER_LIMIT);
+  var official = full ? officialAll : officialAll.slice().sort(function(a,b){ return (a.category==="字形"?1:0)-(b.category==="字形"?1:0); }).slice(0, TEASER_LIMIT);
   var pending = (r.hits || []).filter(function(h){ return h.provenance_grade === "pending"; });
   var summary = r.summary || { total: (counts.S1 || 0) + (counts.S2 || 0) + (counts.S3 || 0), severity_counts: counts, category_counts: null, worst_category: null, score: Math.max(0, 100 - 10 * (counts.S1 || 0) - 4 * (counts.S2 || 0) - 1 * (counts.S3 || 0)) };
   var locked = Math.max(0, (summary.total || 0) - official.length);
@@ -298,7 +298,7 @@ function renderReport(r, mode, full){
   }
   if (!full && locked > 0){
     html += '<div class="locked-box" id="emailGate">'
-      + '<p><strong>還有 ' + locked + ' 項問題未顯示。</strong>完整逐項明細（逐條對照時間軸）＋修正後字幕＋可下載的修正版 SRT 檔，留 email 立即解鎖（免費）。</p>'
+      + '<p><strong>還有 ' + locked + ' 項問題未顯示</strong>（含詞彙層的大陸用詞對照，不只是字形轉換）。完整逐項明細（逐條對照時間軸）＋修正後字幕＋可下載的修正版 SRT 檔，留 email 立即解鎖（免費）。</p>'
       + '<input type="email" id="gateEmail" placeholder="you@example.com" autocomplete="email" />'
       + '<label><input type="checkbox" id="gateConsent" /> 我同意接收完整報告與後續資訊，可隨時取消訂閱。字幕文字本身不儲存。</label>'
       + '<button class="primary" id="gateBtn" type="button">留 email 解鎖完整報告</button>'
@@ -311,7 +311,7 @@ function renderReport(r, mode, full){
   }
   if (full && lastParsed){
     var correctedSrt = buildCorrectedSrt(lastParsed, r.hits);
-    html += '<p style="margin-top:12px;"><strong>修正後字幕</strong>（已套用全部修正，條號與時間軸原樣保留）：</p><div class="corrected">' + esc(correctedSrt) + '</div>';
+    html += '<p style="margin-top:12px;"><strong>修正後字幕</strong>（已套用上方全部已確認修正，條號與時間軸原樣保留；詞庫未收錄或待核的詞彙可能仍保留原文，上架前請再人工掃一遍）：</p><div class="corrected">' + esc(correctedSrt) + '</div>';
     html += '<p style="margin-top:12px;"><button class="primary" id="dlSrtBtn" type="button">下載修正版 SRT 檔</button>'
       + (r.report_md ? ' <button class="ghost" id="dlReportBtn" type="button">下載完整報告（.md）</button>' : '') + '</p>';
   }

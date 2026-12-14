@@ -112,7 +112,7 @@
 <div class="wrap">
   <a class="back" href="/">← 回首頁</a>
   <h1>簡轉繁用詞<span class="accent">檢查工具</span></h1>
-  <p class="lead">把文字貼進來，免費產生一份迷你驗證報告：健康分數、問題總數、前 5 項逐項命中（原文 → 台灣說法，附級別）與整體摘要（分類統計、風險分布）即時顯示；完整逐項明細與可下載報告屬付費層。檢查優先由雲端 API 以最新詞庫執行並標示詞庫版號；連不上時自動改用瀏覽器本地詞表，不會讓你卡住。</p>
+  <p class="lead">把文字貼進來，健康分數、問題總數與前 2 項逐項命中（原文 → 台灣說法，附級別）免費即時顯示；完整逐項明細、修正後全文與可下載報告，留 email 立即解鎖（免費）。檢查優先由雲端 API 以最新詞庫執行並標示詞庫版號；連不上時自動改用瀏覽器本地詞表，不會讓你卡住。</p>
 
   <textarea id="input" placeholder="把要檢查的文字貼在這裡，例如：這款軟件的視頻質量很好，支持在線搜索和打印。"></textarea>
   <div class="row">
@@ -221,7 +221,7 @@
 
   <div class="cta-box">
     檢查只是第一步 — 完整版《台灣用詞自查清單》含逐項檢查流程與改稿範例：<a href="https://zidug.gumroad.com/l/tortsw" target="_blank" rel="noopener">Gumroad 完整版 US$7</a><br/>
-    先拿免費的：<a href="/free/">《台灣用詞對照精華表》免費下載</a> ｜ 想要真人審閱？<a href="/quote/">報價計算器</a>（第一頁免費試審）<br/>字幕檔要逐條檢查？<a href="/srt-checker/">SRT 字幕用詞檢查</a>（貼上字幕，逐條標出大陸用詞）<br/>先測測自己的程度：<a href="/quiz/">10 題台繁程度測驗</a>（約 2 分鐘，答完立即看分級與下一步）<br/>整批簡中內容要換成台灣說法？<a href="/simplified-to-taiwan-review/">簡中 → 台灣繁中在地化審閱</a>（逐頁改成台灣用詞）<br/>想先試一支？<a href="/trial/">付費試剪／試譯 US$30</a>（2 個工作天交付）
+    先拿免費的：<a href="/free/?utm_source=checker&utm_medium=tool&utm_campaign=checker-cta">《台灣用詞對照精華表》免費下載</a> ｜ 想要真人審閱？<a href="/quote/">報價計算器</a>（第一頁免費試審）<br/>字幕檔要逐條檢查？<a href="/srt-checker/">SRT 字幕用詞檢查</a>（貼上字幕，逐條標出大陸用詞）<br/>先測測自己的程度：<a href="/quiz/">10 題台繁程度測驗</a>（約 2 分鐘，答完立即看分級與下一步）<br/>整批簡中內容要換成台灣說法？<a href="/simplified-to-taiwan-review/">簡中 → 台灣繁中在地化審閱</a>（逐頁改成台灣用詞）<br/>想先試一支？<a href="/trial/">付費試剪／試譯 US$30</a>（2 個工作天交付）
 想知道為什麼簡轉繁不等於在地化？<a href="/blog/jianzhuanfan-not-localization/">7 個品牌最常踩的用詞地雷</a><br/>
   </div>
 
@@ -282,7 +282,7 @@
     <strong>對照表看完了？把整份文案一次顧好</strong><br/>
     完整精華表有逐項檢查流程與改稿範例，留 email 免費領取；要真人逐項審閱，第一頁免費試審。<br/>
     <a class="gate-btn" href="/free/?utm_source=checker&utm_medium=tool&utm_campaign=checker-footer">免費領取對照精華表 →</a><br/>
-    <a class="upgrade-btn" href="/quote/?utm_source=checker_footer">申請第一頁免費試審 →</a>
+    <a class="upgrade-btn" href="/quote/?utm_source=checker&utm_medium=tool&utm_campaign=checker-footer">申請第一頁免費試審 →</a>
   </div>
 </div>
 
@@ -358,7 +358,7 @@ function renderReport(r, mode, full){
   var counts = r.severity_counts || {S1: 0, S2: 0, S3: 0};
   var risk = riskOf(counts, r.char_count || 0);
   var officialAll = (r.hits || []).filter(function(h){ return h.provenance_grade !== "pending"; });
-  var official = full ? officialAll : officialAll.slice(0, TEASER_LIMIT);
+  var official = full ? officialAll : officialAll.slice().sort(function(a,b){ return (a.category==="字形"?1:0)-(b.category==="字形"?1:0); }).slice(0, TEASER_LIMIT);
   var pending = (r.hits || []).filter(function(h){ return h.provenance_grade === "pending"; });
   var summary = r.summary || { total: (counts.S1 || 0) + (counts.S2 || 0) + (counts.S3 || 0), severity_counts: counts, category_counts: null, worst_category: null, score: Math.max(0, 100 - 10 * (counts.S1 || 0) - 4 * (counts.S2 || 0) - 1 * (counts.S3 || 0)) };
   var locked = Math.max(0, (summary.total || 0) - official.length);
@@ -392,7 +392,7 @@ function renderReport(r, mode, full){
   }
   if (!full && locked > 0){
     html += '<div class="locked-box" id="emailGate">'
-      + '<p><strong>還有 ' + locked + ' 項問題未顯示。</strong>完整逐項明細＋修正後全文＋可下載報告，留 email 立即解鎖（免費）。</p>'
+      + '<p><strong>還有 ' + locked + ' 項問題未顯示</strong>（含詞彙層的大陸用詞對照，不只是字形轉換）。完整逐項明細＋修正後全文＋可下載報告，留 email 立即解鎖（免費）。</p>'
       + '<input type="email" id="gateEmail" placeholder="you@example.com" autocomplete="email" />'
       + '<label><input type="checkbox" id="gateConsent" /> 我同意接收完整報告與後續資訊，可隨時取消訂閱。檢查文字本身不儲存。</label>'
       + '<button class="primary" id="gateBtn" type="button">留 email 解鎖完整報告</button>'
@@ -406,7 +406,7 @@ function renderReport(r, mode, full){
     }).join("");
   }
   if (full && lastCorrected){
-    html += '<p style="margin-top:12px;"><strong>修正後全文</strong>（已套用全部修正）：</p><div class="corrected">' + esc(lastCorrected) + '</div>';
+    html += '<p style="margin-top:12px;"><strong>修正後全文</strong>（已套用上方全部已確認修正；詞庫未收錄或待核的詞彙可能仍保留原文，發布前請再人工掃一遍）：</p><div class="corrected">' + esc(lastCorrected) + '</div>';
   }
   if (full && r.report_md){
     html += '<p style="margin-top:12px;"><button class="ghost" id="dlReportBtn" type="button">下載完整報告（.md）</button></p>';
@@ -590,7 +590,7 @@ document.getElementById("waitlistForm").addEventListener("submit", function(ev){
 });
 </script>
 <script src="/assets/widget.js" data-api="https://hankloc-ai-support.z2idugagr.workers.dev" defer></script>
-<script src="/assets/lang-switch.js" defer></script><div style="background:#10201E;border:1px solid #2DD4BF;border-radius:12px;padding:20px 22px;margin:26px 0"><div style="color:#2DD4BF;font-weight:800;font-size:1.05rem;margin-bottom:6px">Checker Pro ＋ 337 詞彙總表</div><p style="color:#E6F2EF;margin:0 0 12px;line-height:1.65">免費檢查器只顯示部分結果。Checker Pro（US$29，一次性買斷）解鎖完整問題清單與可下載報告；《337 詞彙總表》（US$9）是檢查器背後的完整對照表，離線查閱、寫稿前自查都好用。</p><a href="https://zidug.gumroad.com/l/owcuj?utm_source=website&utm_medium=site&utm_campaign=product-push-1205" target="_blank" rel="noopener" style="display:inline-block;background:#2DD4BF;color:#10201E;font-weight:800;padding:10px 18px;border-radius:8px;text-decoration:none">在 Gumroad 購買 Checker Pro · US$29 起</a><p style="margin:12px 0 0"><a href="https://zidug.gumroad.com/l/sjtrr?utm_source=website&utm_medium=site&utm_campaign=product-push-1205" target="_blank" rel="noopener" style="color:#2DD4BF;font-weight:700">337 詞彙總表（US$9）→</a></p></div>
+<script src="/assets/lang-switch.js" defer></script><div style="background:#10201E;border:1px solid #2DD4BF;border-radius:12px;padding:20px 22px;margin:26px 0"><div style="color:#2DD4BF;font-weight:800;font-size:1.05rem;margin-bottom:6px">Steam 健檢 Pro ＋ 337 詞彙總表</div><p style="color:#E6F2EF;margin:0 0 12px;line-height:1.65">本頁完整報告留 email 免費解鎖。Steam 商店頁要整段健檢：Steam TC Health Check Pro（US$29，一次性買斷）解鎖健檢入口的完整問題清單；《337 詞彙總表》（US$9）是檢查器背後的完整對照表，離線查閱、寫稿前自查都好用。</p><a href="https://zidug.gumroad.com/l/owcuj?utm_source=website&utm_medium=site&utm_campaign=product-push-1205" target="_blank" rel="noopener" style="display:inline-block;background:#2DD4BF;color:#10201E;font-weight:800;padding:10px 18px;border-radius:8px;text-decoration:none">在 Gumroad 購買 Steam 健檢 Pro · US$29</a><p style="margin:12px 0 0"><a href="https://zidug.gumroad.com/l/sjtrr?utm_source=website&utm_medium=site&utm_campaign=product-push-1205" target="_blank" rel="noopener" style="color:#2DD4BF;font-weight:700">337 詞彙總表（US$9）→</a></p></div>
 <p style="font-size:.85rem;opacity:.75;text-align:center;padding:14px 10px;line-height:1.7">隱私說明：本站使用 Google Analytics 與 Microsoft Clarity 進行匿名流量分析。聯絡信箱：<a href="mailto:hello@hankloc.com">hello@hankloc.com</a></p>
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(!a||typeof gtag!=='function')return;var href=a.getAttribute('href')||'';if(href.indexOf('gumroad.com')>-1){var m=href.match(/gumroad\.com\/l\/([^\/?#]+)/);gtag('event','gumroad_click',{product_slug:m?m[1]:'store',link_url:href});}else if(href.indexOf('docs.google.com/forms')>-1){gtag('event','trial_form_click',{link_url:href});}});
