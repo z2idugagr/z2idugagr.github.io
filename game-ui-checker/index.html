@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Game UI String Table Checker for Taiwan Traditional Chinese | LocRank</title>
+<meta name="description" content="Paste your game UI string table (CSV, JSON, or key=value) and check the Taiwan Traditional Chinese strings for mainland wording and simplified residue. Score, total, and the first 2 findings are free. Full findings and a corrected string table unlock with email." />
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zju3bk7mj0");
+</script>
+<link rel="canonical" href="https://locrank.com/game-ui-checker/" />
+<meta property="og:url" content="https://locrank.com/game-ui-checker/" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Noto Sans TC", sans-serif; background: #10201E; color: #E7EEF5; min-height: 100vh; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 60px; }
+  /* Mobile floating widgets (language button / AI assistant, fixed bottom corners, up to about 78px)
+     must not cover the footer: body bottom padding lets the last line scroll above them
+     (same fix as checker and SRT pages, 2026-12-12; the privacy line sits outside .wrap) */
+  @media (max-width: 640px) { body { padding-bottom: 120px; } }
+  a.back { color: #A9BAC9; text-decoration: none; font-size: 14px; }
+  h1 { font-size: 29px; font-weight: 900; margin: 16px 0 8px; line-height: 1.4; }
+  h1 .accent { color: #2DD4BF; }
+  p.lead { color: #B9CADA; line-height: 1.8; margin-bottom: 22px; }
+  textarea { width: 100%; min-height: 220px; padding: 14px; border-radius: 12px; border: 1px solid #1F403A; background: #132E2A; color: #E7EEF5; font-size: 16px; font-family: inherit; line-height: 1.7; resize: vertical; }
+  .row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  button { cursor: pointer; border: none; border-radius: 10px; padding: 13px 22px; font-size: 16px; font-weight: 900; font-family: inherit; }
+  .primary { background: #2DD4BF; color: #132E2A; }
+  .ghost { background: transparent; color: #B9CADA; border: 1px solid #1F403A; }
+  .cta-box { margin-top: 26px; background: #132E2A; border: 1px dashed #2DD4BF; border-radius: 12px; padding: 18px; text-align: center; line-height: 1.8; color: #B9CADA; }
+  .cta-box a { color: #2DD4BF; font-weight: 700; }
+  .report-gate, .upgrade-box { display: none; margin-top: 18px; border-radius: 12px; padding: 18px; line-height: 1.8; }
+  .report-gate { background: #132E2A; border: 1px solid #2DD4BF; }
+  .report-gate h2, .upgrade-box h2 { font-size: 20px; margin-bottom: 6px; }
+  .report-gate p, .upgrade-box p { color: #B9CADA; }
+  .gate-btn, .upgrade-btn { display: inline-block; margin-top: 12px; border-radius: 10px; padding: 12px 18px; font-weight: 900; text-decoration: none; }
+  .gate-btn { background: #2DD4BF; color: #132E2A; } .cta-box a.gate-btn { color: #132E2A; }
+  .upgrade-box { background: #132E2A; border: 1px dashed #2DD4BF; }
+  .fine { color: #A9BAC9; font-size: 13px; line-height: 1.7; margin-top: 18px; }
+  .report { display: none; margin-top: 20px; background: #132E2A; border: 1px solid #1F403A; border-radius: 12px; padding: 18px; line-height: 1.8; }
+  .report h2 { font-size: 20px; margin-bottom: 4px; }
+  .report .meta { color: #A9BAC9; font-size: 13px; }
+  .risk { display: inline-block; border-radius: 8px; padding: 2px 12px; font-weight: 900; margin: 8px 0 4px; }
+  .risk-high { background: #5B2320; color: #FF8A80; }
+  .risk-mid { background: #4A3A14; color: #FFD166; }
+  .risk-low { background: #1B3A2F; color: #2DD4BF; }
+  .risk-none { background: #1B3A2F; color: #2DD4BF; }
+  .sev { display: inline-block; min-width: 30px; text-align: center; border-radius: 5px; font-size: 12px; font-weight: 900; padding: 0 5px; margin-right: 6px; }
+  .sev-S1 { background: #5B2320; color: #FF8A80; }
+  .sev-S2 { background: #4A3A14; color: #FFD166; }
+  .sev-S3 { background: #24443E; color: #B9CADA; }
+  .hit { background: #10201E; border-left: 4px solid #2DD4BF; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; line-height: 1.7; }
+  .hit .w { color: #FF8A80; font-weight: 900; }
+  .hit .r { color: #2DD4BF; font-weight: 900; }
+  .hit .note { color: #B9CADA; font-size: 14px; }
+  .hit .key-ref { color: #A9BAC9; font-size: 13px; word-break: break-all; }
+  .hit .key-ref code { color: #2DD4BF; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .hit .orig-value { color: #E7EEF5; word-break: break-word; }
+  .corrected { background: #10201E; border: 1px solid #1F403A; border-radius: 10px; padding: 14px 16px; white-space: pre-wrap; word-break: break-word; margin-top: 8px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
+  .mode-badge { display: inline-block; font-size: 12px; border: 1px solid #1F403A; border-radius: 20px; padding: 1px 10px; color: #A9BAC9; margin-left: 8px; }
+  .score-line { font-size: 17px; font-weight: 700; margin-top: 6px; }
+  .score-line .score-n { color: #2DD4BF; font-size: 30px; font-weight: 900; }
+  .summary-box { background: #10201E; border: 1px solid #1F403A; border-radius: 10px; padding: 12px 16px; margin-top: 12px; line-height: 1.9; }
+  .summary-box .sb-t { font-weight: 900; color: #E7EEF5; }
+  .locked-box { border: 1px dashed #2DD4BF; border-radius: 8px; padding: 12px 16px; margin-top: 12px; line-height: 1.8; color: #B9CADA; }
+  .locked-box a { color: #2DD4BF; font-weight: 700; }
+  /* Email gate (2026-12-12 founder order): score is free, full report for an email */
+  #emailGate input[type="email"] { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid #1F403A; background: #132E2A; color: #E7EEF5; font-size: 16px; font-family: inherit; margin: 10px 0 8px; }
+  #emailGate label { display: block; font-size: 14px; line-height: 1.6; margin-bottom: 10px; }
+  #emailGate button { width: 100%; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Game UI String Table Checker for Taiwan Traditional Chinese","url":"https://locrank.com/game-ui-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Hank Chen","url":"https://locrank.com/"}},{"@type":"Organization","name":"Hank Chen","url":"https://locrank.com/","sameAs":["https://www.instagram.com/a2idugagr/","https://www.tiktok.com/@oni.exe7","https://www.youtube.com/@HankChenTW-k8l","https://www.fiverr.com/chenhank372","https://www.linkedin.com/in/hank-chen-063307382","https://bsky.app/profile/hankchentw.bsky.social"],"areaServed":"TW","knowsLanguage":["zh-Hant-TW","en"]}]}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KXDGRZBR4K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KXDGRZBR4K');
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" /><meta property="og:title" content="Game UI String Table Checker for Taiwan Traditional Chinese" /><meta property="og:description" content="Paste a CSV, JSON, or key=value string table. We flag mainland wording and simplified residue in your Taiwan build, key by key. Score and first 2 findings free." /><meta property="og:type" content="website" /><meta property="og:url" content="https://locrank.com/game-ui-checker/" /><meta property="og:image" content="https://locrank.com/assets/og-checker.png" /></head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">← Back to home</a>
+  <h1>Game UI <span class="accent">String Table Checker</span></h1>
+  <p class="lead">Shipping a Taiwan Traditional Chinese build? Paste your UI string table below and check it before release. CSV, JSON, and key=value formats are supported, placeholders such as {0}, %s, and {name} are left untouched, and every finding names the string key it came from. The health score, the total count, and the first 2 findings are free. The full findings and a corrected string table you can download unlock with an email. The free check covers the first 2,000 characters of string values per run, so paste your riskiest table first. Full game localization review is available below.</p>
+
+  <textarea id="input" placeholder="Paste your string table here, for example:&#10;key,zh-TW&#10;menu.start,開始遊戲&#10;settings.video,視頻設置&#10;hud.score,{name} 的分數：{0}"></textarea>
+  <div class="row">
+    <button class="primary" id="checkBtn">Check my string table</button>
+    <button class="ghost" id="sampleBtn">Try a sample table</button>
+  </div>
+  <p class="fine" id="freeQuotaNote">Free version: 3 checks per device.</p>
+
+  <div class="report" id="report" aria-live="polite"></div>
+
+  <section class="upgrade-box" id="quotaGate" style="display:none" aria-live="polite">
+    <h2>Free checks used up (3 per device)</h2>
+    <p>To get the whole string table reviewed, two options:</p>
+    <p style="margin-top:10px"><a class="gate-btn" href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','verify_click',{source:'gameui-quota'})">Verify report Tier 1 · US$149 →</a></p>
+    <p class="fine">An eight-section verification report with a risk level and a Pass/Fail call, for content like the table you just checked.</p>
+    <p style="margin-top:10px"><a class="gate-btn" href="/trial/">Paid trial US$30 →</a></p>
+    <p class="fine">Send one batch first and judge the result before committing to the full table. Delivered in 2 business days.</p>
+    <p style="margin-top:10px">Or use the <a href="/checker/" style="color:#2DD4BF;font-weight:700;">general text checker</a> for store copy and patch notes.</p>
+  </section>
+
+  <section class="report-gate" id="reportGate" aria-live="polite">
+    <h2>Unlock the full report with an email, and take the reference sheets too</h2>
+    <p>The score, the total, and the first 2 findings are free. Leave an email to unlock every finding with its string key, the corrected string table with a download, and two reference assets: a 42-pair Taiwan wording cheat sheet (instant download on the claim page) and the full 152-rule list (sent by email). Your email is only used to send the report and the assets, and you can unsubscribe at any time.</p>
+    <a class="gate-btn" href="/free/?utm_source=game-ui-checker&utm_medium=tool&utm_campaign=email-gate">Leave an email and claim →</a>
+    <p class="fine">Want a human to review the full table? Start with one batch: <a href="/trial/" style="color:#2DD4BF;font-weight:700;">paid trial US$30</a> (delivered in 2 business days).</p>
+  </section>
+
+  <div class="cta-box">
+    <strong>The check is only the first step</strong><br/>
+    Store page and patch note copy: <a href="/checker/">Taiwan wording checker</a> · Subtitle files: <a href="/srt-checker/">SRT subtitle checker</a><br/>
+    Free first: <a href="/free/?utm_source=game-ui-checker&utm_medium=tool&utm_campaign=email-gate">Taiwan wording cheat sheet (free download)</a> ｜ Try one batch first? <a href="/trial/">Paid trial US$30</a> (delivered in 2 business days)
+  </div>
+
+  <p class="fine">How it works and its limits: the checker matches your string values against a Taiwan wording termbase, so it flags spots worth a human look rather than making final context calls. Placeholders ({0}, %s, {name}), rich text tags, and escape sequences are preserved in the corrected table. Keys, entry order, and your format (CSV columns, JSON structure, or key=value lines) are preserved as far as feasible. Comments, original spacing, and quoting style are not preserved, and nested YAML indentation is flattened to plain keys, so diff the download before you commit it. Checks run on a cloud API first. Your string values are not stored on the server. The cloud check only records matched terms and character counts (never your original text) to grow the termbase. Every report counts toward the 3 free checks per device, whether it ran in the cloud or locally. If the cloud is unreachable, the check runs in your browser with a smaller local word list, and local checks do not feed the termbase.</p>
+</div>
+
+<script>
+// === Game UI string table checker variant (2026-12-16 build; list-growth schedule) ===
+// Same checker engine and email gate as the SRT variant (2026-12-12 founder
+// order): score + total + first 2 findings free; full findings with string
+// keys + corrected string table download unlock via /v1/check-full with an
+// email and consent. Measurement client tags: web-gameui (free check),
+// web-gameui-unlock (first unlock), web-gameui-unlock-auto (stored email).
+var API_BASE = "https://locrank-checker-api.z2idugagr.workers.dev";
+var FREE_MAX_CHARS = 2000; // matches the API free path MAX_CHARS (counted on joined string values)
+var FREE_PREVIEW_LIMIT = 5; // API free shape detail cap; this page previews only TEASER_LIMIT findings
+var TEASER_LIMIT = 2;
+var DICT = [{"wrong": "觀看視頻", "right": "看影片", "note": "「視頻」在台灣說「影片」"}, {"wrong": "網絡行銷", "right": "網路行銷", "note": "「網絡」在台灣說「網路」"}, {"wrong": "信息通知", "right": "訊息通知", "note": "「信息」在台灣說「訊息／資訊」"}, {"wrong": "在線客服", "right": "線上客服", "note": "台灣說「線上」"}, {"wrong": "大年三十", "right": "除夕", "note": "台灣說「除夕」"}, {"wrong": "高質量", "right": "高品質", "note": "「質量」在台灣指物理的 mass，品質才用「高品質」"}, {"wrong": "性價比", "right": "CP 值", "note": "台灣行銷與口語都說 CP 值"}, {"wrong": "方便面", "right": "泡麵", "note": "instant noodles 台灣叫泡麵"}, {"wrong": "出租車", "right": "計程車", "note": "taxi 台灣叫計程車"}, {"wrong": "公交車", "right": "公車", "note": "bus 台灣叫公車"}, {"wrong": "倒計時", "right": "倒數", "note": "countdown 台灣說「倒數」"}, {"wrong": "接地氣", "right": "親民", "note": "品牌文案說「親民／貼近在地」"}, {"wrong": "軟件", "right": "軟體", "note": "software 台灣一律說「軟體」"}, {"wrong": "視頻", "right": "影片", "note": "video 台灣說「影片」"}, {"wrong": "網絡", "right": "網路", "note": "network 台灣說「網路」"}, {"wrong": "信息", "right": "訊息", "note": "message 台灣說「訊息」；正式文件用「資訊」"}, {"wrong": "搜索", "right": "搜尋", "note": "search 台灣說「搜尋」"}, {"wrong": "打印", "right": "列印", "note": "print 台灣說「列印」，機器叫印表機"}, {"wrong": "默認", "right": "預設", "note": "default 台灣說「預設」"}, {"wrong": "設置", "right": "設定", "note": "settings 台灣說「設定」"}, {"wrong": "登錄", "right": "登入", "note": "log in 台灣說「登入」"}, {"wrong": "賬戶", "right": "帳戶", "note": "account 用「帳」不「賬」"}, {"wrong": "賬單", "right": "帳單", "note": "bill 用「帳」不「賬」"}, {"wrong": "用戶", "right": "使用者", "note": "user 消費端說「使用者」"}, {"wrong": "短信", "right": "簡訊", "note": "SMS 台灣說「簡訊」"}, {"wrong": "屏幕", "right": "螢幕", "note": "screen 台灣說「螢幕」"}, {"wrong": "鼠標", "right": "滑鼠", "note": "mouse 台灣說「滑鼠」"}, {"wrong": "菜單", "right": "選單", "note": "軟體介面的 menu 是「選單」；餐廳的才是菜單"}, {"wrong": "程序", "right": "程式", "note": "program 台灣說「程式」；「程序」指行政流程"}, {"wrong": "激活", "right": "啟用", "note": "activate 台灣說「啟用／啟動」"}, {"wrong": "質量", "right": "品質", "note": "quality 台灣說「品質」"}, {"wrong": "土豆", "right": "馬鈴薯", "note": "potato 是「馬鈴薯」；台語的土豆指花生"}, {"wrong": "盒飯", "right": "便當", "note": "boxed meal 台灣叫便當"}, {"wrong": "地鐵", "right": "捷運", "note": "台北、高雄的系統叫捷運"}, {"wrong": "小區", "right": "社區", "note": "residential community 台灣說「社區」"}, {"wrong": "空調", "right": "冷氣", "note": "日常說「冷氣」；「空調」偏工程用語"}, {"wrong": "酸奶", "right": "優酪乳", "note": "yogurt drink 台灣叫優酪乳"}, {"wrong": "水平", "right": "水準", "note": "指程度時用「水準」，如服務水準"}, {"wrong": "包郵", "right": "免運", "note": "free shipping 台灣說「免運」"}, {"wrong": "爆款", "right": "熱銷商品", "note": "台灣說「熱銷／人氣商品」"}, {"wrong": "大促", "right": "促銷", "note": "台灣說「促銷／優惠活動」"}, {"wrong": "手信", "right": "伴手禮", "note": "souvenir 台灣說「伴手禮」"}, {"wrong": "菠蘿", "right": "鳳梨", "note": "pineapple 台灣說「鳳梨」；「菠蘿」為中國大陸用語（出處：教育部重編國語辭典「鳳梨」；2026-12-02 品管核對後補入）"}];
+var S1_WORDS = {"賬戶": 1, "賬單": 1, "激活碼": 1}; // aligned with the API check.js S1 rule (finance / account terms)
+
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+// ---- Placeholder masking: same-length blanking so offsets stay valid and
+// corrections never touch {0}, %s, {name}, ${var}, rich text tags, or BBCode.
+function maskPlaceholders(s){
+  return s.replace(/\{[^{}]*\}|\$\{[^{}]*\}|%(\d+\$)?[-+ 0-9.]*[sdifouxXeEfFgGc%]|<[^>]+>|\[\/?[a-zA-Z][^\]]*\]/g, function(m){
+    return m.replace(/[^\n]/g, " ");
+  });
+}
+
+// ---- String table parsing: CSV / TSV / semicolon, JSON (flat, nested, or
+// array of objects), key=value / key: value (properties, ini sections,
+// quoted keys), Android strings.xml entries, plain lines as a last resort.
+function parseCsvRows(text, delim){
+  var rows = [], row = [], field = "", inQuotes = false, i, c;
+  for (i = 0; i < text.length; i++){
+    c = text[i];
+    if (inQuotes){
+      if (c === '"'){
+        if (text[i + 1] === '"'){ field += '"'; i++; }
+        else inQuotes = false;
+      } else field += c;
+    } else if (c === '"' && field === ""){
+      inQuotes = true;
+    } else if (c === delim){
+      row.push(field); field = "";
+    } else if (c === "\n"){
+      row.push(field); field = ""; rows.push(row); row = [];
+    } else if (c !== "\r"){
+      field += c;
+    }
+  }
+  row.push(field); rows.push(row);
+  return rows.filter(function(r){ return r.some(function(f){ return f.trim() !== ""; }); });
+}
+function csvField(v, delim){
+  v = String(v == null ? "" : v);
+  if (v.indexOf(delim) > -1 || v.indexOf('"') > -1 || v.indexOf("\n") > -1){
+    return '"' + v.replace(/"/g, '""') + '"';
+  }
+  return v;
+}
+var KEY_COL_RE = /^(key|id|name|string_?id|string_?key|identifier)$/i;
+var VALUE_COL_RES = [/zh[-_ ]?(tw|hant)/i, /^(tc|traditional|taiwan|zh[-_ ]?traditional)$/i, /^(value|text|translation|target|string)$/i, /zh/i];
+function parseDelimited(text){
+  var firstLine = text.split("\n").filter(function(l){ return l.trim() !== ""; })[0] || "";
+  var delim = [",", "\t", ";"].sort(function(a, b){
+    return firstLine.split(b).length - firstLine.split(a).length;
+  })[0];
+  if (firstLine.split(delim).length < 2) return null;
+  var rows = parseCsvRows(text, delim);
+  if (!rows.length) return null;
+  var header = rows[0].map(function(h){ return h.trim(); });
+  var keyCol = -1, valueCol = -1, hasHeader = false, i, j;
+  for (i = 0; i < header.length; i++) if (KEY_COL_RE.test(header[i])) { keyCol = i; hasHeader = true; }
+  for (j = 0; j < VALUE_COL_RES.length && valueCol < 0; j++){
+    for (i = 0; i < header.length; i++){
+      if (i !== keyCol && VALUE_COL_RES[j].test(header[i])){ valueCol = i; hasHeader = true; break; }
+    }
+  }
+  if (keyCol < 0) keyCol = 0;
+  if (valueCol < 0) valueCol = header.length > 1 ? 1 : -1;
+  if (valueCol < 0 || valueCol === keyCol) return null;
+  var entries = [];
+  rows.slice(hasHeader ? 1 : 0).forEach(function(r, idx){
+    var key = (r[keyCol] || "").trim();
+    var value = r[valueCol] == null ? "" : r[valueCol];
+    if (!key || value.trim() === "") return;
+    entries.push({ key: key, value: value, row: hasHeader ? idx + 1 : idx });
+  });
+  if (!entries.length) return null;
+  return { format: delim === "\t" ? "tsv" : "csv", entries: entries, rows: rows, delim: delim, valueCol: valueCol };
+}
+var JSON_KEY_FIELDS = ["key", "id", "name", "string_id", "stringId"];
+var JSON_VALUE_FIELDS = ["value", "text", "zh-TW", "zh_TW", "tc", "translation", "target", "string"];
+function parseJsonTable(text){
+  var data;
+  try { data = JSON.parse(text); }
+  catch (e){
+    try { data = JSON.parse(text.replace(/,\s*([}\]])/g, "$1")); } // tolerate trailing commas
+    catch (e2){ return null; }
+  }
+  var entries = [];
+  function walk(node, path){
+    if (typeof node === "string"){
+      if (node.trim() !== "") entries.push({ key: path.join("."), value: node, path: path.slice() });
+      return;
+    }
+    if (Array.isArray(node)){
+      node.forEach(function(item, idx){
+        if (item && typeof item === "object" && !Array.isArray(item)){
+          var kf = JSON_KEY_FIELDS.filter(function(f){ return typeof item[f] === "string"; })[0];
+          var vf = JSON_VALUE_FIELDS.filter(function(f){ return typeof item[f] === "string"; })[0];
+          if (kf && vf){
+            if (item[vf].trim() !== "") entries.push({ key: item[kf], value: item[vf], path: path.concat([idx, vf]) });
+            return;
+          }
+        }
+        walk(item, path.concat([idx]));
+      });
+      return;
+    }
+    if (node && typeof node === "object"){
+      Object.keys(node).forEach(function(k){ walk(node[k], path.concat([k])); });
+    }
+  }
+  walk(data, []);
+  if (!entries.length) return null;
+  return { format: "json", entries: entries, data: data };
+}
+function unquote(v){
+  v = v.trim();
+  if (v.length >= 2 && ((v[0] === '"' && v[v.length - 1] === '"') || (v[0] === "'" && v[v.length - 1] === "'"))){
+    return v.slice(1, -1);
+  }
+  return v;
+}
+function parseKeyValue(text){
+  var entries = [], section = "";
+  text.split("\n").forEach(function(line){
+    var t = line.trim();
+    if (!t || t.indexOf("#") === 0 || t.indexOf("//") === 0 || t.indexOf(";") === 0) return;
+    var sec = t.match(/^\[([^\]]+)\]$/);
+    if (sec){ section = sec[1].trim(); return; }
+    var m = t.match(/^["']?([A-Za-z0-9_.\-\/ ]+?)["']?\s*[:=]\s*(.*)$/);
+    if (!m) return;
+    var key = m[1].trim();
+    var value = unquote(m[2].replace(/,\s*$/, ""));
+    if (!key || value.trim() === "") return;
+    entries.push({ key: section ? section + "." + key : key, value: value, section: section, bareKey: key });
+  });
+  if (!entries.length) return null;
+  return { format: "keyvalue", entries: entries };
+}
+function parseAndroidXml(text){
+  var entries = [], re = /<string\s+[^>]*name\s*=\s*"([^"]+)"[^>]*>([\s\S]*?)<\/string>/g, m;
+  while ((m = re.exec(text)) !== null){
+    var value = m[2].replace(/<[^>]+>/g, "");
+    if (value.trim() === "") continue;
+    entries.push({ key: m[1], value: value });
+  }
+  if (!entries.length) return null;
+  return { format: "xml", entries: entries };
+}
+function parseStringTable(raw){
+  var text = String(raw || "").replace(/^﻿/, "").replace(/\r\n?/g, "\n").trim();
+  if (!text) return null;
+  var parsed = null;
+  if (text[0] === "{" || text[0] === "[") parsed = parseJsonTable(text);
+  if (!parsed && text.indexOf("<string") > -1) parsed = parseAndroidXml(text);
+  if (!parsed){
+    var lines = text.split("\n").filter(function(l){ return l.trim() !== ""; });
+    var kvLines = lines.filter(function(l){
+      return /^\s*["']?[A-Za-z0-9_.\-\/ ]+?["']?\s*[:=]/.test(l) && !/^\s*(key|id)\s*[,;\t]/i.test(l);
+    }).length;
+    if (lines.length && kvLines / lines.length >= 0.5) parsed = parseKeyValue(text);
+  }
+  if (!parsed) parsed = parseDelimited(text);
+  if (!parsed) parsed = parseKeyValue(text);
+  if (!parsed){
+    // Plain lines: one string per line, keyed by line number.
+    var plain = text.split("\n").filter(function(l){ return l.trim() !== ""; })
+      .map(function(l, i){ return { key: "line-" + (i + 1), value: l.trim() }; });
+    if (!plain.length) return null;
+    parsed = { format: "plain", entries: plain };
+  }
+  parsed.entries.forEach(function(e){ e.checkText = maskPlaceholders(e.value); });
+  return parsed;
+}
+
+// Join entry values into one check text and record each entry's span, so a
+// hit offset maps back to its string key (same pattern as the SRT variant).
+function joinEntries(entries){
+  var parts = [], pos = 0;
+  entries.forEach(function(e){
+    e.start = pos;
+    e.end = pos + e.checkText.length;
+    parts.push(e.checkText);
+    pos = e.end + 1; // "\n" separator
+  });
+  return parts.join("\n");
+}
+function entryOf(entries, offset){
+  for (var i = 0; i < entries.length; i++){
+    if (offset >= entries[i].start && offset < entries[i].end) return entries[i];
+  }
+  return null;
+}
+
+// ---- Local fallback engine: same logic as the checker page, normalized to
+// the API report shape. Runs on placeholder-masked text.
+function findHits(text){
+  var hits = []; var occupied = [];
+  DICT.forEach(function(d){
+    var idx = 0;
+    while (true){
+      var i = text.indexOf(d.wrong, idx);
+      if (i < 0) break;
+      var overlap = occupied.some(function(o){ return i < o.end && i + d.wrong.length > o.start; });
+      if (!overlap){ hits.push({start: i, end: i + d.wrong.length, d: d}); occupied.push({start: i, end: i + d.wrong.length}); }
+      idx = i + 1;
+    }
+  });
+  hits.sort(function(a, b){ return a.start - b.start; });
+  return hits;
+}
+function localCheck(text){
+  var truncated = text.length > FREE_MAX_CHARS;
+  var body = truncated ? text.slice(0, FREE_MAX_CHARS) : text;
+  var raw = findHits(body);
+  var counts = {S1: 0, S2: 0, S3: 0};
+  var all = raw.map(function(h){
+    var sev = S1_WORDS[h.d.wrong] ? "S1" : "S2";
+    counts[sev]++;
+    return { start: h.start, end: h.end, found: h.d.wrong, suggest: h.d.right, severity: sev, note: h.d.note, layer: "L1", provenance_grade: "verified" };
+  });
+  var score = Math.max(0, 100 - 10 * counts.S1 - 4 * counts.S2 - 1 * counts.S3);
+  return { termbase_version: "local", char_count: body.length, truncated: truncated,
+           severity_counts: counts, pending_count: 0, hits: all, corrected_text: "",
+           summary: { total: all.length, severity_counts: counts, category_counts: null, worst_category: null, score: score } };
+}
+
+// ---- Risk level: verification report spec v1 section 2 (S2 density per 1,000 chars) ----
+function riskOf(counts, chars){
+  var s1 = counts.S1 || 0, s2 = counts.S2 || 0, s3 = counts.S3 || 0;
+  if (s1 === 0 && s2 === 0 && s3 === 0) return { level: "No known issues found", cls: "risk-none", advice: "OK to ship. This only means no known issues were found. It is not a guarantee that every string is correct." };
+  var density = chars > 0 ? (s2 / chars) * 1000 : 0;
+  if (s1 > 0 || density >= 5) return { level: "High", cls: "risk-high", advice: "Do not ship as is. Fix each finding, then re-check." };
+  if (s2 > 0 || s3 >= 10) return { level: "Medium", cls: "risk-mid", advice: "Fix the S2 findings before shipping. S3 items are worth fixing in the same pass." };
+  return { level: "Low", cls: "risk-low", advice: "OK to ship. A spot check is enough." };
+}
+
+// Corrected values: apply verified hits inside each entry's span to the
+// original value (masking kept offsets identical, so placeholders survive).
+function correctedValues(parsed, hits){
+  var verified = (hits || []).filter(function(h){ return h.provenance_grade !== "pending" && typeof h.start === "number"; });
+  return parsed.entries.map(function(e){
+    var mine = verified.filter(function(h){ return h.start >= e.start && h.start < e.end; })
+      .sort(function(a, b){ return a.start - b.start; });
+    var text = e.value, last = 0, fixed = "";
+    mine.forEach(function(h){
+      var s = h.start - e.start, en = h.end - e.start;
+      if (s < last) return; // overlapping hits: first one wins
+      fixed += text.slice(last, s) + h.suggest;
+      last = en;
+    });
+    fixed += text.slice(last);
+    return fixed;
+  });
+}
+// Rebuild the table in the original format as far as feasible: CSV keeps all
+// columns and the header, JSON keeps its structure, key=value keeps keys and
+// ini sections. Comments, spacing, and quoting style are not preserved.
+function buildCorrectedTable(parsed, hits){
+  var fixed = correctedValues(parsed, hits);
+  if (parsed.format === "csv" || parsed.format === "tsv"){
+    var rows = parsed.rows.map(function(r){ return r.slice(); });
+    parsed.entries.forEach(function(e, i){ rows[e.row][parsed.valueCol] = fixed[i]; });
+    return rows.map(function(r){
+      return r.map(function(f){ return csvField(f, parsed.delim); }).join(parsed.delim);
+    }).join("\n") + "\n";
+  }
+  if (parsed.format === "json"){
+    var data = JSON.parse(JSON.stringify(parsed.data));
+    parsed.entries.forEach(function(e, i){
+      var node = data;
+      for (var j = 0; j < e.path.length - 1; j++) node = node[e.path[j]];
+      node[e.path[e.path.length - 1]] = fixed[i];
+    });
+    return JSON.stringify(data, null, 2) + "\n";
+  }
+  if (parsed.format === "xml"){
+    var lines = parsed.entries.map(function(e, i){
+      return '    <string name="' + e.key + '">' + fixed[i].replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</string>";
+    });
+    return "<resources>\n" + lines.join("\n") + "\n</resources>\n";
+  }
+  if (parsed.format === "keyvalue"){
+    var out = [], lastSection = null;
+    parsed.entries.forEach(function(e, i){
+      if (e.section && e.section !== lastSection){ out.push("[" + e.section + "]"); lastSection = e.section; }
+      out.push((e.bareKey || e.key) + "=" + fixed[i]);
+    });
+    return out.join("\n") + "\n";
+  }
+  return fixed.join("\n") + "\n";
+}
+function correctedFilename(parsed){
+  if (parsed.format === "json") return "corrected-strings.json";
+  if (parsed.format === "csv") return "corrected-strings.csv";
+  if (parsed.format === "tsv") return "corrected-strings.tsv";
+  if (parsed.format === "xml") return "corrected-strings.xml";
+  if (parsed.format === "keyvalue") return "corrected-strings.properties";
+  return "corrected-strings.txt";
+}
+var FORMAT_LABELS = { csv: "CSV", tsv: "TSV", json: "JSON", keyvalue: "key=value", xml: "Android strings.xml", plain: "plain lines" };
+
+var lastParsed = null;   // most recent parse (shared by unlock and download)
+var lastCheckText = "";  // most recent joined check text
+
+// ---- Report rendering (shared by API and local fallback; email gate as on the checker page) ----
+function renderReport(r, mode, full){
+  var report = document.getElementById("report");
+  var counts = r.severity_counts || {S1: 0, S2: 0, S3: 0};
+  var risk = riskOf(counts, r.char_count || 0);
+  var officialAll = (r.hits || []).filter(function(h){ return h.provenance_grade !== "pending"; });
+  var official = full ? officialAll : officialAll.slice().sort(function(a,b){ return (a.category==="字形"?1:0)-(b.category==="字形"?1:0); }).slice(0, TEASER_LIMIT);
+  var pending = (r.hits || []).filter(function(h){ return h.provenance_grade === "pending"; });
+  var summary = r.summary || { total: (counts.S1 || 0) + (counts.S2 || 0) + (counts.S3 || 0), severity_counts: counts, category_counts: null, worst_category: null, score: Math.max(0, 100 - 10 * (counts.S1 || 0) - 4 * (counts.S2 || 0) - 1 * (counts.S3 || 0)) };
+  var locked = Math.max(0, (summary.total || 0) - official.length);
+  var modeBadge = mode === "api"
+    ? '<span class="mode-badge">Cloud API · termbase ' + esc(r.termbase_version || "") + '</span>'
+    : '<span class="mode-badge">Local fallback · browser word list, ' + DICT.length + ' pairs</span>';
+  var html = full ? '<h2>Full verification report</h2>' : '<h2>Verification report (free preview)</h2>';
+  html += '<p class="meta">Checked ' + (lastParsed ? lastParsed.entries.length : 0) + ' strings (' + (lastParsed ? FORMAT_LABELS[lastParsed.format] : "") + ') · ' + (r.char_count || 0) + ' characters of string values'
+    + (r.truncated ? ' (free checks cover the first ' + FREE_MAX_CHARS + ' characters, so later strings in this table were not checked)' : '') + modeBadge + '</p>';
+  html += '<p class="score-line">Health score <span class="score-n">' + summary.score + '</span> / 100 · ' + summary.total + ' findings in total</p>';
+  html += '<div><span class="risk ' + risk.cls + '">Risk level: ' + risk.level + '</span></div>';
+  html += '<p>Recommendation: ' + risk.advice + '</p>';
+  var sb = '<div class="summary-box"><span class="sb-t">Summary</span><br/>Severity split: S1 critical ' + (counts.S1 || 0) + ' · S2 major ' + (counts.S2 || 0) + ' · S3 minor ' + (counts.S3 || 0) + (pending.length ? '; ' + pending.length + ' pending notes (not counted in the score or risk level)' : '');
+  if (summary.category_counts){
+    var cats = Object.keys(summary.category_counts).map(function(k){ return esc(k) + ' ' + summary.category_counts[k]; }).join(" · ");
+    sb += '<br/>By category: ' + cats;
+    if (summary.worst_category) sb += '<br/>Most concentrated category: ' + esc(summary.worst_category);
+  } else {
+    sb += '<br/>Category split: not available in local fallback mode. It appears on cloud checks.';
+  }
+  sb += '</div>';
+  html += sb;
+  function hitHtml(h){
+    var entry = (lastParsed && typeof h.start === "number") ? entryOf(lastParsed.entries, h.start) : null;
+    var ref = entry ? '<br/><span class="key-ref">String key <code>' + esc(entry.key) + '</code>:</span> <span class="orig-value">' + esc(entry.value) + '</span>' : '';
+    return '<div class="hit"><span class="sev sev-' + esc(h.severity || "S2") + '">' + esc(h.severity || "S2") + '</span><span class="w">' + esc(h.found) + '</span> → <span class="r">' + esc(h.suggest) + '</span>' + ref + (h.note ? '<br/><span class="note">' + esc(h.note) + '</span>' : '') + '</div>';
+  }
+  if (official.length){
+    html += '<p style="margin-top:12px;"><strong>Findings (' + (full ? 'all ' + official.length : 'first ' + official.length + ' preview') + ')</strong></p>';
+    html += official.map(hitHtml).join("");
+  } else if (!pending.length && summary.total === 0){
+    html += '<p>No known issues found in these strings. Nice work.</p>';
+  }
+  if (!full && locked > 0){
+    html += '<div class="locked-box" id="emailGate">'
+      + '<p><strong>' + locked + ' more findings are not shown</strong> (including vocabulary level wording pairs, not just character conversion). Every finding with its string key, plus the corrected string table with a download, unlocks free with an email.</p>'
+      + '<input type="email" id="gateEmail" placeholder="you@example.com" autocomplete="email" />'
+      + '<label><input type="checkbox" id="gateConsent" /> I agree to receive the full report and follow-up information. I can unsubscribe at any time. My string values are not stored.</label>'
+      + '<button class="primary" id="gateBtn" type="button">Unlock the full report with email</button>'
+      + '<p class="fine" id="gateMsg" aria-live="polite"></p>'
+      + '<p style="margin-top:10px;">Want a human review? <a href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'verify_click\',{source:\'gameui-gate\'})">Verify report Tier 1 · US$149 →</a> (eight-section report, risk level, Pass/Fail call)</p>'
+      + '</div>';
+  }
+  if (full && pending.length){
+    html += '<p style="margin-top:10px;"><strong>Pending notes</strong> (source check not finished yet, not counted in the risk level):</p>' + pending.map(hitHtml).join("");
+  }
+  if (full && lastParsed){
+    var correctedTable = buildCorrectedTable(lastParsed, r.hits);
+    html += '<p style="margin-top:12px;"><strong>Corrected string table</strong> (all confirmed fixes above applied; keys, order, placeholders, and format preserved as far as feasible; comments and original spacing are not preserved; terms the termbase does not cover yet may still be in the original wording, so give it a human pass before you commit):</p><div class="corrected">' + esc(correctedTable) + '</div>';
+    html += '<p style="margin-top:12px;"><button class="primary" id="dlTableBtn" type="button">Download corrected string table</button>'
+      + (r.report_md ? ' <button class="ghost" id="dlReportBtn" type="button">Download full report (.md)</button>' : '') + '</p>';
+  }
+  if (full){
+    html += '<p style="margin-top:12px;">Want a human review? <a href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" style="color:#2DD4BF;font-weight:700;" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'verify_click\',{source:\'gameui-full\'})">Verify report Tier 1 · US$149 →</a> (eight-section report, risk level, Pass/Fail call)</p>';
+  }
+  html += '<p class="fine">Limits: this report does not verify facts and does not claim whether text was written by AI or by a person. Findings follow the termbase version shown above.</p>';
+  report.innerHTML = html;
+  report.style.display = "block";
+  var gateBtn = document.getElementById("gateBtn");
+  if (gateBtn) gateBtn.addEventListener("click", unlockEmail);
+  var dlTableBtn = document.getElementById("dlTableBtn");
+  if (dlTableBtn) dlTableBtn.addEventListener("click", function(){
+    var blob = new Blob([buildCorrectedTable(lastParsed, r.hits)], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = correctedFilename(lastParsed);
+    document.body.appendChild(a); a.click(); a.remove();
+    if (typeof gtag === "function") gtag("event", "gameui_corrected_download", { source: "game-ui-checker", format: lastParsed.format });
+  });
+  var dlBtn = document.getElementById("dlReportBtn");
+  if (dlBtn) dlBtn.addEventListener("click", function(){
+    var blob = new Blob([r.report_md], { type: "text/markdown;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "locrank-game-ui-verification-report.md";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  document.getElementById("reportGate").style.display = "block";
+  // On mobile the report sits below the fold: without auto-scroll, users think the button did nothing (2026-12-12 report)
+  try { report.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { report.scrollIntoView(); }
+}
+
+function fetchWithTimeout(url, opts, ms){
+  var ctl = new AbortController();
+  var t = setTimeout(function(){ ctl.abort(); }, ms);
+  opts = opts || {}; opts.signal = ctl.signal;
+  return fetch(url, opts).then(function(r){ clearTimeout(t); return r; }, function(e){ clearTimeout(t); throw e; });
+}
+
+// === Free quota: 3 checks per device (counted separately from the checker
+// and SRT pages); every report produced counts, cloud or local.
+var FREE_CHECK_LIMIT = 3;
+var FREE_CHECK_KEY = "lrk_gameui_checks_v1";
+function freeUsed(){ try { return parseInt(localStorage.getItem(FREE_CHECK_KEY) || "0", 10) || 0; } catch (e) { return 0; } }
+function freeLeft(){ return Math.max(0, FREE_CHECK_LIMIT - freeUsed()); }
+function refreshQuota(){
+  var note = document.getElementById("freeQuotaNote");
+  var left = freeLeft();
+  if (note) note.textContent = left > 0
+    ? "Free version: 3 checks per device, " + left + " left."
+    : "Free checks used up (3 per device).";
+  var btn = document.getElementById("checkBtn");
+  var gate = document.getElementById("quotaGate");
+  if (left <= 0) {
+    btn.disabled = true; btn.textContent = "Free checks used up";
+    if (gate) gate.style.display = "block";
+  }
+}
+
+// Email gate state: shared lrk_email_v1 with the checker and SRT pages, so a
+// device that already left an email unlocks automatically.
+var EMAIL_KEY = "lrk_email_v1";
+function storedEmail(){ try { return localStorage.getItem(EMAIL_KEY) || ""; } catch (e) { return ""; } }
+
+function unlockEmail(){
+  var emailEl = document.getElementById("gateEmail");
+  var consentEl = document.getElementById("gateConsent");
+  var msg = document.getElementById("gateMsg");
+  var btn = document.getElementById("gateBtn");
+  var email = (emailEl.value || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ msg.textContent = "Please enter a valid email."; return; }
+  if (!consentEl.checked){ msg.textContent = "Please tick the consent box first."; return; }
+  btn.disabled = true; btn.textContent = "Unlocking…";
+  fetchWithTimeout(API_BASE + "/v1/check-full", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ text: lastCheckText, email: email, consent: true, client: "web-gameui-unlock" })
+  }, 12000).then(function(resp){
+    if (!resp.ok) throw new Error("api_" + resp.status);
+    return resp.json();
+  }).then(function(data){
+    try { localStorage.setItem(EMAIL_KEY, email); } catch (e) {}
+    if (typeof gtag === "function") gtag("event", "gameui_email_unlock", { source: "gameui-gate" });
+    renderReport(data, "api", true);
+  }).catch(function(){
+    btn.disabled = false; btn.textContent = "Unlock the full report with email";
+    msg.textContent = "Connection failed. The full report is not unlocked yet. Please try again.";
+  });
+}
+
+function run(){
+  var raw = document.getElementById("input").value;
+  var report = document.getElementById("report");
+  if (!raw.trim()){
+    report.style.display = "block";
+    report.innerHTML = '<p>Paste a string table first (CSV, JSON, or key=value).</p>';
+    return;
+  }
+  if (freeLeft() <= 0){
+    document.getElementById("quotaGate").style.display = "block";
+    report.style.display = "block";
+    report.innerHTML = '<p>Free checks used up (3 per device). The Verify report and the paid trial below can cover the full table, or use the general text checker for store copy.</p>';
+    return;
+  }
+  lastParsed = parseStringTable(raw);
+  if (!lastParsed || !lastParsed.entries.length){
+    report.style.display = "block";
+    report.innerHTML = '<p>No strings found in that paste. Supported formats: CSV with a key column and a value column, a JSON object or array, key=value lines, or Android strings.xml entries.</p>';
+    return;
+  }
+  lastCheckText = joinEntries(lastParsed.entries);
+  var btn = document.getElementById("checkBtn");
+  btn.disabled = true; btn.textContent = "Checking…";
+  var em = storedEmail();
+  var firstCall = em
+    ? fetchWithTimeout(API_BASE + "/v1/check-full", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text: lastCheckText, email: em, consent: true, client: "web-gameui-unlock-auto" })
+      }, 12000).then(function(resp){
+        if (!resp.ok) throw new Error("api_" + resp.status);
+        return resp.json();
+      }).then(function(data){ renderReport(data, "api", true); })
+    : Promise.reject(new Error("no_email"));
+  firstCall.catch(function(){
+    return fetchWithTimeout(API_BASE + "/v1/check", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text: lastCheckText, client: "web-gameui" })
+    }, 12000).then(function(resp){
+      if (!resp.ok) throw new Error("api_" + resp.status);
+      return resp.json();
+    }).then(function(data){
+      renderReport(data, "api", (data.summary && data.summary.total <= TEASER_LIMIT));
+    }).catch(function(){
+      // Graceful fallback: if the API is unreachable, check locally and say so.
+      var local = localCheck(lastCheckText);
+      renderReport(local, "local", (local.summary && local.summary.total <= TEASER_LIMIT));
+    });
+  }).then(function(){
+    try { localStorage.setItem(FREE_CHECK_KEY, String(freeUsed() + 1)); } catch (e) {}
+    refreshQuota();
+    btn.disabled = freeLeft() <= 0; btn.textContent = freeLeft() <= 0 ? "Free checks used up" : "Check my string table";
+  });
+}
+
+if (typeof document !== "undefined" && document.getElementById && document.getElementById("checkBtn")){
+  refreshQuota();
+  document.getElementById("checkBtn").addEventListener("click", run);
+  document.getElementById("sampleBtn").addEventListener("click", function(){
+    document.getElementById("input").value =
+      "key,en,zh-TW\n" +
+      "menu.start,Start game,開始遊戲\n" +
+      "settings.video,Video settings,視頻設置\n" +
+      "hud.score,{name} score: {0},{name} 的分數：{0}\n" +
+      "account.login,Log in to your account,登錄賬戶查看短信\n" +
+      "shop.shipping,Free shipping,全場包郵，默認使用網絡支付";
+    run();
+  });
+}
+if (typeof module !== "undefined" && module.exports){
+  module.exports = { parseStringTable: parseStringTable, joinEntries: joinEntries, entryOf: entryOf,
+    maskPlaceholders: maskPlaceholders, localCheck: localCheck, correctedValues: correctedValues,
+    buildCorrectedTable: buildCorrectedTable, correctedFilename: correctedFilename, DICT: DICT };
+}
+</script>
+<script src="/assets/widget.js" data-api="https://hankloc-ai-support.z2idugagr.workers.dev" defer></script>
+<script src="/assets/lang-switch.js" defer></script>
+<p style="font-size:.85rem;opacity:.75;text-align:center;padding:14px 10px;line-height:1.7">Privacy: this site uses Google Analytics and Microsoft Clarity for anonymous traffic analysis. Contact: <a href="mailto:hello@hankloc.com">hello@hankloc.com</a></p>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(!a||typeof gtag!=='function')return;var href=a.getAttribute('href')||'';if(href.indexOf('gumroad.com')>-1){var m=href.match(/gumroad\.com\/l\/([^\/?#]+)/);gtag('event','gumroad_click',{product_slug:m?m[1]:'store',link_url:href});}else if(href.indexOf('docs.google.com/forms')>-1){gtag('event','trial_form_click',{link_url:href});}});
+</script>
+</body>
+</html>
