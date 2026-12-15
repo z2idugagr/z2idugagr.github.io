@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Game Localization Score Challenge for Taiwan Traditional Chinese | LocRank</title>
+<meta name="description" content="Paste your Steam or store description or UI strings and get an instant Taiwan Traditional Chinese localization health grade from A to F, a score out of 100, and the top wording issues to fix. Free with no login and no email, 20 free cloud checks per day per device. Challenge a friend to beat your grade." />
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zju3bk7mj0");
+</script>
+<link rel="canonical" href="https://locrank.com/game-loc-score/" />
+<meta property="og:url" content="https://locrank.com/game-loc-score/" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Noto Sans TC", sans-serif; background: #10201E; color: #E7EEF5; min-height: 100vh; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 60px; }
+  @media (max-width: 640px) { body { padding-bottom: 120px; } }
+  a.back { color: #A9BAC9; text-decoration: none; font-size: 14px; }
+  h1 { font-size: 29px; font-weight: 900; margin: 16px 0 8px; line-height: 1.4; }
+  h1 .accent { color: #2DD4BF; }
+  p.lead { color: #B9CADA; line-height: 1.8; margin-bottom: 22px; }
+  textarea { width: 100%; min-height: 220px; padding: 14px; border-radius: 12px; border: 1px solid #1F403A; background: #132E2A; color: #E7EEF5; font-size: 16px; font-family: inherit; line-height: 1.7; resize: vertical; }
+  .row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  button { cursor: pointer; border: none; border-radius: 10px; padding: 13px 22px; font-size: 16px; font-weight: 900; font-family: inherit; }
+  .primary { background: #2DD4BF; color: #132E2A; }
+  .ghost { background: transparent; color: #B9CADA; border: 1px solid #1F403A; }
+  .fine { color: #A9BAC9; font-size: 13px; line-height: 1.7; margin-top: 18px; }
+  .report { display: none; margin-top: 20px; background: #132E2A; border: 1px solid #1F403A; border-radius: 12px; padding: 18px; line-height: 1.8; }
+  .report h2 { font-size: 20px; margin-bottom: 4px; }
+  .report .meta { color: #A9BAC9; font-size: 13px; }
+  .sev { display: inline-block; min-width: 30px; text-align: center; border-radius: 5px; font-size: 12px; font-weight: 900; padding: 0 5px; margin-right: 6px; }
+  .sev-S1 { background: #5B2320; color: #FF8A80; }
+  .sev-S2 { background: #4A3A14; color: #FFD166; }
+  .sev-S3 { background: #24443E; color: #B9CADA; }
+  .hit { background: #10201E; border-left: 4px solid #2DD4BF; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; line-height: 1.7; }
+  .hit .w { color: #FF8A80; font-weight: 900; }
+  .hit .r { color: #2DD4BF; font-weight: 900; }
+  .hit .note { color: #B9CADA; font-size: 14px; }
+  .corrected { background: #10201E; border: 1px solid #1F403A; border-radius: 10px; padding: 14px 16px; white-space: pre-wrap; word-break: break-word; margin-top: 8px; }
+  .mode-badge { display: inline-block; font-size: 12px; border: 1px solid #1F403A; border-radius: 20px; padding: 1px 10px; color: #A9BAC9; margin-left: 8px; }
+  .summary-box { background: #10201E; border: 1px solid #1F403A; border-radius: 10px; padding: 12px 16px; margin-top: 12px; line-height: 1.9; }
+  .summary-box .sb-t { font-weight: 900; color: #E7EEF5; }
+  .grade-hero { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin: 14px 0 6px; }
+  .grade-letter { font-size: 84px; font-weight: 900; line-height: 1; color: #2DD4BF; border: 3px solid #2DD4BF; border-radius: 18px; padding: 10px 26px; }
+  .grade-letter.g-mid { color: #FFD166; border-color: #FFD166; }
+  .grade-letter.g-low { color: #FF8A80; border-color: #FF8A80; }
+  .grade-score { font-size: 34px; font-weight: 900; }
+  .grade-score small { font-size: 16px; color: #A9BAC9; font-weight: 700; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+  .stat { background: #10201E; border: 1px solid #1F403A; border-radius: 10px; padding: 10px 14px; line-height: 1.6; }
+  .stat .v { font-size: 22px; font-weight: 900; color: #2DD4BF; }
+  .stat .k { font-size: 13px; color: #A9BAC9; }
+  .bar-row { margin-top: 8px; line-height: 1.6; }
+  .bar-track { height: 10px; background: #10201E; border: 1px solid #1F403A; border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; background: #2DD4BF; }
+  .challenge-banner { display: none; margin-bottom: 18px; background: #132E2A; border: 2px solid #FFD166; border-radius: 12px; padding: 16px 18px; line-height: 1.8; }
+  .challenge-banner strong { color: #FFD166; }
+  .compare-box { margin-top: 14px; background: #10201E; border: 2px solid #FFD166; border-radius: 12px; padding: 14px 16px; line-height: 1.8; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+  .card-cell canvas { width: 100%; height: auto; border-radius: 12px; border: 1px solid #1F403A; display: block; }
+  .card-cell .row { margin-top: 8px; }
+  .card-cell button { padding: 10px 14px; font-size: 14px; }
+  .share-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .share-row button, .share-row a { cursor: pointer; border: 1px solid #1F403A; background: transparent; color: #B9CADA; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 700; font-family: inherit; text-decoration: none; }
+  .subscribe-box { display: none; margin-top: 18px; background: #132E2A; border: 1px solid #1F403A; border-radius: 12px; padding: 18px; line-height: 1.8; }
+  .subscribe-box h2 { font-size: 20px; margin-bottom: 6px; }
+  .subscribe-box p { color: #B9CADA; }
+  .subscribe-box input[type="email"] { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid #1F403A; background: #10201E; color: #E7EEF5; font-size: 16px; font-family: inherit; margin: 10px 0 8px; }
+  .subscribe-box label { display: block; font-size: 14px; line-height: 1.6; margin-bottom: 10px; color: #B9CADA; }
+  .paid-box { margin-top: 26px; background: #132E2A; border: 1px dashed #2DD4BF; border-radius: 12px; padding: 18px; line-height: 1.8; color: #B9CADA; }
+  .paid-box h2 { font-size: 20px; color: #E7EEF5; margin-bottom: 6px; }
+  .paid-box a { color: #2DD4BF; font-weight: 700; }
+  .paid-box ul { margin: 8px 0 0 18px; }
+  .gate-btn { display: inline-block; margin-top: 12px; border-radius: 10px; padding: 12px 18px; font-weight: 900; text-decoration: none; background: #2DD4BF; color: #132E2A; }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Game Localization Score Challenge for Taiwan Traditional Chinese", "url": "https://locrank.com/game-loc-score/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Hank Chen", "url": "https://locrank.com/"}}, {"@type": "Organization", "name": "Hank Chen", "url": "https://locrank.com/", "sameAs": ["https://www.instagram.com/a2idugagr/", "https://www.tiktok.com/@oni.exe7", "https://www.youtube.com/@HankChenTW-k8l", "https://www.fiverr.com/chenhank372", "https://www.linkedin.com/in/hank-chen-063307382", "https://bsky.app/profile/hankchentw.bsky.social"], "areaServed": "TW", "knowsLanguage": ["zh-Hant-TW", "en"]}]}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KXDGRZBR4K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KXDGRZBR4K');
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" /><meta property="og:title" content="Game Localization Score Challenge: what grade is your Taiwan build?" /><meta property="og:description" content="Paste store copy or UI strings, get an A to F Taiwan Traditional Chinese localization grade and the top fixes. Free, no login, no email. Challenge a friend to beat your score." /><meta property="og:type" content="website" /><meta property="og:url" content="https://locrank.com/game-loc-score/" /><meta property="og:image" content="https://locrank.com/assets/og-checker.png" /></head>
+<body>
+
+<div class="wrap">
+  <a class="back" href="/">← Back to home</a>
+  <h1>Game Localization <span class="accent">Score Challenge</span></h1>
+  <p class="lead">How Taiwan-ready is your game copy, really? Paste your Steam or store description, patch notes, or a batch of UI strings, and get an instant localization health grade from A to F, a score out of 100, and the top Taiwan Traditional Chinese wording issues to fix first. The full basic result is free, with no login and no email. You get 20 free cloud checks per day on this device, and local checks keep working after that. Then challenge a friend to beat your grade.</p>
+
+  <div id="challengeSlot"></div>
+
+  <textarea id="input" placeholder="Paste your store description or UI strings here, for example:&#10;《星塵遠征》是一款太空冒險遊戲，帶你探索未知星系。&#10;視頻設置與網絡信息一目了然，用戶也能輕鬆上手。"></textarea>
+  <div class="row">
+    <button class="primary" id="checkBtn">Score my game copy</button>
+    <button class="ghost" id="sampleBtn">Try a sample store page</button>
+  </div>
+  <p class="fine" id="freeQuotaNote">Free basic check: 20 cloud checks per day on this device. No login or email needed.</p>
+
+  <div class="report" id="report" aria-live="polite"></div>
+
+  <section class="subscribe-box" id="subscribeBox" aria-live="polite">
+    <h2>Optional: get Taiwan wording tips by email</h2>
+    <p>This is voluntary and completely optional. Your grade above is already free and nothing is locked behind this form. Subscribe only if you want occasional Taiwan Traditional Chinese QA tips, termbase updates, and new free checker announcements. Unsubscribe at any time.</p>
+    <input type="email" id="subEmail" placeholder="you@example.com" autocomplete="email" />
+    <label><input type="checkbox" id="subConsent" /> Yes, email me occasional LocRank updates. I understand this is optional and not required for my result.</label>
+    <button class="primary" id="subBtn" type="button">Subscribe (optional)</button>
+    <p class="fine" id="subMsg" aria-live="polite"></p>
+  </section>
+
+  <section class="paid-box" id="paidOptions">
+    <h2>Paid options (separate from the free basic result)</h2>
+    <p>The grade, score, and top issues above are free in full. Pay only if you want a human layer on top:</p>
+    <ul>
+      <li><a href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','verify_click',{source:'gamescore-paid'})">Verify report Tier 1, US$149</a>: an eight-section human verification report with a risk level and a Pass/Fail call, for copy like the text you just scored.</li>
+      <li><a href="/trial/">Paid trial US$30</a>: send one batch first and judge the result before committing to the full table. Delivered in 2 business days.</li>
+      <li>Batch checks, API access, enterprise use, commercial license, and custom work: see the <a href="/gatekeeping/">monthly gatekeeping plan</a> or start with the <a href="/trial/">paid trial</a> and tell us the scope.</li>
+    </ul>
+    <p style="margin-top:10px">More free tools in the checker family: <a href="/game-ui-checker/">game UI string table checker</a> for CSV, JSON, and key=value tables, <a href="/checker/">Taiwan wording checker</a> for general copy, <a href="/subtitle-score/">subtitle quality challenge</a> for SRT files, <a href="/srt-checker/">SRT subtitle checker</a>, and the <a href="/free/?utm_source=gamescore&utm_medium=tool&utm_campaign=game-loc-score">Taiwan wording cheat sheet</a>.</p>
+  </section>
+
+  <p class="fine">How it works and its limits: the score matches your copy against a Taiwan wording termbase, so it flags mainland wording and simplified residue worth a human look rather than making final context calls. Each free check covers the first 2,000 characters, so paste your riskiest copy first. Checks run on a cloud API first. Your pasted text is not stored on the server. The cloud check only records matched terms and character counts (never your original text) to grow the termbase. Challenge links carry only a score and a grade, never your text or any personal data. If the cloud is unreachable, scoring runs in your browser with a smaller local word list, and local checks do not feed the termbase.</p>
+</div>
+<script>
+
+var PAGE = {
+  cardKicker: "GAME LOCALIZATION SCORE · LocRank",
+  cardAHeadline: function(score, grade){ return "Grade " + grade + " for Taiwan Traditional Chinese"; },
+  cardBHeadline: function(grade){ return "Can you beat a grade " + grade + "?"; },
+  cardSubline: function(score, grade, total){
+    return "Score " + score + "/100 · " + total + " wording findings · Free check, no login, no email";
+  },
+  cardCta: "Challenge a friend",
+  cardFallbackMsg: "Card downloaded and challenge text copied. Paste it anywhere to challenge a friend.",
+  shareText: function(score, grade, total){
+    return "My game copy scored " + score + "/100 (grade " + grade + ") on the free LocRank Taiwan Traditional Chinese localization check. Can you beat it?";
+  },
+  shareTitle: "Share your grade and challenge a friend",
+  shareNote: "(score and grade only, your pasted text is never shared)",
+  dlCardA: "Download card A (score)",
+  dlCardB: "Download card B (challenge)",
+  shareCardBtn: "Share card",
+  challengeCopy: "Copy challenge link",
+  challengeCopied: "Challenge link copied. Send it to a friend and see who scores higher.",
+  challengeBanner: function(score, grade){
+    return "<strong>Challenge accepted?</strong> A friend scored <strong>" + score + "/100 (grade " + grade + ")</strong> "
+      + "on this Taiwan Traditional Chinese game localization check. Paste your Steam or store description, or your UI strings, and try to beat it. Free, no login, no email.";
+  },
+  challengeStart: "Start my check",
+  challengeSample: "Try the sample first",
+  compareTitle: "Challenge result",
+  compareLine: function(cmp){
+    if (cmp.result === "win") return "You win: " + cmp.myScore + "/100 (grade " + cmp.myGrade + ") beats " + cmp.challengeScore + "/100 (grade " + cmp.challengeGrade + ") by " + cmp.diff + " points. Send a fresh challenge link below and defend your title.";
+    if (cmp.result === "lose") return "So close: " + cmp.myScore + "/100 (grade " + cmp.myGrade + ") vs " + cmp.challengeScore + "/100 (grade " + cmp.challengeGrade + "). Fix the top issues below, re-check, then challenge back.";
+    return "Dead heat: both at " + cmp.myScore + "/100 (grade " + cmp.myGrade + "). Fix one more issue and break the tie.";
+  },
+  subBadEmail: "Please enter a valid email, or simply skip this optional step. Your result stays free either way.",
+  subNoConsent: "Please tick the consent box if you want the updates, or skip this optional step.",
+  subSending: "Subscribing...",
+  subDoneBtn: "Subscribed",
+  subDone: "Thanks. You are subscribed. Unsubscribe at any time.",
+  subFail: "Subscription did not go through just now. Your result above is unaffected. Please try again later if you still want the updates.",
+  subBtn: "Subscribe (optional)",
+  quotaLeft: function(left){ return "Free basic check: 20 cloud checks per day on this device, " + left + " left today. No login or email needed. Over the limit, the check still runs locally for free."; },
+  quotaOut: "Today's 20 cloud checks are used up and reset tomorrow. You can still check now: the result runs on the local word list and stays free."
+};
+
+function computeGameResult(r, rawText){
+  var score = wordingScoreOf(r);
+  var counts = r.severity_counts || {S1: 0, S2: 0, S3: 0};
+  var total = (r.summary && typeof r.summary.total === "number")
+    ? r.summary.total : (counts.S1 || 0) + (counts.S2 || 0) + (counts.S3 || 0);
+  var chars = r.char_count || 0;
+  return {
+    score: score, grade: gradeOf(score), total: total, counts: counts,
+    chars: chars, truncated: !!r.truncated,
+    lines: String(rawText || "").split("\n").filter(function(l){ return l.trim() !== ""; }).length,
+    density: chars > 0 ? Math.round((total / chars) * 10000) / 10 : 0,
+    top: topIssues(r.hits, 5),
+    hits: (r.hits || []).filter(function(h){ return h.provenance_grade !== "pending"; }),
+    pending: (r.hits || []).filter(function(h){ return h.provenance_grade === "pending"; })
+  };
+}
+
+var SAMPLE_TEXT =
+  "《星塵遠征》是一款太空冒險遊戲，帶你探索未知星系，結識各路夥伴。\n" +
+  "視頻設置與網絡信息一目了然，用戶也能輕鬆上手。\n" +
+  "登入賬戶後，在大屏幕上繼續你的冒險旅程。\n" +
+  "支援單人與多人模式，立即加入這場星際遠征！";
+
+function renderReport(r, mode, rawText, source){
+  var report = document.getElementById("report");
+  var res = computeGameResult(r, rawText);
+  var modeBadge = mode === "api"
+    ? '<span class="mode-badge">Cloud API · termbase ' + esc(r.termbase_version || "") + '</span>'
+    : '<span class="mode-badge">Local fallback · browser word list, ' + DICT.length + ' pairs</span>';
+  var html = '<h2>Your localization health grade (free)</h2>';
+  html += '<p class="meta">Checked ' + res.chars + ' characters across ' + res.lines + ' lines'
+    + (res.truncated ? ' (each free check covers the first ' + FREE_MAX_CHARS + ' characters, so paste your riskiest copy first)' : '')
+    + modeBadge + '</p>';
+  html += '<div class="grade-hero"><div class="grade-letter' + gradeClass(res.grade) + '">' + res.grade + '</div>'
+    + '<div><div class="grade-score">' + res.score + ' <small>/ 100</small></div>'
+    + '<p>' + res.total + ' wording findings · ' + res.density + ' findings per 1,000 characters</p>'
+    + '<p class="meta">Grade scale: A 90+, B 80+, C 70+, D 60+, F below 60. Score: 100 minus 10 per S1, 4 per S2, 1 per S3 finding.</p></div></div>';
+  html += compareHtml(res.score, res.grade);
+  html += '<div class="stat-grid">'
+    + '<div class="stat"><div class="v">' + (res.counts.S1 || 0) + '</div><div class="k">S1 critical findings</div></div>'
+    + '<div class="stat"><div class="v">' + (res.counts.S2 || 0) + '</div><div class="k">S2 major findings</div></div>'
+    + '<div class="stat"><div class="v">' + (res.counts.S3 || 0) + '</div><div class="k">S3 minor findings</div></div>'
+    + '<div class="stat"><div class="v">' + res.top.length + '</div><div class="k">Top issue types below</div></div></div>';
+  function hitHtml(h){
+    return '<div class="hit"><span class="sev sev-' + esc(h.severity || "S2") + '">' + esc(h.severity || "S2") + '</span>'
+      + '<span class="w">' + esc(h.found) + '</span> → <span class="r">' + esc(h.suggest) + '</span>'
+      + (h.count > 1 ? ' <span class="note">x' + h.count + '</span>' : '')
+      + (h.note ? '<br/><span class="note">' + esc(h.note) + '</span>' : '') + '</div>';
+  }
+  if (res.top.length){
+    html += '<p style="margin-top:14px;"><strong>Top issues to fix first</strong></p>' + res.top.map(hitHtml).join("");
+  } else if (res.total === 0){
+    html += '<p style="margin-top:14px;">No known Taiwan wording issues found in this copy. Nice work. Challenge a friend below and see if their copy holds up as well.</p>';
+  }
+  var shown = res.hits.length + res.pending.length;
+  if (res.total > shown){
+    html += '<p class="fine">Note: the server returned ' + shown + ' of ' + res.total + ' findings in this response, and every returned finding is reflected above. No email is needed. Re-checking later or pasting a shorter excerpt will show the rest.</p>';
+  }
+  if (res.pending.length){
+    html += '<p style="margin-top:10px;"><strong>Pending notes</strong> (source check not finished yet, not counted in the score):</p>' + res.pending.map(hitHtml).join("");
+  }
+  html += shareSectionHtml(res.score, res.grade, res.total);
+  html += '<p style="margin-top:14px;">Want a human review on top of this free grade? <a href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" style="color:#2DD4BF;font-weight:700;" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'verify_click\',{source:\'gamescore-result\'})">Verify report Tier 1 · US$149 →</a> (eight-section report, risk level, Pass/Fail call). Batch, API, enterprise, and custom work: <a href="/gatekeeping/" style="color:#2DD4BF;font-weight:700;">gatekeeping plan</a> or <a href="/trial/" style="color:#2DD4BF;font-weight:700;">paid trial</a>.</p>';
+  html += '<p class="fine">Limits: this grade matches your copy against a Taiwan wording termbase. It flags spots worth a human look and does not verify facts, gameplay claims, or whether text was written by AI or by a person.</p>';
+  report.innerHTML = html;
+  report.style.display = "block";
+  bindShareSection(res.score, res.grade, res.total);
+  afterResult(res.score, res.grade);
+  track("gamescore_check", { product: PRODUCT, source: source || "manual", mode: mode, score: res.score, grade: res.grade, total: res.total });
+  try { report.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { report.scrollIntoView(); }
+}
+
+function run(source){
+  var raw = document.getElementById("input").value;
+  var report = document.getElementById("report");
+  if (!raw.trim()){
+    report.style.display = "block";
+    report.innerHTML = '<p>Paste your Steam or store description, or a few UI strings, first. Or try the sample.</p>';
+    return;
+  }
+  var btn = document.getElementById("checkBtn");
+  btn.disabled = true; btn.textContent = "Scoring...";
+  var clientTag = source === "sample" ? CLIENT + "-sample" : CLIENT; // web-gamescore-sample / web-subscore-sample on sample runs
+  var work = freeLeft() <= 0
+    ? Promise.resolve().then(function(){ renderReport(localCheck(raw), "local", raw, source); })
+    : fetchWithTimeout(API_BASE + "/v1/check", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text: raw, client: clientTag })
+      }, 12000).then(function(resp){
+        if (!resp.ok) throw new Error("api_" + resp.status);
+        return resp.json();
+      }).then(function(data){
+        renderReport(data, "api", raw, source);
+      }).catch(function(){
+        // Graceful fallback: cloud unreachable or client tag not whitelisted
+        // yet. The local grade is still full and free, with no email step.
+        renderReport(localCheck(raw), "local", raw, source);
+      });
+  work.then(function(){
+    try { localStorage.setItem(quotaKey(), String(freeUsed() + 1)); } catch (e) {}
+    refreshQuota();
+    btn.disabled = false; btn.textContent = "Score my game copy";
+  });
+}
+function runSample(){
+  document.getElementById("input").value = SAMPLE_TEXT;
+  track("gamescore_sample_click", { product: PRODUCT });
+  run("sample");
+}
+
+if (typeof document !== "undefined" && document.getElementById && document.getElementById("checkBtn")){
+  refreshQuota();
+  initChallengeBanner(runSample);
+  document.getElementById("checkBtn").addEventListener("click", function(){ run("manual"); });
+  document.getElementById("sampleBtn").addEventListener("click", runSample);
+  var subBtn = document.getElementById("subBtn");
+  if (subBtn) subBtn.addEventListener("click", subscribe);
+}
+if (typeof module !== "undefined" && module.exports){
+  module.exports = { gradeOf: gradeOf, parseChallengeParams: parseChallengeParams,
+    buildChallengeUrl: buildChallengeUrl, compareChallenge: compareChallenge,
+    localCheck: localCheck, topIssues: topIssues, computeGameResult: computeGameResult,
+    cardConfig: cardConfig, SAMPLE_TEXT: SAMPLE_TEXT, DICT: DICT };
+}
+
+
+var API_BASE = "https://locrank-checker-api.z2idugagr.workers.dev";
+var FREE_MAX_CHARS = 2000;
+var PRODUCT = "gamescore";
+var PAGE_URL = "https://locrank.com/game-loc-score/";
+var UTM = "utm_source=gamescore&utm_medium=tool&utm_campaign=game-loc-score";
+var CLIENT = "web-gamescore";
+var DICT = [{"wrong": "觀看視頻", "right": "看影片", "note": "「視頻」在台灣說「影片」"}, {"wrong": "網絡行銷", "right": "網路行銷", "note": "「網絡」在台灣說「網路」"}, {"wrong": "信息通知", "right": "訊息通知", "note": "「信息」在台灣說「訊息／資訊」"}, {"wrong": "在線客服", "right": "線上客服", "note": "台灣說「線上」"}, {"wrong": "大年三十", "right": "除夕", "note": "台灣說「除夕」"}, {"wrong": "高質量", "right": "高品質", "note": "「質量」在台灣指物理的 mass，品質才用「高品質」"}, {"wrong": "性價比", "right": "CP 值", "note": "台灣行銷與口語都說 CP 值"}, {"wrong": "方便面", "right": "泡麵", "note": "instant noodles 台灣叫泡麵"}, {"wrong": "出租車", "right": "計程車", "note": "taxi 台灣叫計程車"}, {"wrong": "公交車", "right": "公車", "note": "bus 台灣叫公車"}, {"wrong": "倒計時", "right": "倒數", "note": "countdown 台灣說「倒數」"}, {"wrong": "接地氣", "right": "親民", "note": "品牌文案說「親民／貼近在地」"}, {"wrong": "軟件", "right": "軟體", "note": "software 台灣一律說「軟體」"}, {"wrong": "視頻", "right": "影片", "note": "video 台灣說「影片」"}, {"wrong": "網絡", "right": "網路", "note": "network 台灣說「網路」"}, {"wrong": "信息", "right": "訊息", "note": "message 台灣說「訊息」；正式文件用「資訊」"}, {"wrong": "搜索", "right": "搜尋", "note": "search 台灣說「搜尋」"}, {"wrong": "打印", "right": "列印", "note": "print 台灣說「列印」，機器叫印表機"}, {"wrong": "默認", "right": "預設", "note": "default 台灣說「預設」"}, {"wrong": "設置", "right": "設定", "note": "settings 台灣說「設定」"}, {"wrong": "登錄", "right": "登入", "note": "log in 台灣說「登入」"}, {"wrong": "賬戶", "right": "帳戶", "note": "account 用「帳」不「賬」"}, {"wrong": "賬單", "right": "帳單", "note": "bill 用「帳」不「賬」"}, {"wrong": "用戶", "right": "使用者", "note": "user 消費端說「使用者」"}, {"wrong": "短信", "right": "簡訊", "note": "SMS 台灣說「簡訊」"}, {"wrong": "屏幕", "right": "螢幕", "note": "screen 台灣說「螢幕」"}, {"wrong": "鼠標", "right": "滑鼠", "note": "mouse 台灣說「滑鼠」"}, {"wrong": "菜單", "right": "選單", "note": "軟體介面的 menu 是「選單」；餐廳的才是菜單"}, {"wrong": "程序", "right": "程式", "note": "program 台灣說「程式」；「程序」指行政流程"}, {"wrong": "激活", "right": "啟用", "note": "activate 台灣說「啟用／啟動」"}, {"wrong": "質量", "right": "品質", "note": "quality 台灣說「品質」"}, {"wrong": "土豆", "right": "馬鈴薯", "note": "potato 是「馬鈴薯」；台語的土豆指花生"}, {"wrong": "盒飯", "right": "便當", "note": "boxed meal 台灣叫便當"}, {"wrong": "地鐵", "right": "捷運", "note": "台北、高雄的系統叫捷運"}, {"wrong": "小區", "right": "社區", "note": "residential community 台灣說「社區」"}, {"wrong": "空調", "right": "冷氣", "note": "日常說「冷氣」；「空調」偏工程用語"}, {"wrong": "酸奶", "right": "優酪乳", "note": "yogurt drink 台灣叫優酪乳"}, {"wrong": "水平", "right": "水準", "note": "指程度時用「水準」，如服務水準"}, {"wrong": "包郵", "right": "免運", "note": "free shipping 台灣說「免運」"}, {"wrong": "爆款", "right": "熱銷商品", "note": "台灣說「熱銷／人氣商品」"}, {"wrong": "大促", "right": "促銷", "note": "台灣說「促銷／優惠活動」"}, {"wrong": "手信", "right": "伴手禮", "note": "souvenir 台灣說「伴手禮」"}, {"wrong": "菠蘿", "right": "鳳梨", "note": "pineapple 台灣說「鳳梨」；「菠蘿」為中國大陸用語（出處：教育部重編國語辭典「鳳梨」；2026-12-02 品管核對後補入）"}];
+var S1_WORDS = {"賬戶": 1, "賬單": 1, "激活碼": 1};
+
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function clampScore(n){ return Math.max(0, Math.min(100, Math.round(n))); }
+function gradeOf(score){
+  var s = clampScore(score);
+  if (s >= 90) return "A";
+  if (s >= 80) return "B";
+  if (s >= 70) return "C";
+  if (s >= 60) return "D";
+  return "F";
+}
+function gradeClass(g){ return (g === "A" || g === "B") ? "" : (g === "C" ? " g-mid" : " g-low"); }
+
+// ---- Challenge links: score and grade only, no personal data. The grade is
+// always recomputed from the score, so a hand-edited grade cannot fake a win.
+function parseChallengeParams(search){
+  var q = String(search || "");
+  if (q.charAt(0) === "?") q = q.slice(1);
+  var params = {};
+  q.split("&").forEach(function(pair){
+    if (!pair) return;
+    var i = pair.indexOf("=");
+    var k = i < 0 ? pair : pair.slice(0, i);
+    var v = i < 0 ? "" : pair.slice(i + 1);
+    try { params[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, " ")); }
+    catch (e) { params[k] = v; }
+  });
+  if (params.challenge_score === undefined) return null;
+  if (!/^\d{1,3}$/.test(String(params.challenge_score).trim())) return null;
+  var score = parseInt(params.challenge_score, 10);
+  if (score < 0 || score > 100) return null;
+  return { score: score, grade: gradeOf(score) };
+}
+function buildChallengeUrl(score, variant){
+  var s = clampScore(score);
+  var url = PAGE_URL + "?" + UTM + "&challenge_score=" + s + "&challenge_grade=" + gradeOf(s);
+  if (variant) url += "&utm_content=" + variant;
+  return url;
+}
+function compareChallenge(myScore, challenger){
+  if (!challenger) return null;
+  var mine = clampScore(myScore);
+  var result = mine > challenger.score ? "win" : (mine < challenger.score ? "lose" : "tie");
+  return { result: result, myScore: mine, myGrade: gradeOf(mine),
+           challengeScore: challenger.score, challengeGrade: challenger.grade,
+           diff: mine - challenger.score };
+}
+
+// ---- Local fallback engine (same logic as checker family) ----
+function findHits(text){
+  var hits = []; var occupied = [];
+  DICT.forEach(function(d){
+    var idx = 0;
+    while (true){
+      var i = text.indexOf(d.wrong, idx);
+      if (i < 0) break;
+      var overlap = occupied.some(function(o){ return i < o.end && i + d.wrong.length > o.start; });
+      if (!overlap){ hits.push({start: i, end: i + d.wrong.length, d: d}); occupied.push({start: i, end: i + d.wrong.length}); }
+      idx = i + 1;
+    }
+  });
+  hits.sort(function(a, b){ return a.start - b.start; });
+  return hits;
+}
+function localCheck(text){
+  var truncated = text.length > FREE_MAX_CHARS;
+  var body = truncated ? text.slice(0, FREE_MAX_CHARS) : text;
+  var raw = findHits(body);
+  var counts = {S1: 0, S2: 0, S3: 0};
+  var all = raw.map(function(h){
+    var sev = S1_WORDS[h.d.wrong] ? "S1" : "S2";
+    counts[sev]++;
+    return { start: h.start, end: h.end, found: h.d.wrong, suggest: h.d.right, severity: sev, note: h.d.note, layer: "L1", provenance_grade: "verified" };
+  });
+  var score = Math.max(0, 100 - 10 * counts.S1 - 4 * counts.S2 - 1 * counts.S3);
+  return { termbase_version: "local", char_count: body.length, truncated: truncated,
+           severity_counts: counts, pending_count: 0, hits: all, corrected_text: "",
+           summary: { total: all.length, severity_counts: counts, category_counts: null, worst_category: null, score: score } };
+}
+function wordingScoreOf(r){
+  if (r && r.summary && typeof r.summary.score === "number") return clampScore(r.summary.score);
+  var c = (r && r.severity_counts) || {S1: 0, S2: 0, S3: 0};
+  return Math.max(0, 100 - 10 * (c.S1 || 0) - 4 * (c.S2 || 0) - 1 * (c.S3 || 0));
+}
+function topIssues(hits, limit){
+  var byKey = {};
+  (hits || []).filter(function(h){ return h.provenance_grade !== "pending"; }).forEach(function(h){
+    var k = h.found + ">" + h.suggest;
+    if (!byKey[k]) byKey[k] = { found: h.found, suggest: h.suggest, severity: h.severity || "S2", note: h.note || "", count: 0 };
+    byKey[k].count++;
+    if (h.severity === "S1") byKey[k].severity = "S1";
+  });
+  var sevRank = { S1: 0, S2: 1, S3: 2 };
+  return Object.keys(byKey).map(function(k){ return byKey[k]; }).sort(function(a, b){
+    if (sevRank[a.severity] !== sevRank[b.severity]) return sevRank[a.severity] - sevRank[b.severity];
+    if (b.count !== a.count) return b.count - a.count;
+    return a.found < b.found ? -1 : 1;
+  }).slice(0, limit || 5);
+}
+
+function fetchWithTimeout(url, opts, ms){
+  var ctl = new AbortController();
+  var t = setTimeout(function(){ ctl.abort(); }, ms);
+  opts = opts || {}; opts.signal = ctl.signal;
+  return fetch(url, opts).then(function(r){ clearTimeout(t); return r; }, function(e){ clearTimeout(t); throw e; });
+}
+function track(name, params){
+  if (typeof gtag === "function") gtag("event", name, params || {});
+}
+
+// ---- Soft quota: 20 cloud checks per day per device. Over quota the check
+// still runs on the local word list, so the basic result is never blocked.
+var FREE_CHECK_LIMIT = 20;
+function quotaKey(){
+  var d = new Date();
+  return "lrk_gamescore_checks_" + d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+}
+function freeUsed(){ try { return parseInt(localStorage.getItem(quotaKey()) || "0", 10) || 0; } catch (e) { return 0; } }
+function freeLeft(){ return Math.max(0, FREE_CHECK_LIMIT - freeUsed()); }
+
+// ---- Share cards: two 1080x1080 canvas variants.
+// card-a leads with the score, card-b leads with the grade and the challenge.
+// Card text only states the score the tool actually produced.
+function cardConfig(variant, score, grade, total){
+  var url = buildChallengeUrl(score, variant);
+  return {
+    variant: variant,
+    url: url,
+    headline: variant === "card-b" ? PAGE.cardBHeadline(grade) : PAGE.cardAHeadline(score, grade),
+    subline: PAGE.cardSubline(score, grade, total),
+    cta: PAGE.cardCta,
+    site: PAGE_URL.replace("https://", "")
+  };
+}
+function drawCard(canvas, variant, score, grade, total){
+  var cfg = cardConfig(variant, score, grade, total);
+  var ctx = canvas.getContext("2d");
+  var W = 1080, H = 1080;
+  ctx.fillStyle = "#10201E"; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "#2DD4BF"; ctx.lineWidth = 10;
+  ctx.strokeRect(36, 36, W - 72, H - 72);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#A9BAC9";
+  ctx.font = "700 40px Inter, 'Noto Sans TC', sans-serif";
+  ctx.fillText(PAGE.cardKicker, W / 2, 150);
+  if (variant === "card-b"){
+    ctx.fillStyle = (grade === "A" || grade === "B") ? "#2DD4BF" : (grade === "C" ? "#FFD166" : "#FF8A80");
+    ctx.font = "900 420px Inter, 'Noto Sans TC', sans-serif";
+    ctx.fillText(grade, W / 2, 600);
+    ctx.fillStyle = "#E7EEF5";
+    ctx.font = "900 64px Inter, 'Noto Sans TC', sans-serif";
+    wrapText(ctx, cfg.headline, W / 2, 720, 900, 78);
+  } else {
+    ctx.fillStyle = "#2DD4BF";
+    ctx.font = "900 340px Inter, 'Noto Sans TC', sans-serif";
+    ctx.fillText(String(score), W / 2, 560);
+    ctx.fillStyle = "#E7EEF5";
+    ctx.font = "900 64px Inter, 'Noto Sans TC', sans-serif";
+    wrapText(ctx, cfg.headline, W / 2, 680, 900, 78);
+  }
+  ctx.fillStyle = "#B9CADA";
+  ctx.font = "500 42px Inter, 'Noto Sans TC', sans-serif";
+  wrapText(ctx, cfg.subline, W / 2, 850, 900, 56);
+  ctx.fillStyle = "#2DD4BF";
+  ctx.font = "900 46px Inter, 'Noto Sans TC', sans-serif";
+  ctx.fillText(cfg.cta, W / 2, 950);
+  ctx.fillStyle = "#A9BAC9";
+  ctx.font = "700 36px Inter, sans-serif";
+  ctx.fillText(cfg.site, W / 2, 1010);
+  return cfg;
+}
+function wrapText(ctx, text, x, y, maxWidth, lineHeight){
+  var words = String(text).split(" ");
+  var lines = [], line = "";
+  if (words.length === 1 && ctx.measureText(text).width > maxWidth){
+    // CJK without spaces: break by character
+    var chars = String(text).split("");
+    chars.forEach(function(ch){
+      if (ctx.measureText(line + ch).width > maxWidth && line){ lines.push(line); line = ch; }
+      else line += ch;
+    });
+    if (line) lines.push(line);
+  } else {
+    words.forEach(function(w){
+      var test = line ? line + " " + w : w;
+      if (ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = w; }
+      else line = test;
+    });
+    if (line) lines.push(line);
+  }
+  lines.forEach(function(l, i){ ctx.fillText(l, x, y + i * lineHeight); });
+  return lines.length;
+}
+function downloadBlob(blob, filename){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function shareEvent(channel, variant, score, grade){
+  // Fires share_click plus gamescore_share on P2 / subscore_share on P3.
+  track("share_click", { channel: channel, product: PRODUCT, variant: variant || "link" });
+  track(PRODUCT + "_share", { channel: channel, product: PRODUCT, variant: variant || "link", score: score, grade: grade });
+}
+function copyText(text, msgEl, doneText){
+  function done(){ if (msgEl) msgEl.textContent = doneText; }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ if (msgEl) msgEl.textContent = text; });
+  } else if (msgEl) { msgEl.textContent = text; }
+}
+function shareCard(canvas, variant, score, grade, total, msgEl){
+  var cfg = cardConfig(variant, score, grade, total);
+  var text = PAGE.shareText(score, grade, total);
+  shareEvent("webshare", variant, score, grade);
+  function fallbackDownload(){
+    canvas.toBlob(function(blob){
+      if (blob) downloadBlob(blob, PRODUCT + "-" + variant + "-" + grade + score + ".png");
+      copyText(text + " " + cfg.url, msgEl, PAGE.cardFallbackMsg);
+    }, "image/png");
+  }
+  if (navigator.share && canvas.toBlob){
+    canvas.toBlob(function(blob){
+      var file = null;
+      try { file = blob ? new File([blob], PRODUCT + "-" + variant + ".png", { type: "image/png" }) : null; } catch (e) {}
+      var payload = file && navigator.canShare && navigator.canShare({ files: [file] })
+        ? { files: [file], text: text + " " + cfg.url }
+        : { title: PAGE.cardKicker, text: text, url: cfg.url };
+      navigator.share(payload).catch(function(err){
+        if (err && err.name === "AbortError") return;
+        fallbackDownload();
+      });
+    }, "image/png");
+  } else {
+    fallbackDownload();
+  }
+}
+
+// Challenge state from the landing URL (score and grade only).
+var CHALLENGER = (typeof window !== "undefined" && window.location)
+  ? parseChallengeParams(window.location.search) : null;
+
+function challengeBannerHtml(){
+  if (!CHALLENGER) return "";
+  return '<div class="challenge-banner" id="challengeBanner" style="display:block">'
+    + PAGE.challengeBanner(CHALLENGER.score, CHALLENGER.grade)
+    + '<div class="row"><button class="primary" type="button" id="challengeStartBtn">' + PAGE.challengeStart + '</button>'
+    + '<button class="ghost" type="button" id="challengeSampleBtn">' + PAGE.challengeSample + '</button></div></div>';
+}
+function compareHtml(score, grade){
+  var cmp = compareChallenge(score, CHALLENGER);
+  if (!cmp) return "";
+  return '<div class="compare-box"><strong>' + PAGE.compareTitle + '</strong><br/>'
+    + PAGE.compareLine(cmp) + '</div>';
+}
+function shareSectionHtml(score, grade, total){
+  var text = PAGE.shareText(score, grade, total);
+  var challengeUrl = buildChallengeUrl(score, "link");
+  var encText = encodeURIComponent(text + " " + challengeUrl);
+  var encUrl = encodeURIComponent(challengeUrl);
+  var encPlain = encodeURIComponent(text);
+  return '<p style="margin-top:16px;"><strong>' + PAGE.shareTitle + '</strong> ' + PAGE.shareNote + '</p>'
+    + '<div class="card-grid">'
+    + '<div class="card-cell"><canvas id="cardA" width="1080" height="1080" aria-label="card-a"></canvas>'
+    + '<div class="row"><button class="ghost" type="button" id="dlCardA">' + PAGE.dlCardA + '</button>'
+    + '<button class="primary" type="button" id="shareCardA">' + PAGE.shareCardBtn + '</button></div></div>'
+    + '<div class="card-cell"><canvas id="cardB" width="1080" height="1080" aria-label="card-b"></canvas>'
+    + '<div class="row"><button class="ghost" type="button" id="dlCardB">' + PAGE.dlCardB + '</button>'
+    + '<button class="primary" type="button" id="shareCardB">' + PAGE.shareCardBtn + '</button></div></div>'
+    + '</div>'
+    + '<div class="share-row">'
+    + '<button type="button" id="challengeCopyBtn">' + PAGE.challengeCopy + '</button>'
+    + '<a href="https://x.com/intent/tweet?text=' + encText + '" target="_blank" rel="noopener" data-share="x">X</a>'
+    + '<a href="https://www.threads.net/intent/post?text=' + encText + '" target="_blank" rel="noopener" data-share="threads">Threads</a>'
+    + '<a href="https://social-plugins.line.me/lineit/share?url=' + encUrl + '&text=' + encPlain + '" target="_blank" rel="noopener" data-share="line">LINE</a>'
+    + '<a href="https://wa.me/?text=' + encText + '" target="_blank" rel="noopener" data-share="whatsapp">WhatsApp</a>'
+    + '</div><p class="fine" id="shareMsg" aria-live="polite"></p>';
+}
+function bindShareSection(score, grade, total){
+  var msg = document.getElementById("shareMsg");
+  var canvasA = document.getElementById("cardA");
+  var canvasB = document.getElementById("cardB");
+  if (canvasA) drawCard(canvasA, "card-a", score, grade, total);
+  if (canvasB) drawCard(canvasB, "card-b", score, grade, total);
+  function dl(canvas, variant){
+    shareEvent("download", variant, score, grade);
+    canvas.toBlob(function(blob){
+      if (blob) downloadBlob(blob, PRODUCT + "-" + variant + "-" + grade + score + ".png");
+    }, "image/png");
+  }
+  var dlA = document.getElementById("dlCardA");
+  var dlB = document.getElementById("dlCardB");
+  var shA = document.getElementById("shareCardA");
+  var shB = document.getElementById("shareCardB");
+  if (dlA) dlA.addEventListener("click", function(){ dl(canvasA, "card-a"); });
+  if (dlB) dlB.addEventListener("click", function(){ dl(canvasB, "card-b"); });
+  if (shA) shA.addEventListener("click", function(){ shareCard(canvasA, "card-a", score, grade, total, msg); });
+  if (shB) shB.addEventListener("click", function(){ shareCard(canvasB, "card-b", score, grade, total, msg); });
+  var copyBtn = document.getElementById("challengeCopyBtn");
+  if (copyBtn) copyBtn.addEventListener("click", function(){
+    var url = buildChallengeUrl(score, "link");
+    track("challenge_link_created", { product: PRODUCT, score: score, grade: grade, variant: "link" });
+    shareEvent("copy", "link", score, grade);
+    copyText(url, msg, PAGE.challengeCopied);
+  });
+  var links = document.querySelectorAll("[data-share]");
+  for (var i = 0; i < links.length; i++){
+    (function(a){
+      a.addEventListener("click", function(){
+        track("challenge_link_created", { product: PRODUCT, score: score, grade: grade, variant: a.getAttribute("data-share") });
+        shareEvent(a.getAttribute("data-share"), "link", score, grade);
+      });
+    })(links[i]);
+  }
+}
+function afterResult(score, grade){
+  var sub = document.getElementById("subscribeBox");
+  if (sub) sub.style.display = "block";
+  if (CHALLENGER){
+    var cmp = compareChallenge(score, CHALLENGER);
+    track("challenge_completed", { product: PRODUCT, score: score, grade: grade,
+      challenge_score: CHALLENGER.score, challenge_grade: CHALLENGER.grade, result: cmp.result });
+  }
+}
+function subscribe(){
+  var emailEl = document.getElementById("subEmail");
+  var consentEl = document.getElementById("subConsent");
+  var msg = document.getElementById("subMsg");
+  var btn = document.getElementById("subBtn");
+  var email = (emailEl.value || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ msg.textContent = PAGE.subBadEmail; return; }
+  if (!consentEl.checked){ msg.textContent = PAGE.subNoConsent; return; }
+  btn.disabled = true; btn.textContent = PAGE.subSending;
+  fetchWithTimeout(API_BASE + "/v1/lead", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email: email, source: "voluntary-subscribe-" + PRODUCT, consent: true })
+  }, 12000).then(function(resp){
+    if (!resp.ok) throw new Error("api_" + resp.status);
+    return resp.json().catch(function(){ return {}; });
+  }).then(function(){
+    btn.textContent = PAGE.subDoneBtn;
+    msg.textContent = PAGE.subDone;
+    track("subscribe_submit", { source: "voluntary-subscribe-" + PRODUCT });
+  }).catch(function(){
+    btn.disabled = false; btn.textContent = PAGE.subBtn;
+    msg.textContent = PAGE.subFail;
+  });
+}
+function refreshQuota(){
+  var note = document.getElementById("freeQuotaNote");
+  if (!note) return;
+  var left = freeLeft();
+  note.textContent = left > 0 ? PAGE.quotaLeft(left) : PAGE.quotaOut;
+}
+function initChallengeBanner(onSample){
+  var slot = document.getElementById("challengeSlot");
+  if (slot && CHALLENGER){
+    slot.innerHTML = challengeBannerHtml();
+    track("challenge_landing", { product: PRODUCT, challenge_score: CHALLENGER.score, challenge_grade: CHALLENGER.grade });
+    var startBtn = document.getElementById("challengeStartBtn");
+    if (startBtn) startBtn.addEventListener("click", function(){
+      var input = document.getElementById("input");
+      input.scrollIntoView({ behavior: "smooth", block: "center" });
+      input.focus();
+    });
+    var sampleBtn = document.getElementById("challengeSampleBtn");
+    if (sampleBtn && onSample) sampleBtn.addEventListener("click", onSample);
+  }
+}
+
+</script>
+
+<script src="/assets/widget.js" data-api="https://hankloc-ai-support.z2idugagr.workers.dev" defer></script>
+<script src="/assets/lang-switch.js" defer></script>
+<p style="font-size:.85rem;opacity:.75;text-align:center;padding:14px 10px;line-height:1.7">Privacy: this site uses Google Analytics and Microsoft Clarity for anonymous traffic analysis. Contact: <a href="mailto:hello@hankloc.com">hello@hankloc.com</a></p>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(!a||typeof gtag!=='function')return;var href=a.getAttribute('href')||'';if(href.indexOf('gumroad.com')>-1){var m=href.match(/gumroad\.com\/l\/([^\/?#]+)/);gtag('event','gumroad_click',{product_slug:m?m[1]:'store',link_url:href});}else if(href.indexOf('docs.google.com/forms')>-1){gtag('event','trial_form_click',{link_url:href});}});
+</script>
+</body>
+</html>

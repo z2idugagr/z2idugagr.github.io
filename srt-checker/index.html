@@ -316,7 +316,9 @@ function renderReport(r, mode){
     + '<a href="#" target="_blank" rel="noopener" data-share="threads">分享到 Threads</a>'
     + '<a href="#" target="_blank" rel="noopener" data-share="line">分享到 LINE</a>'
     + '<a href="#" target="_blank" rel="noopener" data-share="whatsapp">分享到 WhatsApp</a></div>'
-    + '<p class="fine" id="shareMsg" aria-live="polite"></p>';
+    + '<p class="fine" id="shareMsg" aria-live="polite"></p>'
+    + '<div id="shareCardSlot"></div>';
+  html += '<p style="margin-top:16px;"><strong>想挑戰自己？</strong> <a href="/taiwan-wording-challenge/?utm_source=checker&utm_medium=cta&utm_campaign=challenge-funnel" style="color:#2DD4BF;font-weight:700;" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'challenge_cta_click\',{source:\'srt-checker-result\'})">台灣用詞挑戰：測測你能拿幾分 →</a>（免費，不用登入、不用留 email）</p>';
   html += '<p class="fine">限制聲明：本報告不驗證事實真偽、不斷言文本由 AI 或人工產生；判讀以報告所載詞庫版號為基準。</p>';
   report.innerHTML = html;
   report.style.display = "block";
@@ -331,6 +333,7 @@ function renderReport(r, mode){
     downloadText("locrank-srt-checker-report.md", md, "text/markdown;charset=utf-8");
   });
   wireShare(summary.score, summary.total, "https://locrank.com/srt-checker/", "srt-checker");
+  if (window.LocRankShareCard) LocRankShareCard.attach(document.getElementById("shareCardSlot"), { product: "srt-checker", productName: "SRT 字幕用詞檢查", score: summary.score, total: summary.total, categoryCounts: summary.category_counts, severityCounts: counts, url: "https://locrank.com/srt-checker/", displayUrl: "locrank.com/srt-checker", lang: "zh" });
   document.getElementById("subscribeBox").style.display = "block";
   document.getElementById("paidBox").style.display = "block";
   try { report.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { report.scrollIntoView(); }
@@ -470,6 +473,7 @@ document.getElementById("subscribeForm").addEventListener("submit", function(ev)
   }).then(function(){ btn.disabled = false; });
 });
 </script>
+<script src="/assets/share-card.js" defer></script>
 <script src="/assets/widget.js" data-api="https://hankloc-ai-support.z2idugagr.workers.dev" defer></script>
 <script src="/assets/lang-switch.js" defer></script>
 <p style="font-size:.85rem;opacity:.75;text-align:center;padding:14px 10px;line-height:1.7">隱私說明：本站使用 Google Analytics 與 Microsoft Clarity 進行匿名流量分析。聯絡信箱：<a href="mailto:hello@hankloc.com">hello@hankloc.com</a></p>

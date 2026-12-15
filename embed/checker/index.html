@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>台灣用詞檢查小工具（可嵌入）｜LocRank</title>
+<meta name="description" content="免費台灣用詞檢查小工具，可嵌入任何網站：貼上文字立即看健康分數與逐項修正，不用登入、不用留 email。Free embeddable Taiwan wording checker widget." />
+<link rel="canonical" href="https://locrank.com/embed/checker/" />
+<meta property="og:title" content="台灣用詞檢查小工具（可嵌入）｜LocRank" />
+<meta property="og:description" content="貼上文字立即看健康分數與逐項修正，不用登入、不用留 email。Free embeddable Taiwan wording checker." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://locrank.com/embed/checker/" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Noto Sans TC", sans-serif; background: #10201E; color: #E7EEF5; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 18px 16px 22px; }
+  h1 { font-size: 20px; font-weight: 900; line-height: 1.4; }
+  h1 .accent { color: #2DD4BF; }
+  p.lead { color: #B9CADA; font-size: 14px; line-height: 1.7; margin: 6px 0 12px; }
+  textarea { width: 100%; min-height: 110px; padding: 12px; border-radius: 12px; border: 1px solid #1F403A; background: #132E2A; color: #E7EEF5; font-size: 16px; font-family: inherit; line-height: 1.7; resize: vertical; }
+  .row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  button { cursor: pointer; border: none; border-radius: 10px; padding: 12px 20px; font-size: 15px; font-weight: 900; font-family: inherit; }
+  button:disabled { opacity: .45; cursor: default; }
+  .primary { background: #2DD4BF; color: #132E2A; }
+  .ghost { background: transparent; color: #2DD4BF; border: 1px solid #2DD4BF; }
+  .result { display: none; margin-top: 16px; background: #132E2A; border: 1px solid #1F403A; border-radius: 12px; padding: 16px; line-height: 1.8; }
+  .score-line { font-size: 16px; font-weight: 700; }
+  .score-line .score-n { color: #2DD4BF; font-size: 30px; font-weight: 900; }
+  .hit { background: #10201E; border-left: 4px solid #2DD4BF; border-radius: 8px; padding: 10px 14px; margin-top: 10px; line-height: 1.7; font-size: 15px; }
+  .hit .w { color: #FF8A80; font-weight: 900; }
+  .hit .r { color: #2DD4BF; font-weight: 900; }
+  .hit .note { color: #B9CADA; font-size: 13px; }
+  .corrected { background: #10201E; border: 1px solid #1F403A; border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; word-break: break-word; margin-top: 8px; font-size: 15px; }
+  .fine { color: #A9BAC9; font-size: 13px; line-height: 1.7; margin-top: 12px; }
+  .powered { margin-top: 16px; padding-top: 12px; border-top: 1px solid #1F403A; font-size: 14px; color: #B9CADA; }
+  .powered a { color: #2DD4BF; font-weight: 900; text-decoration: none; }
+  .embed-box { display: none; margin-top: 22px; background: #132E2A; border: 1px dashed #2DD4BF; border-radius: 12px; padding: 18px; line-height: 1.8; }
+  .embed-box h2 { font-size: 18px; margin-bottom: 6px; }
+  .embed-box p { color: #B9CADA; font-size: 14px; }
+  .embed-box textarea { min-height: 92px; font-size: 13px; font-family: ui-monospace, Menlo, Consolas, monospace; margin-top: 12px; }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KXDGRZBR4K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KXDGRZBR4K');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <h1>台灣用詞<span class="accent">檢查小工具</span></h1>
+  <p class="lead">貼上簡體或大陸用詞文字，立即看健康分數與逐項修正，全部免費，不用登入、不用留 email。每台裝置每天免費檢查 20 次。</p>
+
+  <textarea id="input" placeholder="把要檢查的文字貼在這裡，例如：這款軟件的視頻質量很好，支持在線搜索和打印。"></textarea>
+  <div class="row">
+    <button class="primary" id="checkBtn" type="button">開始檢查</button>
+    <button class="ghost" id="sampleBtn" type="button">一鍵看範例</button>
+  </div>
+  <p class="fine" id="quotaNote">公開免費版：不用登入、不用留 email，每台裝置每天免費檢查 20 次。</p>
+
+  <div class="result" id="result" aria-live="polite"></div>
+
+  <p class="powered">Powered by <a href="https://locrank.com/checker/?utm_source=embed&utm_medium=widget&utm_campaign=embed-checker" target="_blank" rel="noopener">LocRank 台灣用詞檢查工具</a>：完整版檢查、修正後全文與報告下載都在主站免費使用。</p>
+
+  <section class="embed-box" id="embedBox">
+    <h2>把這個小工具嵌入你的網站</h2>
+    <p>複製下面這段程式碼，貼到你的網頁即可。免費使用，不用註冊、不用 API 金鑰。Embed this free Taiwan wording checker on your site. No sign-up, no API key.</p>
+    <textarea id="embedCode" readonly aria-label="嵌入程式碼"></textarea>
+    <div class="row">
+      <button class="primary" id="copyEmbedBtn" type="button">複製嵌入程式碼</button>
+    </div>
+    <p class="fine" id="copyMsg" aria-live="polite"></p>
+  </section>
+</div>
+
+<script>
+var API_BASE = "https://locrank-checker-api.z2idugagr.workers.dev";
+var FREE_MAX_CHARS = 2000;
+var FREE_CHECK_LIMIT = 20;
+/* Local fallback word list, same pairs as the main checker page.
+   Used when the daily soft quota is reached or the cloud API cannot
+   be reached (including if the Worker rejects the web-embed client
+   tag), so the widget always returns a full basic result. */
+var DICT = [{"wrong": "觀看視頻", "right": "看影片", "note": "「視頻」在台灣說「影片」"}, {"wrong": "網絡行銷", "right": "網路行銷", "note": "「網絡」在台灣說「網路」"}, {"wrong": "信息通知", "right": "訊息通知", "note": "「信息」在台灣說「訊息／資訊」"}, {"wrong": "在線客服", "right": "線上客服", "note": "台灣說「線上」"}, {"wrong": "大年三十", "right": "除夕", "note": "台灣說「除夕」"}, {"wrong": "高質量", "right": "高品質", "note": "「質量」在台灣指物理的 mass，品質才用「高品質」"}, {"wrong": "性價比", "right": "CP 值", "note": "台灣行銷與口語都說 CP 值"}, {"wrong": "方便面", "right": "泡麵", "note": "instant noodles 台灣叫泡麵"}, {"wrong": "出租車", "right": "計程車", "note": "taxi 台灣叫計程車"}, {"wrong": "公交車", "right": "公車", "note": "bus 台灣叫公車"}, {"wrong": "倒計時", "right": "倒數", "note": "countdown 台灣說「倒數」"}, {"wrong": "接地氣", "right": "親民", "note": "品牌文案說「親民／貼近在地」"}, {"wrong": "軟件", "right": "軟體", "note": "software 台灣一律說「軟體」"}, {"wrong": "視頻", "right": "影片", "note": "video 台灣說「影片」"}, {"wrong": "網絡", "right": "網路", "note": "network 台灣說「網路」"}, {"wrong": "信息", "right": "訊息", "note": "message 台灣說「訊息」；正式文件用「資訊」"}, {"wrong": "搜索", "right": "搜尋", "note": "search 台灣說「搜尋」"}, {"wrong": "打印", "right": "列印", "note": "print 台灣說「列印」，機器叫印表機"}, {"wrong": "默認", "right": "預設", "note": "default 台灣說「預設」"}, {"wrong": "設置", "right": "設定", "note": "settings 台灣說「設定」"}, {"wrong": "登錄", "right": "登入", "note": "log in 台灣說「登入」"}, {"wrong": "賬戶", "right": "帳戶", "note": "account 用「帳」不「賬」"}, {"wrong": "賬單", "right": "帳單", "note": "bill 用「帳」不「賬」"}, {"wrong": "用戶", "right": "使用者", "note": "user 消費端說「使用者」"}, {"wrong": "短信", "right": "簡訊", "note": "SMS 台灣說「簡訊」"}, {"wrong": "屏幕", "right": "螢幕", "note": "screen 台灣說「螢幕」"}, {"wrong": "鼠標", "right": "滑鼠", "note": "mouse 台灣說「滑鼠」"}, {"wrong": "菜單", "right": "選單", "note": "軟體介面的 menu 是「選單」；餐廳的才是菜單"}, {"wrong": "程序", "right": "程式", "note": "program 台灣說「程式」；「程序」指行政流程"}, {"wrong": "激活", "right": "啟用", "note": "activate 台灣說「啟用／啟動」"}, {"wrong": "質量", "right": "品質", "note": "quality 台灣說「品質」"}, {"wrong": "土豆", "right": "馬鈴薯", "note": "potato 是「馬鈴薯」；台語的土豆指花生"}, {"wrong": "盒飯", "right": "便當", "note": "boxed meal 台灣叫便當"}, {"wrong": "地鐵", "right": "捷運", "note": "台北、高雄的系統叫捷運"}, {"wrong": "小區", "right": "社區", "note": "residential community 台灣說「社區」"}, {"wrong": "空調", "right": "冷氣", "note": "日常說「冷氣」；「空調」偏工程用語"}, {"wrong": "酸奶", "right": "優酪乳", "note": "yogurt drink 台灣叫優酪乳"}, {"wrong": "水平", "right": "水準", "note": "指程度時用「水準」，如服務水準"}, {"wrong": "包郵", "right": "免運", "note": "free shipping 台灣說「免運」"}, {"wrong": "爆款", "right": "熱銷商品", "note": "台灣說「熱銷／人氣商品」"}, {"wrong": "大促", "right": "促銷", "note": "台灣說「促銷／優惠活動」"}, {"wrong": "手信", "right": "伴手禮", "note": "souvenir 台灣說「伴手禮」"}, {"wrong": "菠蘿", "right": "鳳梨", "note": "pineapple 台灣說「鳳梨」；「菠蘿」為中國大陸用語（出處：教育部重編國語辭典「鳳梨」；2026-12-02 品管核對後補入）"}];
+var S1_WORDS = {"賬戶": 1, "賬單": 1, "激活碼": 1};
+var EMBEDDED = window.self !== window.top;
+
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function fetchWithTimeout(url, opts, ms){
+  var ctl = new AbortController();
+  var t = setTimeout(function(){ ctl.abort(); }, ms);
+  opts = opts || {}; opts.signal = ctl.signal;
+  return fetch(url, opts).then(function(r){ clearTimeout(t); return r; }, function(e){ clearTimeout(t); throw e; });
+}
+
+function findHits(text){
+  var hits = []; var occupied = [];
+  DICT.forEach(function(d){
+    var idx = 0;
+    while (true){
+      var i = text.indexOf(d.wrong, idx);
+      if (i < 0) break;
+      var overlap = occupied.some(function(o){ return i < o.end && i + d.wrong.length > o.start; });
+      if (!overlap){ hits.push({start: i, end: i + d.wrong.length, d: d}); occupied.push({start: i, end: i + d.wrong.length}); }
+      idx = i + 1;
+    }
+  });
+  hits.sort(function(a, b){ return a.start - b.start; });
+  return hits;
+}
+function localCheck(text){
+  var truncated = text.length > FREE_MAX_CHARS;
+  var body = truncated ? text.slice(0, FREE_MAX_CHARS) : text;
+  var raw = findHits(body);
+  var counts = {S1: 0, S2: 0, S3: 0};
+  var all = raw.map(function(h){
+    var sev = S1_WORDS[h.d.wrong] ? "S1" : "S2";
+    counts[sev]++;
+    return { found: h.d.wrong, suggest: h.d.right, severity: sev, note: h.d.note, provenance_grade: "verified" };
+  });
+  var corrected = "", last = 0;
+  raw.forEach(function(h){ corrected += body.slice(last, h.start) + h.d.right; last = h.end; });
+  corrected += body.slice(last);
+  var score = Math.max(0, 100 - 10 * counts.S1 - 4 * counts.S2 - 1 * counts.S3);
+  return { char_count: body.length, truncated: truncated, severity_counts: counts, hits: all,
+           corrected_text: corrected,
+           summary: { total: all.length, severity_counts: counts, score: score } };
+}
+
+/* Soft quota: 20 free checks per device per day, same rule as the
+   main checker. Over quota the widget keeps working with the local
+   word list, so nobody is blocked and no email is ever asked for. */
+function quotaKey(){ var d = new Date(); return "lrk_embed_checks_" + d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function freeUsed(){ try { return parseInt(localStorage.getItem(quotaKey()) || "0", 10) || 0; } catch (e) { return 0; } }
+function freeLeft(){ return Math.max(0, FREE_CHECK_LIMIT - freeUsed()); }
+function refreshQuota(){
+  var note = document.getElementById("quotaNote");
+  var left = freeLeft();
+  note.textContent = left > 0
+    ? "公開免費版：不用登入、不用留 email，每台裝置每天免費檢查 20 次，今天剩餘 " + left + " 次。"
+    : "今天的 20 次雲端檢查已用完，明天自動重置。現在仍可繼續檢查，改用瀏覽器本地詞表，完整結果照常顯示。";
+}
+refreshQuota();
+
+function renderResult(r, mode){
+  var box = document.getElementById("result");
+  var counts = r.severity_counts || {S1: 0, S2: 0, S3: 0};
+  var summary = r.summary || { total: (counts.S1 || 0) + (counts.S2 || 0) + (counts.S3 || 0),
+    score: Math.max(0, 100 - 10 * (counts.S1 || 0) - 4 * (counts.S2 || 0) - 1 * (counts.S3 || 0)) };
+  var hits = (r.hits || []).filter(function(h){ return h.provenance_grade !== "pending"; });
+  var html = '<p class="score-line">健康分數 <span class="score-n">' + summary.score + '</span> / 100・問題總數 ' + summary.total + ' 項</p>';
+  html += '<p class="fine" style="margin-top:2px;">' + (mode === "api" ? "雲端 API 檢查" : "本地詞表檢查") + '・受驗文字 ' + (r.char_count || 0) + ' 字' + (r.truncated ? '（免費版單次上限 ' + FREE_MAX_CHARS + ' 字，本次僅檢查前 ' + FREE_MAX_CHARS + ' 字）' : '') + '</p>';
+  if (hits.length){
+    html += hits.map(function(h){
+      return '<div class="hit"><span class="w">' + esc(h.found) + '</span> → <span class="r">' + esc(h.suggest) + '</span>' + (h.note ? '<br/><span class="note">' + esc(h.note) + '</span>' : '') + '</div>';
+    }).join("");
+  } else {
+    html += '<p style="margin-top:8px;">這段文字未檢出已知問題，做得好！</p>';
+  }
+  if (r.corrected_text){
+    html += '<p style="margin-top:12px;"><strong>修正後全文</strong></p><div class="corrected">' + esc(r.corrected_text) + '</div>';
+  }
+  html += '<p class="fine">想要完整報告與下載？到 <a href="https://locrank.com/checker/?utm_source=embed&utm_medium=widget&utm_campaign=embed-checker" target="_blank" rel="noopener" style="color:#2DD4BF;font-weight:700;">LocRank 主站檢查工具</a>，一樣免費、不用留 email。</p>';
+  box.innerHTML = html;
+  box.style.display = "block";
+}
+
+function run(clientTag){
+  var text = document.getElementById("input").value;
+  var box = document.getElementById("result");
+  if (!text.trim()){
+    box.style.display = "block";
+    box.innerHTML = '<p>先貼一段文字進來吧。</p>';
+    return;
+  }
+  var btn = document.getElementById("checkBtn");
+  btn.disabled = true; btn.textContent = "檢查中…";
+  var mode = "local";
+  var work = freeLeft() <= 0
+    ? Promise.resolve().then(function(){ renderResult(localCheck(text), "local"); })
+    : fetchWithTimeout(API_BASE + "/v1/check", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text: text, client: clientTag || "web-embed" })
+      }, 12000).then(function(resp){
+        if (!resp.ok) throw new Error("api_" + resp.status);
+        return resp.json();
+      }).then(function(data){
+        mode = "api";
+        renderResult(data, "api");
+      }).catch(function(){
+        /* Graceful fallback: unknown client tag, quota or network
+           problems all land here and still show a full result. */
+        mode = "local";
+        renderResult(localCheck(text), "local");
+      });
+  work.then(function(){
+    try { localStorage.setItem(quotaKey(), String(freeUsed() + 1)); } catch (e) {}
+    refreshQuota();
+    btn.disabled = false; btn.textContent = "開始檢查";
+    if (typeof gtag === "function") gtag("event", "embed_check", { mode: mode, embedded: EMBEDDED ? "iframe" : "direct" });
+  });
+}
+document.getElementById("checkBtn").addEventListener("click", function(){ run("web-embed"); });
+document.getElementById("sampleBtn").addEventListener("click", function(){
+  document.getElementById("input").value = "這款軟件的視頻質量很好，支持在線搜索、打印文件，還有默認的短信通知。用戶登錄賬戶後，可以觀看視頻，網絡速度也很快。";
+  run("web-embed-sample");
+});
+
+/* Snippet section: only when the page is opened directly, not when
+   it is already embedded in somebody else's iframe. */
+if (!EMBEDDED){
+  var snippet = '<iframe src="https://locrank.com/embed/checker/" width="100%" height="560" style="border:0;max-width:640px;border-radius:12px;" loading="lazy" title="LocRank 台灣用詞檢查小工具"></iframe>';
+  document.getElementById("embedBox").style.display = "block";
+  document.getElementById("embedCode").value = snippet;
+  document.getElementById("copyEmbedBtn").addEventListener("click", function(){
+    var msg = document.getElementById("copyMsg");
+    var done = function(){ msg.textContent = "嵌入程式碼已複製，貼到你的網頁即可。"; };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(snippet).then(done, function(){ document.getElementById("embedCode").select(); msg.textContent = "請手動複製上方程式碼。"; });
+    } else {
+      document.getElementById("embedCode").select();
+      msg.textContent = "請手動複製上方程式碼。";
+    }
+    if (typeof gtag === "function") gtag("event", "embed_snippet_copy", { source: "embed-checker" });
+  });
+}
+if (typeof gtag === "function") gtag("event", "embed_view", { embedded: EMBEDDED ? "iframe" : "direct" });
+</script>
+</body>
+</html>

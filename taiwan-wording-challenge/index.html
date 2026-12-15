@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>台灣用詞挑戰｜10 題測你的台灣用詞程度，免費不用登入｜LocRank</title>
+<meta name="description" content="大陸用詞換成台灣說法，你答得出來嗎？10 題選擇題立即開始，不用登入、不用留 email，答完看分數與 S 到 D 等級，還能產生挑戰連結邀朋友比一比。" />
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zju3bk7mj0");
+</script>
+<link rel="canonical" href="https://locrank.com/taiwan-wording-challenge/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="LocRank" />
+<meta property="og:title" content="台灣用詞挑戰｜10 題測你的台灣用詞程度" />
+<meta property="og:description" content="軟件、視頻、包郵在台灣怎麼說？10 題立即開始，不用登入、不用留 email，答完看等級並挑戰朋友。" />
+<meta property="og:url" content="https://locrank.com/taiwan-wording-challenge/" />
+<meta property="og:image" content="https://locrank.com/assets/og-quiz.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="台灣用詞挑戰｜10 題測你的台灣用詞程度" />
+<meta name="twitter:description" content="大陸用詞換成台灣說法，你答得出來嗎？免費 10 題，答完看等級並挑戰朋友。" />
+<meta name="twitter:image" content="https://locrank.com/assets/og-quiz.png" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Noto Sans TC", sans-serif; background: #10201E; color: #E7EEF5; min-height: 100vh; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 60px; }
+  @media (max-width: 640px) { body { padding-bottom: 120px; } }
+  a.back { color: #A9BAC9; text-decoration: none; font-size: 14px; }
+  h1 { font-size: 29px; font-weight: 900; margin: 16px 0 8px; line-height: 1.4; }
+  h1 .accent { color: #2DD4BF; }
+  p.lead { color: #B9CADA; line-height: 1.8; margin-bottom: 18px; }
+  button { cursor: pointer; border: none; border-radius: 10px; padding: 13px 22px; font-size: 16px; font-weight: 900; font-family: inherit; }
+  .primary { background: #2DD4BF; color: #132E2A; }
+  .ghost { background: transparent; color: #B9CADA; border: 1px solid #1F403A; }
+  .fine { color: #A9BAC9; font-size: 13px; line-height: 1.7; margin-top: 14px; }
+  .challenge-banner { display: none; background: #132E2A; border: 2px solid #2DD4BF; border-radius: 12px; padding: 18px; margin-bottom: 18px; line-height: 1.8; }
+  .challenge-banner .cb-score { color: #2DD4BF; font-size: 26px; font-weight: 900; }
+  .challenge-banner button { margin-top: 10px; width: 100%; }
+  .quiz-card { background: #132E2A; border: 1px solid #1F403A; border-radius: 12px; padding: 20px 18px; }
+  .quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; color: #A9BAC9; font-size: 14px; margin-bottom: 10px; }
+  .timer-toggle { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .progress { height: 8px; background: #10201E; border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
+  .progress > div { height: 100%; background: #2DD4BF; width: 0%; transition: width .3s ease; }
+  .q-ctx { color: #A9BAC9; font-size: 14px; margin-bottom: 6px; }
+  .q-text { font-size: 21px; font-weight: 900; line-height: 1.6; margin-bottom: 16px; }
+  .q-text .cn { color: #FF8A80; }
+  .opts { display: grid; gap: 10px; }
+  .opt { display: block; width: 100%; text-align: left; background: #10201E; color: #E7EEF5; border: 1px solid #1F403A; padding: 14px 16px; font-size: 17px; font-weight: 700; }
+  .opt:hover:not(:disabled) { border-color: #2DD4BF; }
+  .opt:disabled { cursor: default; opacity: .85; }
+  .opt.correct { border-color: #2DD4BF; background: #1B3A2F; color: #2DD4BF; }
+  .opt.wrong { border-color: #FF8A80; background: #5B2320; color: #FF8A80; }
+  .explain { display: none; margin-top: 16px; background: #10201E; border-left: 4px solid #2DD4BF; border-radius: 8px; padding: 14px 16px; line-height: 1.8; }
+  .explain.bad { border-left-color: #FF8A80; }
+  .explain .verdict { font-weight: 900; }
+  .explain .src { color: #A9BAC9; font-size: 12px; }
+  .next-row { display: none; margin-top: 16px; }
+  .next-row button { width: 100%; }
+  .result { display: none; margin-top: 22px; }
+  .result-card { background: #132E2A; border: 1px solid #2DD4BF; border-radius: 12px; padding: 22px 18px; text-align: center; line-height: 1.8; }
+  .result-card .grade { font-size: 72px; font-weight: 900; color: #2DD4BF; line-height: 1.1; }
+  .result-card .score { font-size: 24px; font-weight: 900; }
+  .versus { display: none; margin-top: 14px; background: #10201E; border: 1px dashed #2DD4BF; border-radius: 10px; padding: 14px 16px; line-height: 1.8; }
+  .card-tools { margin-top: 18px; background: #132E2A; border: 1px solid #1F403A; border-radius: 12px; padding: 18px; line-height: 1.8; }
+  .card-tools h2, .sub-box h2, .paid-box h2 { font-size: 20px; margin-bottom: 6px; }
+  .variant-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+  .variant-row button { flex: 1 1 200px; }
+  .variant-row button.active { background: #2DD4BF; color: #132E2A; border: 1px solid #2DD4BF; }
+  #shareCanvas { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; border-radius: 12px; border: 1px solid #1F403A; }
+  .share-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .share-row button, .share-row a { cursor: pointer; border: 1px solid #1F403A; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 700; font-family: inherit; background: transparent; color: #B9CADA; text-decoration: none; }
+  .challenge-link-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .challenge-link-row input { flex: 1 1 240px; padding: 11px 12px; border-radius: 10px; border: 1px solid #1F403A; background: #10201E; color: #B9CADA; font-size: 13px; font-family: inherit; }
+  .replay-row { margin-top: 16px; }
+  .replay-row button { width: 100%; }
+  .sub-box, .paid-box { display: none; margin-top: 18px; border-radius: 12px; padding: 18px; line-height: 1.8; background: #132E2A; }
+  .sub-box { border: 1px solid #2DD4BF; }
+  .paid-box { border: 1px dashed #2DD4BF; }
+  .sub-box p, .paid-box p { color: #B9CADA; }
+  .sub-box input[type="email"] { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #1F403A; background: #10201E; color: #E7EEF5; font-size: 16px; font-family: inherit; margin: 10px 0 8px; }
+  .sub-box label { display: block; font-size: 14px; line-height: 1.6; margin-bottom: 10px; color: #B9CADA; }
+  .gate-btn { display: inline-block; margin-top: 12px; border-radius: 10px; padding: 12px 18px; font-weight: 900; text-decoration: none; background: #2DD4BF; color: #132E2A; }
+  .paid-box a.plain { color: #2DD4BF; font-weight: 700; }
+  .cta-box { margin-top: 26px; background: #132E2A; border: 1px dashed #2DD4BF; border-radius: 12px; padding: 18px; text-align: center; line-height: 1.8; color: #B9CADA; }
+  .cta-box a { color: #2DD4BF; font-weight: 700; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"台灣用詞挑戰","url":"https://locrank.com/taiwan-wording-challenge/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"zh-Hant-TW","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Hank Chen","url":"https://locrank.com/"}},{"@type":"Organization","name":"Hank Chen 翻譯","url":"https://locrank.com/","areaServed":"TW","knowsLanguage":["zh-Hant-TW","en"]}]}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KXDGRZBR4K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KXDGRZBR4K');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">← 回首頁</a>
+  <h1>台灣用詞<span class="accent">挑戰</span></h1>
+  <p class="lead">大陸用詞換成台灣說法，你答得出來嗎？10 題選擇題，題目已經在下面，直接開始作答。不用登入、不用留 email，答完立即看分數與等級，還能產生挑戰連結邀朋友比一比。題庫來自 LocRank 已核對的台灣用詞詞庫，每次隨機抽 10 題。</p>
+
+  <section class="challenge-banner" id="challengeBanner" aria-live="polite">
+    <p>有人向你下戰帖：挑戰者拿到 <span class="cb-score" id="cbScore"></span> 分（<span id="cbGrade"></span> 級）。</p>
+    <p>完成下面 10 題，看看你能不能贏過他。免費作答，不用登入。</p>
+    <button class="primary" id="challengeStartBtn" type="button">開始挑戰，贏過他</button>
+  </section>
+
+  <section class="quiz-card" id="quizCard" aria-live="polite">
+    <div class="quiz-top">
+      <span id="qProgressText">第 1 / 10 題</span>
+      <span id="timerText" style="display:none;">用時 0 秒</span>
+      <label class="timer-toggle"><input type="checkbox" id="timerToggle" /> 計時挑戰（自願）</label>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p class="q-ctx" id="qCtx"></p>
+    <p class="q-text" id="qText"></p>
+    <div class="opts" id="qOpts"></div>
+    <div class="explain" id="qExplain"></div>
+    <div class="next-row" id="nextRow"><button class="primary" id="nextBtn" type="button">下一題</button></div>
+  </section>
+
+  <section class="result" id="resultBox" aria-live="polite">
+    <div class="result-card">
+      <p>你的台灣用詞等級</p>
+      <div class="grade" id="resultGrade">S</div>
+      <p class="score"><span id="resultScore">0</span> / 100 分（答對 <span id="resultCorrect">0</span> / 10 題）</p>
+      <p id="resultTime" style="display:none;"></p>
+      <p id="resultComment" style="color:#B9CADA;"></p>
+      <div class="versus" id="versusBox"></div>
+    </div>
+
+    <div class="card-tools">
+      <h2>分享你的成績，挑戰朋友</h2>
+      <p style="color:#B9CADA;">選一張分享卡：A 版以分數為主視覺，B 版以等級與挑戰為主視覺。卡面只顯示你這次的分數與等級。</p>
+      <div class="variant-row">
+        <button class="ghost active" id="variantA" type="button">分享卡 A：分數版</button>
+        <button class="ghost" id="variantB" type="button">分享卡 B：等級挑戰版</button>
+      </div>
+      <canvas id="shareCanvas" width="1080" height="1080"></canvas>
+      <div class="share-row">
+        <button type="button" id="downloadCardBtn">下載分享卡（PNG）</button>
+        <button type="button" id="webShareBtn">用系統分享</button>
+      </div>
+      <p style="margin-top:16px;"><strong>挑戰連結</strong>（只帶分數與等級，不含個人資料）</p>
+      <div class="challenge-link-row">
+        <input type="text" id="challengeLinkInput" readonly value="" />
+        <button class="ghost" type="button" id="copyChallengeBtn">複製挑戰連結</button>
+      </div>
+      <div class="share-row" id="shareRow">
+        <a href="#" target="_blank" rel="noopener" data-share="line">分享到 LINE</a>
+        <a href="#" target="_blank" rel="noopener" data-share="facebook">分享到 Facebook</a>
+        <a href="#" target="_blank" rel="noopener" data-share="x">分享到 X</a>
+        <button type="button" data-share="copy">複製連結</button>
+      </div>
+      <p class="fine" id="shareMsg" aria-live="polite"></p>
+      <div class="replay-row"><button class="primary" id="replayBtn" type="button">再玩一次（重新抽題）</button></div>
+    </div>
+  </section>
+
+  <section class="sub-box" id="subscribeBox" aria-live="polite">
+    <h2>自願訂閱：每週台灣用詞小提醒</h2>
+    <p>每週一封台灣用詞小提醒，加上工具更新通知。完全自願訂閱，可以直接跳過；不訂閱不影響你的成績與分享。Optional subscription. Skipping it changes nothing.</p>
+    <form id="subscribeForm">
+      <input type="email" id="subEmail" placeholder="you@example.com" autocomplete="email" />
+      <label><input type="checkbox" id="subConsent" /> 我同意接收每週台灣用詞小提醒與工具更新，可隨時取消訂閱。</label>
+      <button class="primary" type="submit" id="subBtn">自願訂閱</button>
+      <p class="fine" id="subMsg" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="paid-box" id="paidBox" aria-live="polite">
+    <h2>把整份文案一次顧好</h2>
+    <p>先用免費工具檢查你自己的文案：<a class="plain" href="/checker/?utm_source=quiz&amp;utm_medium=tool&amp;utm_campaign=taiwan-wording-challenge">台灣用詞檢查工具（免費，不用登入）</a></p>
+    <p style="margin-top:10px;">以下為付費服務，與免費挑戰分開，價格先講清楚再開始：</p>
+    <p><a class="gate-btn" href="https://www.paypal.me/a2idugagr/149USD?utm_source=quiz&amp;utm_medium=tool&amp;utm_campaign=taiwan-wording-challenge" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','verify_click',{source:'quiz'})">Verify 專業驗證報告 · US$149 →</a></p>
+    <p class="fine">整批內容由真人把關，交付驗證報告與風險判定。先小規模試做：<a class="plain" href="/trial/?utm_source=quiz&amp;utm_medium=tool&amp;utm_campaign=taiwan-wording-challenge">付費試剪／試譯 US$30</a>。</p>
+  </section>
+
+  <div class="cta-box">
+    玩完挑戰，想檢查自己的文案？<a href="/checker/?utm_source=quiz&amp;utm_medium=tool&amp;utm_campaign=taiwan-wording-challenge">免費台灣用詞檢查工具</a>：貼上文字，立即看逐項修正，不用登入、不用留 email。
+  </div>
+
+  <p class="fine">說明：題目只取自 LocRank 詞庫已核對條目（大陸／簡中用詞對應台灣用詞），每題附使用情境；個別詞彙在特定語境可能有其他說法，正式文案仍建議人工確認。挑戰連結只編碼分數與等級，不含個人資料。</p>
+</div>
+
+<script>
+/* Measurement tag: web-quiz (parent integration note).
+   Events: quiz_start, quiz_complete, quiz_share,
+   share_click {channel, product:"quiz", variant},
+   challenge_link_created, challenge_landing, challenge_completed {product:"quiz"}. */
+
+// === QUIZ CORE START ===
+// Pure logic plus question bank. Extracted by node tests; keep free of DOM access.
+// Bank source: ~/workspace/assets/termbase/terms.md verified entries only.
+// options[0] is the Taiwan term from the termbase; the rest are distractors.
+// src is the termbase source column for traceability.
+var QUESTION_BANK = [
+  {cn:"登錄", tw:"登入", ctx:"情境：帳號登入動作", options:["登入","登記","簽到","註冊"], explain:"帳號 log in 在台灣說「登入」；「註冊」是建立新帳號，動作不同。", src:"QC records/2026-12-02_opening-pack-4_QC.md"},
+  {cn:"在線", tw:"線上", ctx:"情境：連線狀態、線上客服", options:["線上","在網上","線路中","連接中"], explain:"台灣說「線上」，例如線上客服、線上課程。", src:"QC records/2026-12-02_opening-pack-4_QC.md"},
+  {cn:"聯機", tw:"連線", ctx:"情境：遊戲多人連線遊玩", options:["連線","連機","上網","配對"], explain:"多人一起玩在台灣說「連線」；「配對」是找對手的步驟。", src:"QC records/2026-12-02_opening-pack-4_QC.md"},
+  {cn:"皮膚", tw:"造型", ctx:"情境：遊戲角色外觀（skin）", options:["造型","角色外皮","皮膚外觀","換裝"], explain:"遊戲角色的 skin 在台灣說「造型」；「換裝」是更換的動作。", src:"QC records/2026-12-02_opening-pack-4_QC.md"},
+  {cn:"扭蛋", tw:"轉蛋", ctx:"情境：遊戲／電商抽選機制", options:["轉蛋","抽蛋","扭扭蛋","盲盒"], explain:"抽選機制在台灣說「轉蛋」；「盲盒」是另一種盒裝商品。", src:"QC records/2026-12-02_opening-pack-4_QC.md"},
+  {cn:"大促", tw:"促銷活動", ctx:"情境：電商大型促銷活動", options:["促銷活動","大型拍賣","團購活動","清倉拍賣"], explain:"電商大檔期在台灣說「促銷活動」；拍賣與團購是不同玩法。", src:"QC records/2026-12-02_opening-pack-4_QC.md"},
+  {cn:"充值", tw:"儲值", ctx:"情境：遊戲／支付帳戶加值", options:["儲值","充錢","繳費","存款"], explain:"帳戶加值在台灣說「儲值」；「繳費」是付帳單，「存款」是存銀行。", src:"QC records/2026-12-02_opening-pack-4_QC.md"},
+  {cn:"概率", tw:"機率", ctx:"情境：遊戲機率標示", options:["機率","比例","勝率","頻率"], explain:"抽中機會在台灣說「機率」；「勝率」只指贏的比例。", src:"QC records/2026-12-02_opening-pack-4_QC.md"},
+  {cn:"設置", tw:"設定", ctx:"情境：軟體功能設定", options:["設定","安裝","佈置","擺設"], explain:"軟體的 settings 在台灣說「設定」；佈置與擺設指實體空間。", src:"QC records/2026-12-02_opening-pack-4_QC.md"},
+  {cn:"激活碼", tw:"序號", ctx:"情境：軟體／遊戲產品啟用碼", options:["序號","驗證碼","兌換碼","密碼"], explain:"產品啟用用的代碼在台灣說「序號」；驗證碼與兌換碼用途不同。", src:"QC records/2026-12-02_opening-pack-4_QC.md"},
+  {cn:"郵箱", tw:"信箱", ctx:"情境：電子郵件信箱", options:["信箱","郵筒","收件匣","信件"], explain:"電子郵件信箱在台灣說「信箱」；「郵筒」是路邊投信的筒子，「收件匣」是信箱裡的一個資料夾。", src:"QC records/2026-12-02_opening-pack-4_QC.md"},
+  {cn:"手柄", tw:"手把", ctx:"情境：遊戲控制器", options:["手把","搖桿","把手","遙控器"], explain:"遊戲控制器在台灣說「手把」；「搖桿」是手把上的零件，「把手」指門把一類握柄。", src:"QC records/2026-12-02_opening-pack-4_QC.md"},
+  {cn:"視頻", tw:"影片", ctx:"情境：影音內容", options:["影片","錄像","影帶","直播"], explain:"video 在台灣說「影片」；「直播」是即時播出，形式不同。", src:"QC records/2026-12-02_opening-pack-4_QC.md"},
+  {cn:"服務器", tw:"伺服器", ctx:"情境：IT 主機", options:["伺服器","服務台","客服中心","處理器"], explain:"server 在台灣說「伺服器」；「處理器」是晶片零件。", src:"QC records/2026-12-02_opening-pack-4_QC.md"},
+  {cn:"性價比", tw:"CP 值", ctx:"情境：行銷，價格效能比", options:["CP 值","價格比","性價指數","划算度"], explain:"價格與效能的比值，台灣行銷與口語都說「CP 值」。", src:"QC records/2026-12-02_opening-pack-4_QC.md"},
+  {cn:"關注公眾號", tw:"追蹤官方帳號", ctx:"情境：社群，品牌官方帳號追蹤", options:["追蹤官方帳號","關注官方號","訂閱頻道","加入社團"], explain:"追蹤品牌官方帳號，台灣說「追蹤官方帳號」；訂閱頻道與加入社團是不同動作。", src:"QC records/2026-11-27_yt1-healthcheck_QC.md"},
+  {cn:"多人聯機", tw:"多人連線", ctx:"情境：遊戲多人連線模式", options:["多人連線","多人上網","多人配對","團體連機"], explain:"多人一起連線遊玩，台灣說「多人連線」。", src:"QC records/2026-11-27_yt1-healthcheck_QC.md"},
+  {cn:"覆蓋存檔", tw:"覆寫存檔", ctx:"情境：遊戲介面，存檔覆蓋按鈕", options:["覆寫存檔","蓋掉存檔","刪除紀錄","讀取存檔"], explain:"存檔按鈕在台灣說「覆寫存檔」；刪除與讀取是不同功能。", src:"QC records/2026-11-27_client-sample-ab-overwrite_QC.md"},
+  {cn:"數據", tw:"資料", ctx:"情境：IT／一般，資料指稱", options:["資料","數字","統計表","數據庫"], explain:"一般指稱 data，台灣說「資料」，例如資料庫、個人資料。", src:"QC records/2026-11-27_client-sample-ab-overwrite_QC.md"},
+  {cn:"軟件", tw:"軟體", ctx:"情境：IT，軟體通稱", options:["軟體","硬體","韌體","程式碼"], explain:"software 在台灣一律說「軟體」；硬體與韌體是不同層次。", src:"QC records/2026-12-02_cultivate-batch-1_QC.md"},
+  {cn:"網絡", tw:"網路", ctx:"情境：IT，網路通稱", options:["網路","網線","線路","互聯網"], explain:"network 在台灣說「網路」；「網線」是實體線材。", src:"QC records/2026-12-02_cultivate-batch-1_QC.md"},
+  {cn:"菠蘿", tw:"鳳梨", ctx:"情境：日常／飲食，水果名稱", options:["鳳梨","菠蘿蜜","楊桃","芒果"], explain:"這種水果台灣說「鳳梨」（教育部重編國語辭典）；「菠蘿蜜」是另一種水果。", src:"QC records/2026-12-02_cultivate-batch-1_QC.md"},
+  {cn:"智能", tw:"智慧", ctx:"情境：軟體／行銷，智慧型功能指稱", options:["智慧","自動化","電子化","高科技"], explain:"智慧型功能台灣說「智慧」，例如智慧電視、智慧手機。", src:"QC records/2026-11-25_reel10-ending-remake_QC.md"},
+  {cn:"打印", tw:"列印", ctx:"情境：軟體介面，文件輸出動作", options:["列印","印刷","影印","打字"], explain:"文件輸出台灣說「列印」，機器叫印表機；「影印」是複印原件。", src:"QC records/2026-11-25_reel10-ending-remake_QC.md"},
+  {cn:"信息", tw:"資訊", ctx:"情境：IT／一般，資訊指稱", options:["資訊","信件","通知","情報"], explain:"一般指稱 information，台灣說「資訊」，例如資訊安全、產品資訊。", src:"QC records/2026-11-25_reel10-ending-remake_QC.md"},
+  {cn:"土豆", tw:"馬鈴薯", ctx:"情境：日常／飲食，馬鈴薯名稱", options:["馬鈴薯","花生","地瓜","芋頭"], explain:"potato 台灣說「馬鈴薯」；台語的「土豆」指花生，是常見陷阱。", src:"QC records/2026-11-25_quiz-v2-batch_QC.md"},
+  {cn:"屏幕", tw:"螢幕", ctx:"情境：IT／日常，screen", options:["螢幕","面板","畫面","顯示器"], explain:"screen 台灣說「螢幕」；「顯示器」指整台裝置，「畫面」指顯示的內容。", src:"QC records/2026-12-03_rep-tech-5-variants_QC.md"},
+  {cn:"方便面", tw:"泡麵", ctx:"情境：日常／飲食，即食麵稱呼", options:["泡麵","快煮麵","乾拌麵","涼麵"], explain:"即食麵台灣叫「泡麵」；快煮麵與乾拌麵是不同產品。", src:"QC records/2026-12-05_rep-food_QC.md"},
+  {cn:"盒飯", tw:"便當", ctx:"情境：日常／飲食，盒裝飯食稱呼", options:["便當","飯盒","自助餐","套餐"], explain:"盒裝飯食台灣叫「便當」；「飯盒」指裝飯的容器。", src:"QC records/2026-12-05_rep-food_QC.md"},
+  {cn:"出租車", tw:"計程車", ctx:"情境：交通，計程車稱呼", options:["計程車","租賃車","客運","遊覽車"], explain:"taxi 台灣叫「計程車」；「租賃車」是租來自己開的車。", src:"QC records/2026-12-02_cultivate-batch-1_QC.md"},
+  {cn:"地鐵", tw:"捷運", ctx:"情境：交通，城市軌道運輸稱呼", options:["捷運","火車","輕軌","公車"], explain:"台北、高雄的城市軌道系統叫「捷運」；輕軌是另一種系統。", src:"QC records/2026-12-02_cultivate-batch-1_QC.md"},
+  {cn:"包郵", tw:"免運", ctx:"情境：電商，購物免運費標示", options:["免運","郵到付款","免郵票","包裹寄送"], explain:"免運費台灣說「免運」；「郵到付款」是貨到付款的意思。", src:"QC records/2026-11-23_trial-run-3lines_QC.md"},
+  {cn:"滿千包郵", tw:"滿千免運", ctx:"情境：電商，滿額免運促銷標示", options:["滿千免運","滿千折運費","滿千送包裹","滿千免郵票"], explain:"滿額免運費台灣說「滿千免運」；折運費只是打折，不是免費。", src:"QC records/2026-11-25_quiz-v2-batch_QC.md"},
+  {cn:"菜單", tw:"選單", ctx:"情境：軟體介面選單（餐廳情境的菜單不在此題）", options:["選單","目錄","清單","工具列"], explain:"軟體介面的 menu 是「選單」；餐廳裡的菜單才是菜單。", src:"verification-report-example-2026-12-05.md"},
+  {cn:"質量", tw:"品質", ctx:"情境：產品品質指稱（物理量 mass 不在此題）", options:["品質","重量","質地","份量"], explain:"指產品好壞台灣說「品質」；「質量」在台灣指物理的 mass。", src:"QC records/2026-12-02_cultivate-batch-1_QC.md"},
+  {cn:"賬戶", tw:"帳戶", ctx:"情境：支付／金融，帳戶指稱", options:["帳戶","帳號","存摺","戶籍"], explain:"account 台灣用「帳戶」，寫「帳」不寫「賬」；「帳號」是登入用的編號。", src:"verification-report-example-2026-12-05.md"},
+  {cn:"酸奶", tw:"優酪乳", ctx:"情境：日常／飲食，發酵乳品稱呼", options:["優酪乳","優格","鮮奶","奶酪"], explain:"可飲用的發酵乳台灣叫「優酪乳」；「優格」是固態的。", src:"QC records/2026-11-23_trial-run-3lines_QC.md"},
+  {cn:"鼠標", tw:"滑鼠", ctx:"情境：IT，電腦指標裝置稱呼", options:["滑鼠","游標","觸控板","鍵盤"], explain:"mouse 台灣說「滑鼠」；「游標」是螢幕上移動的箭頭。", src:"QC records/2026-11-23_trial-run-3lines_QC.md"}
+];
+var QUIZ_LENGTH = 10;
+var PAGE_URL = "https://locrank.com/taiwan-wording-challenge/";
+
+function shuffle(arr, rand){
+  var a = arr.slice();
+  var r = typeof rand === "function" ? rand : Math.random;
+  for (var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(r() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function pickQuestions(bank, n, rand){
+  return shuffle(bank, rand).slice(0, n).map(function(q){
+    return { cn: q.cn, tw: q.tw, ctx: q.ctx, explain: q.explain, src: q.src,
+             options: shuffle(q.options, rand) };
+  });
+}
+function scoreFor(correct, total){
+  if (!total) return 0;
+  return Math.round((correct / total) * 100);
+}
+function gradeFor(score){
+  if (score >= 90) return "S";
+  if (score >= 80) return "A";
+  if (score >= 60) return "B";
+  if (score >= 40) return "C";
+  return "D";
+}
+// Challenge link params: ?challenge=<score 0-100>&grade=<S|A|B|C|D>
+// Score and grade only, no personal data. Invalid values return null.
+function parseChallenge(search){
+  if (!search) return null;
+  var params;
+  try { params = new URLSearchParams(search); } catch (e) { return null; }
+  var raw = params.get("challenge");
+  var grade = params.get("grade");
+  if (raw === null || !/^\d{1,3}$/.test(raw)) return null;
+  var score = parseInt(raw, 10);
+  if (score < 0 || score > 100) return null;
+  if (["S","A","B","C","D"].indexOf(grade) < 0) return null;
+  return { score: score, grade: grade };
+}
+function buildChallengeUrl(base, score, grade, variant){
+  var url = base + "?challenge=" + score + "&grade=" + grade
+    + "&utm_source=quiz&utm_medium=share&utm_campaign=taiwan-wording-challenge";
+  if (variant) url += "&utm_content=" + variant;
+  return url;
+}
+function judgeChallenge(myScore, theirScore){
+  if (myScore > theirScore) return "win";
+  if (myScore < theirScore) return "lose";
+  return "draw";
+}
+// === QUIZ CORE END ===
+
+var API_BASE = "https://locrank-checker-api.z2idugagr.workers.dev";
+var state = {
+  questions: [], index: 0, correct: 0, answered: false,
+  timerOn: false, timerId: null, startedAt: null, elapsedSec: null,
+  variant: "card-a", score: 0, grade: "", challenge: null, finished: false
+};
+
+function track(name, params){
+  if (typeof gtag === "function") gtag("event", name, params || {});
+}
+function el(id){ return document.getElementById(id); }
+
+function startQuiz(isReplay){
+  state.questions = pickQuestions(QUESTION_BANK, QUIZ_LENGTH);
+  state.index = 0; state.correct = 0; state.finished = false;
+  state.elapsedSec = null; state.startedAt = null;
+  stopTimer();
+  el("resultBox").style.display = "none";
+  el("subscribeBox").style.display = "none";
+  el("paidBox").style.display = "none";
+  el("quizCard").style.display = "block";
+  track("quiz_start", { product: "quiz", replay: isReplay ? 1 : 0,
+    challenge: state.challenge ? 1 : 0 });
+  renderQuestion();
+}
+
+function renderQuestion(){
+  var q = state.questions[state.index];
+  state.answered = false;
+  el("qProgressText").textContent = "第 " + (state.index + 1) + " / " + QUIZ_LENGTH + " 題";
+  el("progressBar").style.width = (state.index / QUIZ_LENGTH * 100) + "%";
+  el("qCtx").textContent = q.ctx;
+  el("qText").innerHTML = "「<span class=\"cn\"></span>」在台灣通常怎麼說？";
+  el("qText").querySelector(".cn").textContent = q.cn;
+  var opts = el("qOpts");
+  opts.innerHTML = "";
+  q.options.forEach(function(opt){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt"; b.textContent = opt;
+    b.addEventListener("click", function(){ answer(opt, b); });
+    opts.appendChild(b);
+  });
+  el("qExplain").style.display = "none";
+  el("nextRow").style.display = "none";
+  el("nextBtn").textContent = state.index === QUIZ_LENGTH - 1 ? "看結果" : "下一題";
+}
+
+function answer(chosen, btn){
+  if (state.answered) return;
+  state.answered = true;
+  if (state.timerOn && !state.startedAt) startTimer();
+  var q = state.questions[state.index];
+  var right = chosen === q.tw;
+  if (right) state.correct++;
+  var buttons = el("qOpts").querySelectorAll(".opt");
+  buttons.forEach(function(b){
+    b.disabled = true;
+    if (b.textContent === q.tw) b.classList.add("correct");
+    else if (b === btn) b.classList.add("wrong");
+  });
+  var ex = el("qExplain");
+  ex.className = "explain" + (right ? "" : " bad");
+  ex.innerHTML = "<span class=\"verdict\"></span><br/><span class=\"body\"></span><br/><span class=\"src\"></span>";
+  ex.querySelector(".verdict").textContent = right ? "答對了。" : "答錯了，正確答案是「" + q.tw + "」。";
+  ex.querySelector(".body").textContent = q.explain;
+  ex.querySelector(".src").textContent = "詞庫出處：" + q.src;
+  ex.style.display = "block";
+  el("progressBar").style.width = ((state.index + 1) / QUIZ_LENGTH * 100) + "%";
+  el("nextRow").style.display = "block";
+}
+
+el("nextBtn").addEventListener("click", function(){
+  if (state.index < QUIZ_LENGTH - 1){
+    state.index++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+});
+
+function startTimer(){
+  state.startedAt = Date.now();
+  el("timerText").style.display = "inline";
+  state.timerId = setInterval(function(){
+    var s = Math.floor((Date.now() - state.startedAt) / 1000);
+    el("timerText").textContent = "用時 " + s + " 秒";
+  }, 250);
+}
+function stopTimer(){
+  if (state.timerId) clearInterval(state.timerId);
+  state.timerId = null;
+  if (state.startedAt) state.elapsedSec = Math.round((Date.now() - state.startedAt) / 1000);
+  state.startedAt = null;
+  el("timerText").style.display = "none";
+  el("timerText").textContent = "用時 0 秒";
+}
+el("timerToggle").addEventListener("change", function(ev){
+  state.timerOn = ev.target.checked;
+  if (!state.timerOn) stopTimer();
+});
+
+var GRADE_COMMENTS = {
+  S: "台灣用詞幾乎難不倒你，文案交給你把關很安心。",
+  A: "很接近母語直覺，只差幾個小陷阱。",
+  B: "基礎不錯，常見詞大多抓得到，細節再補強。",
+  C: "有些大陸用詞還混在文案裡，建議用檢查工具掃一遍。",
+  D: "先從免費檢查工具開始，逐項把用詞換成台灣說法。"
+};
+
+function finishQuiz(){
+  state.finished = true;
+  stopTimer();
+  state.score = scoreFor(state.correct, QUIZ_LENGTH);
+  state.grade = gradeFor(state.score);
+  el("quizCard").style.display = "none";
+  el("resultGrade").textContent = state.grade;
+  el("resultScore").textContent = state.score;
+  el("resultCorrect").textContent = state.correct;
+  el("resultComment").textContent = GRADE_COMMENTS[state.grade];
+  if (state.elapsedSec !== null){
+    el("resultTime").style.display = "block";
+    el("resultTime").textContent = "計時挑戰用時 " + state.elapsedSec + " 秒（不影響分數）";
+  } else {
+    el("resultTime").style.display = "none";
+  }
+  var versus = el("versusBox");
+  if (state.challenge){
+    var outcome = judgeChallenge(state.score, state.challenge.score);
+    var label = outcome === "win" ? "你贏了" : (outcome === "lose" ? "挑戰者贏了" : "平手");
+    versus.innerHTML = "<strong></strong><br/><span></span>";
+    versus.querySelector("strong").textContent = label + "：你 " + state.score + " 分（" + state.grade + " 級）對挑戰者 "
+      + state.challenge.score + " 分（" + state.challenge.grade + " 級）。";
+    versus.querySelector("span").textContent = "把你的挑戰連結分享出去，換朋友來挑戰你。";
+    versus.style.display = "block";
+    track("challenge_completed", { product: "quiz", outcome: outcome,
+      score: state.score, challenge_score: state.challenge.score });
+  } else {
+    versus.style.display = "none";
+  }
+  el("resultBox").style.display = "block";
+  el("subscribeBox").style.display = "block";
+  el("paidBox").style.display = "block";
+  setVariant(state.variant);
+  track("quiz_complete", { product: "quiz", score: state.score, grade: state.grade,
+    correct: state.correct, timed: state.elapsedSec !== null ? 1 : 0 });
+  el("resultBox").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function challengeUrl(){
+  return buildChallengeUrl(PAGE_URL, state.score, state.grade, state.variant);
+}
+function shareText(){
+  return "我在台灣用詞挑戰拿到 " + state.score + " 分（" + state.grade + " 級），答對 "
+    + state.correct + " / 10 題。你也來試試，贏過我：";
+}
+function refreshShareLinks(){
+  var url = challengeUrl();
+  el("challengeLinkInput").value = url;
+  var text = shareText();
+  var urls = {
+    line: "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(url)
+      + "&text=" + encodeURIComponent(text),
+    facebook: "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url)
+      + "&quote=" + encodeURIComponent(text),
+    x: "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text + " " + url)
+  };
+  document.querySelectorAll("#shareRow [data-share]").forEach(function(node){
+    var m = node.getAttribute("data-share");
+    if (urls[m]) node.setAttribute("href", urls[m]);
+  });
+}
+function trackShare(channel){
+  track("quiz_share", { product: "quiz", channel: channel, variant: state.variant,
+    score: state.score, grade: state.grade });
+  track("share_click", { channel: channel, product: "quiz", variant: state.variant });
+}
+document.querySelectorAll("#shareRow [data-share]").forEach(function(node){
+  node.addEventListener("click", function(ev){
+    var m = node.getAttribute("data-share");
+    trackShare(m);
+    track("challenge_link_created", { product: "quiz", channel: m, variant: state.variant,
+      score: state.score, grade: state.grade });
+    if (m === "copy"){
+      ev.preventDefault();
+      copyText(challengeUrl(), "挑戰連結已複製，貼給朋友就能比一比。");
+    }
+  });
+});
+el("copyChallengeBtn").addEventListener("click", function(){
+  trackShare("copy_challenge");
+  track("challenge_link_created", { product: "quiz", channel: "copy_challenge",
+    variant: state.variant, score: state.score, grade: state.grade });
+  copyText(challengeUrl(), "挑戰連結已複製，貼給朋友就能比一比。");
+});
+function copyText(text, doneMsg){
+  var msg = el("shareMsg");
+  function done(){ msg.textContent = doneMsg; }
+  function fallback(){
+    var input = el("challengeLinkInput");
+    input.value = text; input.select();
+    msg.textContent = "請複製上方連結：" + text;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else { fallback(); }
+}
+
+// Share cards: card-a score visual, card-b grade and challenge visual.
+// Canvas 1080x1080, drawn locally. Card text states only this run result.
+function drawCard(){
+  var canvas = el("shareCanvas");
+  var ctx = canvas.getContext("2d");
+  var W = 1080, H = 1080;
+  ctx.fillStyle = "#10201E"; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "#2DD4BF"; ctx.lineWidth = 10;
+  ctx.strokeRect(48, 48, W - 96, H - 96);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#B9CADA";
+  ctx.font = "700 52px 'Noto Sans TC', sans-serif";
+  ctx.fillText("台灣用詞挑戰", W / 2, 190);
+  ctx.font = "400 36px 'Noto Sans TC', sans-serif";
+  ctx.fillText("大陸用詞換成台灣說法，10 題挑戰", W / 2, 252);
+  if (state.variant === "card-a"){
+    ctx.fillStyle = "#2DD4BF";
+    ctx.font = "900 330px Inter, 'Noto Sans TC', sans-serif";
+    ctx.fillText(String(state.score), W / 2, 620);
+    ctx.fillStyle = "#E7EEF5";
+    ctx.font = "700 56px 'Noto Sans TC', sans-serif";
+    ctx.fillText("分（" + state.grade + " 級，答對 " + state.correct + " / 10 題）", W / 2, 730);
+    ctx.fillStyle = "#B9CADA";
+    ctx.font = "400 42px 'Noto Sans TC', sans-serif";
+    ctx.fillText("你能贏過我嗎？", W / 2, 830);
+  } else {
+    ctx.fillStyle = "#2DD4BF";
+    ctx.font = "900 400px Inter, 'Noto Sans TC', sans-serif";
+    ctx.fillText(state.grade, W / 2, 640);
+    ctx.fillStyle = "#E7EEF5";
+    ctx.font = "700 56px 'Noto Sans TC', sans-serif";
+    ctx.fillText("我的台灣用詞等級（" + state.score + " 分）", W / 2, 745);
+    ctx.fillStyle = "#B9CADA";
+    ctx.font = "400 42px 'Noto Sans TC', sans-serif";
+    ctx.fillText("換你挑戰，看看你是哪一級", W / 2, 845);
+  }
+  ctx.fillStyle = "#2DD4BF";
+  ctx.font = "700 38px Inter, sans-serif";
+  ctx.fillText("locrank.com/taiwan-wording-challenge", W / 2, 965);
+}
+function setVariant(v){
+  state.variant = v;
+  el("variantA").classList.toggle("active", v === "card-a");
+  el("variantB").classList.toggle("active", v === "card-b");
+  drawCard();
+  refreshShareLinks();
+}
+el("variantA").addEventListener("click", function(){ setVariant("card-a"); });
+el("variantB").addEventListener("click", function(){ setVariant("card-b"); });
+
+el("downloadCardBtn").addEventListener("click", function(){
+  trackShare("download_card");
+  var a = document.createElement("a");
+  a.href = el("shareCanvas").toDataURL("image/png");
+  a.download = "taiwan-wording-challenge-" + state.variant + "-" + state.score + ".png";
+  document.body.appendChild(a); a.click(); a.remove();
+});
+el("webShareBtn").addEventListener("click", function(){
+  trackShare("web_share");
+  track("challenge_link_created", { product: "quiz", channel: "web_share",
+    variant: state.variant, score: state.score, grade: state.grade });
+  var url = challengeUrl();
+  var payload = { title: "台灣用詞挑戰", text: shareText(), url: url };
+  var canvas = el("shareCanvas");
+  function sharePlain(){
+    if (navigator.share){
+      navigator.share(payload).catch(function(){});
+    } else {
+      copyText(url, "此裝置不支援系統分享，挑戰連結已複製。");
+    }
+  }
+  if (navigator.share && canvas.toBlob){
+    canvas.toBlob(function(blob){
+      try {
+        var file = new File([blob], "taiwan-wording-challenge.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })){
+          navigator.share({ title: payload.title, text: payload.text, url: url, files: [file] })
+            .catch(function(){});
+          return;
+        }
+      } catch (e) { /* fall through to text share */ }
+      sharePlain();
+    }, "image/png");
+  } else {
+    sharePlain();
+  }
+});
+
+el("replayBtn").addEventListener("click", function(){
+  startQuiz(true);
+  el("quizCard").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+el("challengeStartBtn").addEventListener("click", function(){
+  el("quizCard").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+// Voluntary subscribe after result only; never gates score or sharing.
+// Same lead endpoint and consent pattern as /checker/.
+el("subscribeForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var email = (el("subEmail").value || "").trim().toLowerCase();
+  var msg = el("subMsg");
+  var btn = el("subBtn");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ msg.textContent = "請填有效的 email。"; return; }
+  if (!el("subConsent").checked){ msg.textContent = "請先勾選同意接收。"; return; }
+  btn.disabled = true; msg.textContent = "送出中…";
+  var ctl = new AbortController();
+  var t = setTimeout(function(){ ctl.abort(); }, 8000);
+  fetch(API_BASE + "/v1/lead", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email: email, consent: true, source: "voluntary-subscribe-quiz" }),
+    signal: ctl.signal
+  }).then(function(resp){
+    clearTimeout(t);
+    if (!resp.ok) throw new Error("lead_" + resp.status);
+    msg.textContent = "訂閱完成，謝謝你。每週台灣用詞小提醒會寄到這個信箱，可隨時取消。";
+    track("subscribe_submit", { source: "voluntary-subscribe-quiz" });
+  }).catch(function(){
+    clearTimeout(t);
+    msg.textContent = "送出失敗，你的成績與分享不受影響，請稍後再試。";
+  }).then(function(){ btn.disabled = false; });
+});
+
+// Landing: challenge params show banner; quiz is already playable below.
+state.challenge = parseChallenge(window.location.search);
+if (state.challenge){
+  el("cbScore").textContent = state.challenge.score;
+  el("cbGrade").textContent = state.challenge.grade;
+  el("challengeBanner").style.display = "block";
+  track("challenge_landing", { product: "quiz",
+    challenge_score: state.challenge.score, challenge_grade: state.challenge.grade });
+}
+startQuiz(false);
+</script>
+<script src="/assets/widget.js" data-api="https://hankloc-ai-support.z2idugagr.workers.dev" defer></script>
+<script src="/assets/lang-switch.js" defer></script>
+<p style="font-size:.85rem;opacity:.75;text-align:center;padding:14px 10px;line-height:1.7">隱私說明：本站使用 Google Analytics 與 Microsoft Clarity 進行匿名流量分析。聯絡信箱：<a href="mailto:hello@hankloc.com">hello@hankloc.com</a></p>
+</body>
+</html>

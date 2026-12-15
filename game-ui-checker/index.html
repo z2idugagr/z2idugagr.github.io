@@ -541,11 +541,14 @@ function renderReport(r, mode){
       + (r.report_md ? ' <button class="ghost" id="dlReportBtn" type="button">Download full report (.md)</button>' : '') + '</p>';
   }
   html += shareRowHtml(summary.score);
+  html += '<div id="shareCardSlot"></div>';
   html += '<p style="margin-top:12px;">Want a human review on top of this free result? <a href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" style="color:#2DD4BF;font-weight:700;" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'verify_click\',{source:\'gameui-result\'})">Verify report Tier 1 · US$149 →</a> (eight-section report, risk level, Pass/Fail call). Batch, API, enterprise, and custom work: <a href="/gatekeeping/" style="color:#2DD4BF;font-weight:700;">gatekeeping plan</a> or <a href="/trial/" style="color:#2DD4BF;font-weight:700;">paid trial</a>.</p>';
+  html += '<p style="margin-top:16px;"><strong>Want to test yourself?</strong> <a href="/taiwan-wording-challenge/?utm_source=checker&utm_medium=cta&utm_campaign=challenge-funnel" style="color:#2DD4BF;font-weight:700;" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'challenge_cta_click\',{source:\'game-ui-checker-result\'})">Take the Taiwan Wording Challenge and see your score</a> (free, no login, no email).</p>';
   html += '<p class="fine">Limits: this report does not verify facts and does not claim whether text was written by AI or by a person. Findings follow the termbase version shown above.</p>';
   report.innerHTML = html;
   report.style.display = "block";
   bindShare(summary.score);
+  if (window.LocRankShareCard) LocRankShareCard.attach(document.getElementById("shareCardSlot"), { product: "game-ui-checker", productName: "Game UI String Table Checker", score: summary.score, total: summary.total, categoryCounts: summary.category_counts, severityCounts: counts, url: "https://locrank.com/game-ui-checker/", displayUrl: "locrank.com/game-ui-checker", lang: "en" });
   var dlTableBtn = document.getElementById("dlTableBtn");
   if (dlTableBtn) dlTableBtn.addEventListener("click", function(){
     var blob = new Blob([buildCorrectedTable(lastParsed, r.hits)], { type: "text/plain;charset=utf-8" });
@@ -696,6 +699,7 @@ if (typeof module !== "undefined" && module.exports){
     buildCorrectedTable: buildCorrectedTable, correctedFilename: correctedFilename, DICT: DICT };
 }
 </script>
+<script src="/assets/share-card.js" defer></script>
 <script src="/assets/widget.js" data-api="https://hankloc-ai-support.z2idugagr.workers.dev" defer></script>
 <script src="/assets/lang-switch.js" defer></script>
 <p style="font-size:.85rem;opacity:.75;text-align:center;padding:14px 10px;line-height:1.7">Privacy: this site uses Google Analytics and Microsoft Clarity for anonymous traffic analysis. Contact: <a href="mailto:hello@hankloc.com">hello@hankloc.com</a></p>

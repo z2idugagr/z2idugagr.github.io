@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>字幕品質挑戰｜SRT 閱讀速度 CPS 與台灣用詞評分 A 到 F 級｜LocRank</title>
+<meta name="description" content="不用登入、不用留 email：貼上 SRT 字幕或純字幕文字，立刻算出綜合等級 A 到 F 與分數，包含閱讀速度 CPS、單行長度與台灣用詞三項子分數，修正版 SRT 檔免費下載。每台裝置每天免費雲端檢查 20 次，還能挑戰朋友誰的字幕等級高。" />
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zju3bk7mj0");
+</script>
+<link rel="canonical" href="https://locrank.com/subtitle-score/" />
+<meta property="og:url" content="https://locrank.com/subtitle-score/" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Noto Sans TC", sans-serif; background: #10201E; color: #E7EEF5; min-height: 100vh; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 60px; }
+  @media (max-width: 640px) { body { padding-bottom: 120px; } }
+  a.back { color: #A9BAC9; text-decoration: none; font-size: 14px; }
+  h1 { font-size: 29px; font-weight: 900; margin: 16px 0 8px; line-height: 1.4; }
+  h1 .accent { color: #2DD4BF; }
+  p.lead { color: #B9CADA; line-height: 1.8; margin-bottom: 22px; }
+  textarea { width: 100%; min-height: 220px; padding: 14px; border-radius: 12px; border: 1px solid #1F403A; background: #132E2A; color: #E7EEF5; font-size: 16px; font-family: inherit; line-height: 1.7; resize: vertical; }
+  .row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  button { cursor: pointer; border: none; border-radius: 10px; padding: 13px 22px; font-size: 16px; font-weight: 900; font-family: inherit; }
+  .primary { background: #2DD4BF; color: #132E2A; }
+  .ghost { background: transparent; color: #B9CADA; border: 1px solid #1F403A; }
+  .fine { color: #A9BAC9; font-size: 13px; line-height: 1.7; margin-top: 18px; }
+  .report { display: none; margin-top: 20px; background: #132E2A; border: 1px solid #1F403A; border-radius: 12px; padding: 18px; line-height: 1.8; }
+  .report h2 { font-size: 20px; margin-bottom: 4px; }
+  .report .meta { color: #A9BAC9; font-size: 13px; }
+  .sev { display: inline-block; min-width: 30px; text-align: center; border-radius: 5px; font-size: 12px; font-weight: 900; padding: 0 5px; margin-right: 6px; }
+  .sev-S1 { background: #5B2320; color: #FF8A80; }
+  .sev-S2 { background: #4A3A14; color: #FFD166; }
+  .sev-S3 { background: #24443E; color: #B9CADA; }
+  .hit { background: #10201E; border-left: 4px solid #2DD4BF; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; line-height: 1.7; }
+  .hit .w { color: #FF8A80; font-weight: 900; }
+  .hit .r { color: #2DD4BF; font-weight: 900; }
+  .hit .note { color: #B9CADA; font-size: 14px; }
+  .corrected { background: #10201E; border: 1px solid #1F403A; border-radius: 10px; padding: 14px 16px; white-space: pre-wrap; word-break: break-word; margin-top: 8px; }
+  .mode-badge { display: inline-block; font-size: 12px; border: 1px solid #1F403A; border-radius: 20px; padding: 1px 10px; color: #A9BAC9; margin-left: 8px; }
+  .summary-box { background: #10201E; border: 1px solid #1F403A; border-radius: 10px; padding: 12px 16px; margin-top: 12px; line-height: 1.9; }
+  .summary-box .sb-t { font-weight: 900; color: #E7EEF5; }
+  .grade-hero { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin: 14px 0 6px; }
+  .grade-letter { font-size: 84px; font-weight: 900; line-height: 1; color: #2DD4BF; border: 3px solid #2DD4BF; border-radius: 18px; padding: 10px 26px; }
+  .grade-letter.g-mid { color: #FFD166; border-color: #FFD166; }
+  .grade-letter.g-low { color: #FF8A80; border-color: #FF8A80; }
+  .grade-score { font-size: 34px; font-weight: 900; }
+  .grade-score small { font-size: 16px; color: #A9BAC9; font-weight: 700; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+  .stat { background: #10201E; border: 1px solid #1F403A; border-radius: 10px; padding: 10px 14px; line-height: 1.6; }
+  .stat .v { font-size: 22px; font-weight: 900; color: #2DD4BF; }
+  .stat .k { font-size: 13px; color: #A9BAC9; }
+  .bar-row { margin-top: 8px; line-height: 1.6; }
+  .bar-track { height: 10px; background: #10201E; border: 1px solid #1F403A; border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; background: #2DD4BF; }
+  .challenge-banner { display: none; margin-bottom: 18px; background: #132E2A; border: 2px solid #FFD166; border-radius: 12px; padding: 16px 18px; line-height: 1.8; }
+  .challenge-banner strong { color: #FFD166; }
+  .compare-box { margin-top: 14px; background: #10201E; border: 2px solid #FFD166; border-radius: 12px; padding: 14px 16px; line-height: 1.8; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+  .card-cell canvas { width: 100%; height: auto; border-radius: 12px; border: 1px solid #1F403A; display: block; }
+  .card-cell .row { margin-top: 8px; }
+  .card-cell button { padding: 10px 14px; font-size: 14px; }
+  .share-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .share-row button, .share-row a { cursor: pointer; border: 1px solid #1F403A; background: transparent; color: #B9CADA; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 700; font-family: inherit; text-decoration: none; }
+  .subscribe-box { display: none; margin-top: 18px; background: #132E2A; border: 1px solid #1F403A; border-radius: 12px; padding: 18px; line-height: 1.8; }
+  .subscribe-box h2 { font-size: 20px; margin-bottom: 6px; }
+  .subscribe-box p { color: #B9CADA; }
+  .subscribe-box input[type="email"] { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid #1F403A; background: #10201E; color: #E7EEF5; font-size: 16px; font-family: inherit; margin: 10px 0 8px; }
+  .subscribe-box label { display: block; font-size: 14px; line-height: 1.6; margin-bottom: 10px; color: #B9CADA; }
+  .paid-box { margin-top: 26px; background: #132E2A; border: 1px dashed #2DD4BF; border-radius: 12px; padding: 18px; line-height: 1.8; color: #B9CADA; }
+  .paid-box h2 { font-size: 20px; color: #E7EEF5; margin-bottom: 6px; }
+  .paid-box a { color: #2DD4BF; font-weight: 700; }
+  .paid-box ul { margin: 8px 0 0 18px; }
+  .gate-btn { display: inline-block; margin-top: 12px; border-radius: 10px; padding: 12px 18px; font-weight: 900; text-decoration: none; background: #2DD4BF; color: #132E2A; }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "字幕品質挑戰：SRT 閱讀速度與台灣用詞評分", "url": "https://locrank.com/subtitle-score/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": "zh-Hant-TW", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Hank Chen", "url": "https://locrank.com/"}}, {"@type": "Organization", "name": "Hank Chen", "url": "https://locrank.com/", "sameAs": ["https://www.instagram.com/a2idugagr/", "https://www.tiktok.com/@oni.exe7", "https://www.youtube.com/@HankChenTW-k8l", "https://www.fiverr.com/chenhank372", "https://www.linkedin.com/in/hank-chen-063307382", "https://bsky.app/profile/hankchentw.bsky.social"], "areaServed": "TW", "knowsLanguage": ["zh-Hant-TW", "en"]}]}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KXDGRZBR4K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KXDGRZBR4K');
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" /><meta property="og:title" content="字幕品質挑戰：你的字幕拿得到 A 級嗎？" /><meta property="og:description" content="貼上 SRT 字幕，算出閱讀速度 CPS、行長與台灣用詞綜合等級 A 到 F，修正版 SRT 免費下載。不用登入、不用留 email，挑戰朋友看誰分數高。" /><meta property="og:type" content="website" /><meta property="og:url" content="https://locrank.com/subtitle-score/" /><meta property="og:image" content="https://locrank.com/assets/og-checker.png" /></head>
+<body>
+
+<div class="wrap">
+  <a class="back" href="/">← 回首頁</a>
+  <h1>字幕品質<span class="accent">挑戰</span></h1>
+  <p class="lead">你的字幕拿得到 A 級嗎？貼上 SRT 字幕或純字幕文字，立刻算出綜合等級（A 到 F）與分數：台灣用詞佔 50%、閱讀速度 CPS 佔 30%、單行長度佔 20%，並列出最需要先修的問題。完整基本結果免費，不用登入、不用留 email，修正版 SRT 檔也免費下載。每台裝置每天免費雲端檢查 20 次，達額度後改用本地詞表照常免費。測完把挑戰連結傳給朋友，看誰的字幕等級高。</p>
+
+  <div id="challengeSlot"></div>
+
+  <textarea id="input" placeholder="把 SRT 內容貼在這裡，例如：&#10;1&#10;00:00:01,000 --&gt; 00:00:03,500&#10;這款軟件的視頻很好看"></textarea>
+  <div class="row">
+    <button class="primary" id="checkBtn">開始評分挑戰</button>
+    <button class="ghost" id="sampleBtn">放一段範例 SRT 試試</button>
+  </div>
+  <p class="fine" id="freeQuotaNote">公開免費版：不用登入、不用留 email，每台裝置每天免費雲端檢查 20 次。</p>
+
+  <div class="report" id="report" aria-live="polite"></div>
+
+  <section class="subscribe-box" id="subscribeBox" aria-live="polite">
+    <h2>自願訂閱：每週台灣用詞小提醒</h2>
+    <p>每週一封台灣用詞小提醒，加上工具更新通知。完全自願訂閱，不影響評分結果；不訂閱也能免費看完整結果與下載修正檔。</p>
+    <input type="email" id="subEmail" placeholder="you@example.com" autocomplete="email" />
+    <label><input type="checkbox" id="subConsent" /> 我同意接收每週台灣用詞小提醒與工具更新，可隨時取消訂閱。</label>
+    <button class="primary" id="subBtn" type="button">自願訂閱</button>
+    <p class="fine" id="subMsg" aria-live="polite"></p>
+  </section>
+
+  <section class="paid-box" id="paidOptions">
+    <h2>付費服務（與免費基本結果分開）</h2>
+    <p>等級、分數、問題清單與修正版 SRT 下載全部免費。需要真人把關或整批處理再付費，價格與範圍先講清楚：</p>
+    <ul>
+      <li><a href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','verify_click',{source:'subscore-paid'})">Verify 專業驗證報告 · US$149</a>：八節驗證報告、風險等級與 Pass／Fail 判定，由真人把關。</li>
+      <li><a href="/trial/">付費試剪／試譯 US$30</a>：先小規模試做一支，2 個工作天交付，看結果再決定整批。</li>
+      <li>批量檢查、API、企業方案、商用授權與客製需求：<a href="/gatekeeping/">企業與授權洽談入口</a>。</li>
+    </ul>
+    <p style="margin-top:10px">檢查器家族其他免費工具：<a href="/srt-checker/">SRT 字幕用詞檢查</a>（逐條明細版）、<a href="/checker/">簡轉繁用詞檢查工具</a>、<a href="/game-loc-score/">遊戲在地化評分挑戰</a>、<a href="/game-ui-checker/">Game UI string table checker</a>，以及<a href="/free/?utm_source=subscore&utm_medium=tool&utm_campaign=subtitle-score">《台灣用詞對照精華表》免費下載</a>。</p>
+  </section>
+
+  <p class="fine">說明：本工具基準為中文閱讀速度 9 CPS 以下舒適、超過 12 太快，單行 16 字以內舒適、超過 20 太長；用詞以詞彙比對找出常見問題，語境判斷仍需人工確認。字幕內的格式標籤（如 &lt;i&gt;）在檢查時會先移除，修正版 SRT 檔不保留格式標籤，時間軸與條號原樣保留。檢查優先送雲端 API 處理，字幕文字本身不留存伺服器；雲端檢查僅記錄命中詞彙與字數統計（不含原文），用於擴充詞庫。挑戰連結只帶分數與等級，不含你的字幕或任何個人資料。雲端連不上時改在本機進行，本機檢查不回流詞庫。</p>
+</div>
+<script>
+
+var PAGE = {
+  cardKicker: "字幕品質挑戰 · LocRank",
+  cardAHeadline: function(score, grade){ return "字幕品質 " + grade + " 級"; },
+  cardBHeadline: function(grade){ return "你能贏過 " + grade + " 級嗎？"; },
+  cardSubline: function(score, grade, total){
+    return score + "/100 · " + total + " 項用詞問題 · 免費檢查，不用登入、不用留 email";
+  },
+  cardCta: "挑戰朋友",
+  cardFallbackMsg: "分享卡已下載，挑戰文字已複製，貼到任何地方就能挑戰朋友。",
+  shareText: function(score, grade, total){
+    return "我的字幕品質挑戰拿到 " + score + "/100（" + grade + " 級），發現 " + total + " 項台灣用詞問題。你也來免費測，不用登入、不用留 email，你能贏我嗎？";
+  },
+  shareTitle: "分享你的等級，挑戰朋友",
+  shareNote: "（只分享分數與等級，不含你貼的字幕）",
+  dlCardA: "下載卡 A（分數版）",
+  dlCardB: "下載卡 B（挑戰版）",
+  shareCardBtn: "分享這張卡",
+  challengeCopy: "複製挑戰連結",
+  challengeCopied: "挑戰連結已複製，傳給朋友看誰分數高。",
+  challengeBanner: function(score, grade){
+    return "<strong>有人向你下戰帖。</strong>對方在字幕品質挑戰拿到 <strong>" + score + "/100（" + grade + " 級）</strong>。"
+      + "貼上你的 SRT 字幕或純字幕文字，看你能不能贏。免費、不用登入、不用留 email。";
+  },
+  challengeStart: "開始我的挑戰",
+  challengeSample: "先用範例試試",
+  compareTitle: "挑戰結果",
+  compareLine: function(cmp){
+    if (cmp.result === "win") return "你贏了：" + cmp.myScore + "/100（" + cmp.myGrade + " 級）贏過對方的 " + cmp.challengeScore + "/100（" + cmp.challengeGrade + " 級），領先 " + cmp.diff + " 分。把下面的新挑戰連結傳出去，守住王座。";
+    if (cmp.result === "lose") return "差一點：" + cmp.myScore + "/100（" + cmp.myGrade + " 級）對上對方的 " + cmp.challengeScore + "/100（" + cmp.challengeGrade + " 級）。先修下面列出的問題，再測一次挑戰回去。";
+    return "平手：雙方都是 " + cmp.myScore + "/100（" + cmp.myGrade + " 級）。再修好一項問題就能分出勝負。";
+  },
+  subBadEmail: "請填有效的 email，或直接略過這個自願步驟，結果一樣免費。",
+  subNoConsent: "想收到提醒請先勾選同意，或直接略過這個自願步驟。",
+  subSending: "送出中...",
+  subDoneBtn: "已訂閱",
+  subDone: "訂閱完成，謝謝你。每週台灣用詞小提醒會寄到這個信箱，可隨時取消。",
+  subFail: "送出失敗，檢查結果不受影響，請稍後再試。",
+  subBtn: "自願訂閱",
+  quotaLeft: function(left){ return "公開免費版：不用登入、不用留 email，每台裝置每天免費雲端檢查 20 次，今天剩餘 " + left + " 次。達額度後改用瀏覽器本地詞表，結果照常免費。"; },
+  quotaOut: "今天的 20 次雲端檢查已用完，明天自動重置。現在仍可繼續檢查，改用瀏覽器本地詞表，完整結果照常顯示。"
+};
+
+// ---- SRT 解析（沿用 srt-checker 邏輯）：容忍 \r\n、空白行、多行 cue、
+// 缺條號；無時間軸時逐行當一條 ----
+function stripTags(s){ return s.replace(/<[^>]+>/g, ""); }
+function parseSrt(raw){
+  var text = String(raw || "").replace(/^﻿/, "").replace(/\r\n?/g, "\n");
+  var blocks = text.split(/\n[ \t]*\n/);
+  var cues = [];
+  blocks.forEach(function(b){
+    var lines = b.split("\n").filter(function(l){ return l.trim() !== ""; });
+    if (!lines.length) return;
+    var idx = null, time = null, startAt = 0;
+    if (/^\d+$/.test(lines[0].trim()) && lines.length > 1 && lines[1].indexOf("-->") > -1){
+      idx = lines[0].trim(); time = lines[1].trim(); startAt = 2;
+    } else if (lines[0].indexOf("-->") > -1){
+      time = lines[0].trim(); startAt = 1;
+    }
+    var textLines = lines.slice(startAt);
+    if (!textLines.length) return;
+    cues.push({ index: idx, time: time, lines: textLines });
+  });
+  var hasTime = cues.some(function(c){ return !!c.time; });
+  if (!hasTime){
+    cues = text.split("\n").filter(function(l){ return l.trim() !== ""; })
+      .map(function(l, i){ return { index: String(i + 1), time: null, lines: [l.trim()] }; });
+  }
+  cues.forEach(function(c, i){
+    if (!c.index) c.index = String(i + 1);
+    c.checkLines = c.lines.map(stripTags);
+    c.checkText = c.checkLines.join("\n");
+    var span = c.time ? parseTimeSpan(c.time) : null;
+    c.startSec = span ? span.start : null;
+    c.endSec = span ? span.end : null;
+    c.duration = span ? span.duration : null;
+  });
+  return { cues: cues, hasTime: hasTime };
+}
+function parseTimestamp(ts){
+  var m = String(ts || "").trim().match(/^(?:(\d+):)?(\d{1,2}):(\d{1,2})[,.](\d{1,3})$/);
+  if (!m) return null;
+  var h = m[1] ? parseInt(m[1], 10) : 0;
+  var min = parseInt(m[2], 10), sec = parseInt(m[3], 10);
+  var ms = parseInt((m[4] + "00").slice(0, 3), 10);
+  return h * 3600 + min * 60 + sec + ms / 1000;
+}
+function parseTimeSpan(time){
+  var parts = String(time || "").split("-->");
+  if (parts.length !== 2) return null;
+  var start = parseTimestamp(parts[0]);
+  var end = parseTimestamp(parts[1].trim().split(/\s+/)[0]);
+  if (start === null || end === null || end <= start) return null;
+  return { start: start, end: end, duration: end - start };
+}
+function visibleChars(s){ return String(s || "").replace(/\s/g, "").length; }
+function cueCps(cue){
+  if (!cue.duration || cue.duration <= 0) return null;
+  return visibleChars(cue.checkText) / cue.duration;
+}
+function joinCues(cues){
+  var parts = [], pos = 0;
+  cues.forEach(function(c){
+    c.start = pos;
+    c.end = pos + c.checkText.length;
+    parts.push(c.checkText);
+    pos = c.end + 1;
+  });
+  return parts.join("\n");
+}
+function cueOf(cues, offset){
+  for (var i = 0; i < cues.length; i++){
+    if (offset >= cues[i].start && offset < cues[i].end) return cues[i];
+  }
+  return null;
+}
+// 修正版 SRT：逐 cue 套用已驗證命中，條號與時間軸原樣保留；格式標籤
+// 已在檢查時移除，修正檔不保留標籤（頁面說明已揭露）。免費下載。
+function buildCorrectedSrt(parsed, hits){
+  var verified = (hits || []).filter(function(h){ return h.provenance_grade !== "pending" && typeof h.start === "number"; });
+  var out = parsed.cues.map(function(c){
+    var mine = verified.filter(function(h){ return h.start >= c.start && h.start < c.end; })
+      .sort(function(a, b){ return a.start - b.start; });
+    var text = c.checkText, last = 0, fixed = "";
+    mine.forEach(function(h){
+      var s = h.start - c.start, e = h.end - c.start;
+      if (s < last) return;
+      fixed += text.slice(last, s) + h.suggest;
+      last = e;
+    });
+    fixed += text.slice(last);
+    var block = [c.index];
+    if (c.time) block.push(c.time);
+    block.push(fixed);
+    return block.join("\n");
+  });
+  return out.join("\n\n") + "\n";
+}
+
+// 本工具基準（頁面明示）：中文 CPS 9 以下舒適、超過 9 偏快、超過 12 太快；
+// 單行 16 字以內舒適、超過 16 偏長、超過 20 太長。
+var CPS_GOOD = 9, CPS_FAST = 12, LINE_GOOD = 16, LINE_LONG = 20;
+function subtitleStats(parsed){
+  var timed = parsed.cues.filter(function(c){ return cueCps(c) !== null; });
+  var cpsList = timed.map(cueCps);
+  var fast = cpsList.filter(function(v){ return v > CPS_GOOD; }).length;
+  var veryFast = cpsList.filter(function(v){ return v > CPS_FAST; }).length;
+  var allLines = [];
+  parsed.cues.forEach(function(c){ c.checkLines.forEach(function(l){ allLines.push(visibleChars(l)); }); });
+  var longLines = allLines.filter(function(v){ return v > LINE_GOOD; }).length;
+  var veryLongLines = allLines.filter(function(v){ return v > LINE_LONG; }).length;
+  function avg(list){ return list.length ? list.reduce(function(a, b){ return a + b; }, 0) / list.length : 0; }
+  var readingScore = timed.length
+    ? clampScore(100 - 50 * (fast / timed.length) - 50 * (veryFast / timed.length)) : null;
+  var lineScore = allLines.length
+    ? clampScore(100 - 50 * (longLines / allLines.length) - 50 * (veryLongLines / allLines.length)) : 100;
+  var worst = timed.map(function(c){ return { index: c.index, time: c.time, cps: cueCps(c), text: c.checkText }; })
+    .sort(function(a, b){ return b.cps - a.cps; }).slice(0, 3);
+  return {
+    cueCount: parsed.cues.length, hasTime: parsed.hasTime, timedCount: timed.length,
+    avgCps: Math.round(avg(cpsList) * 10) / 10,
+    maxCps: cpsList.length ? Math.round(Math.max.apply(null, cpsList) * 10) / 10 : null,
+    fastCount: fast, veryFastCount: veryFast,
+    lineCount: allLines.length,
+    avgLine: Math.round(avg(allLines) * 10) / 10,
+    maxLine: allLines.length ? Math.max.apply(null, allLines) : 0,
+    longCount: longLines, veryLongCount: veryLongLines,
+    readingScore: readingScore, lineScore: lineScore, worstCues: worst
+  };
+}
+function computeSubtitleResult(r, parsed){
+  var stats = subtitleStats(parsed);
+  var wording = wordingScoreOf(r);
+  var counts = r.severity_counts || {S1: 0, S2: 0, S3: 0};
+  var total = (r.summary && typeof r.summary.total === "number")
+    ? r.summary.total : (counts.S1 || 0) + (counts.S2 || 0) + (counts.S3 || 0);
+  var score, weights;
+  if (stats.readingScore !== null){
+    weights = { wording: 0.5, reading: 0.3, line: 0.2 };
+    score = clampScore(wording * weights.wording + stats.readingScore * weights.reading + stats.lineScore * weights.line);
+  } else {
+    weights = { wording: 0.7, reading: 0, line: 0.3 };
+    score = clampScore(wording * weights.wording + stats.lineScore * weights.line);
+  }
+  return { score: score, grade: gradeOf(score), wordingScore: wording, total: total,
+           counts: counts, stats: stats, weights: weights,
+           chars: r.char_count || 0, truncated: !!r.truncated,
+           top: topIssues(r.hits, 5),
+           hits: (r.hits || []).filter(function(h){ return h.provenance_grade !== "pending"; }),
+           pending: (r.hits || []).filter(function(h){ return h.provenance_grade === "pending"; }) };
+}
+
+var SAMPLE_TEXT =
+  "1\n00:00:01,000 --> 00:00:03,500\n這款軟件的視頻很好看\n\n" +
+  "2\n00:00:04,000 --> 00:00:05,000\n用戶登入賬戶後就能馬上開始看完整課程了\n\n" +
+  "3\n00:00:05,500 --> 00:00:08,000\n網絡速度很快屏幕也很大\n\n" +
+  "4\n00:00:08,500 --> 00:00:10,000\n這一集的結尾真的讓人完全想不到後面會發生什麼事\n\n" +
+  "5\n00:00:10,500 --> 00:00:13,000\n明天見，我們一起出發";
+
+var lastParsed = null;
+var lastCorrected = "";
+
+function barRow(label, score, detail){
+  return '<div class="bar-row"><strong>' + label + '</strong> ' + score + ' / 100'
+    + (detail ? ' <span class="meta">' + detail + '</span>' : '')
+    + '<div class="bar-track"><div class="bar-fill" style="width:' + score + '%"></div></div></div>';
+}
+function renderReport(r, mode, source){
+  var report = document.getElementById("report");
+  var res = computeSubtitleResult(r, lastParsed);
+  var st = res.stats;
+  var modeBadge = mode === "api"
+    ? '<span class="mode-badge">雲端 API・詞庫 ' + esc(r.termbase_version || "") + '</span>'
+    : '<span class="mode-badge">本地模式・瀏覽器詞表 ' + DICT.length + ' 組</span>';
+  var html = '<h2>你的字幕品質等級（免費）</h2>';
+  html += '<p class="meta">受驗字幕 ' + st.cueCount + ' 條・字幕文字 ' + res.chars + ' 字'
+    + (res.truncated ? '（免費版單次上限 ' + FREE_MAX_CHARS + ' 字，本次用詞檢查僅涵蓋前 ' + FREE_MAX_CHARS + ' 字；閱讀速度與行長統計涵蓋全部貼入字幕）' : '')
+    + modeBadge + '</p>';
+  html += '<div class="grade-hero"><div class="grade-letter' + gradeClass(res.grade) + '">' + res.grade + '</div>'
+    + '<div><div class="grade-score">' + res.score + ' <small>/ 100</small></div>'
+    + '<p>用詞問題 ' + res.total + ' 項・' + (st.timedCount ? '平均閱讀速度 ' + st.avgCps + ' CPS・最高 ' + st.maxCps + ' CPS' : '無時間軸，未計閱讀速度') + '</p>'
+    + '<p class="meta">等級：A 90 分以上、B 80 分以上、C 70 分以上、D 60 分以上、F 60 分以下。</p></div></div>';
+  html += compareHtml(res.score, res.grade);
+  html += '<div class="summary-box"><span class="sb-t">三項子分數</span>'
+    + barRow("台灣用詞", res.wordingScore, "權重 " + Math.round(res.weights.wording * 100) + "%・S1 " + (res.counts.S1 || 0) + " 項、S2 " + (res.counts.S2 || 0) + " 項、S3 " + (res.counts.S3 || 0) + " 項")
+    + (st.readingScore !== null
+        ? barRow("閱讀速度 CPS", st.readingScore, "權重 30%・基準 9 CPS 以下舒適、超過 12 太快・偏快 " + st.fastCount + " 條、太快 " + st.veryFastCount + " 條（共 " + st.timedCount + " 條有時間軸）")
+        : '<div class="bar-row"><strong>閱讀速度 CPS</strong> 無時間軸，未計入總分，權重改由用詞 70% 與行長 30% 分擔。貼上含時間軸的 SRT 即可測閱讀速度。</div>')
+    + barRow("單行長度", st.lineScore, "權重 " + Math.round(res.weights.line * 100) + "%・基準單行 16 字以內舒適、超過 20 太長・平均 " + st.avgLine + " 字、最長 " + st.maxLine + " 字、偏長 " + st.longCount + " 行、太長 " + st.veryLongCount + " 行（共 " + st.lineCount + " 行）")
+    + '</div>';
+  if (st.worstCues.length && st.worstCues[0].cps > CPS_GOOD){
+    html += '<p style="margin-top:14px;"><strong>閱讀速度最快的字幕</strong>（觀眾最容易看不完的幾條）</p>'
+      + st.worstCues.filter(function(c){ return c.cps > CPS_GOOD; }).map(function(c){
+          return '<div class="hit"><span class="w">' + (Math.round(c.cps * 10) / 10) + ' CPS</span> 第 ' + esc(c.index) + ' 條'
+            + (c.time ? '（' + esc(c.time) + '）' : '') + '<br/><span class="note">' + esc(c.text) + '</span></div>';
+        }).join("");
+  }
+  function hitHtml(h){
+    var cue = (lastParsed && typeof h.start === "number") ? cueOf(lastParsed.cues, h.start) : null;
+    var ref = cue ? '<br/><span class="note">第 ' + esc(cue.index) + ' 條字幕' + (cue.time ? '（' + esc(cue.time) + '）' : '') + '：' + esc(cue.checkText) + '</span>' : '';
+    return '<div class="hit"><span class="sev sev-' + esc(h.severity || "S2") + '">' + esc(h.severity || "S2") + '</span>'
+      + '<span class="w">' + esc(h.found) + '</span> → <span class="r">' + esc(h.suggest) + '</span>'
+      + (h.count > 1 ? ' <span class="note">x' + h.count + '</span>' : '')
+      + ref + (h.note ? '<br/><span class="note">' + esc(h.note) + '</span>' : '') + '</div>';
+  }
+  if (res.top.length){
+    html += '<p style="margin-top:14px;"><strong>用詞問題先修這幾項</strong></p>' + res.top.map(hitHtml).join("");
+  } else if (res.total === 0){
+    html += '<p style="margin-top:14px;">這段字幕未檢出已知台灣用詞問題，做得好。把挑戰連結傳給朋友，看他們的字幕守不守得住。</p>';
+  }
+  var shown = res.hits.length + res.pending.length;
+  if (res.total > shown){
+    html += '<p class="fine">提醒：伺服器本次回傳 ' + shown + ' / ' + res.total + ' 項明細，上面已顯示回傳的全部內容，不用留 email。稍後重測或分段貼上可看到其餘項目。</p>';
+  }
+  if (res.pending.length){
+    html += '<p style="margin-top:10px;"><strong>待核提示</strong>（尚未完成出處核對，不計入分數）：</p>' + res.pending.map(hitHtml).join("");
+  }
+  lastCorrected = buildCorrectedSrt(lastParsed, r.hits);
+  html += '<p style="margin-top:14px;"><strong>修正後字幕（免費下載）</strong>：已套用上方全部已確認的用詞修正，條號與時間軸原樣保留；格式標籤不保留，閱讀速度與行長問題需人工調整，上架前請再掃一遍。</p>'
+    + '<div class="corrected">' + esc(lastCorrected) + '</div>'
+    + '<p style="margin-top:12px;"><button class="primary" id="dlSrtBtn" type="button">下載修正版 SRT 檔（免費）</button></p>';
+  html += shareSectionHtml(res.score, res.grade, res.total);
+  html += '<p style="margin-top:14px;">整集、整季字幕要真人把關？<a href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" style="color:#2DD4BF;font-weight:700;" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'verify_click\',{source:\'subscore-result\'})">Verify 專業驗證報告 · US$149 →</a>（八節報告、風險等級、Pass／Fail 判定）；批量處理與企業方案見下方付費區。</p>';
+  html += '<p class="fine">限制聲明：本工具以詞彙比對與閱讀速度、行長統計給分，語境判斷仍需人工確認；不斷言文本由 AI 或人工產生。</p>';
+  report.innerHTML = html;
+  report.style.display = "block";
+  var dlBtn = document.getElementById("dlSrtBtn");
+  if (dlBtn) dlBtn.addEventListener("click", function(){
+    downloadBlob(new Blob([lastCorrected], { type: "text/plain;charset=utf-8" }),
+      lastParsed.hasTime ? "corrected-subtitles.srt" : "corrected-subtitles.txt");
+    track("subscore_corrected_download", { product: PRODUCT });
+  });
+  bindShareSection(res.score, res.grade, res.total);
+  afterResult(res.score, res.grade);
+  track("subscore_check", { product: PRODUCT, source: source || "manual", mode: mode, score: res.score, grade: res.grade, total: res.total });
+  try { report.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { report.scrollIntoView(); }
+}
+
+function run(source){
+  var raw = document.getElementById("input").value;
+  var report = document.getElementById("report");
+  if (!raw.trim()){
+    report.style.display = "block";
+    report.innerHTML = '<p>先貼一段 SRT 字幕或純字幕文字進來吧，或按範例試試。</p>';
+    return;
+  }
+  lastParsed = parseSrt(raw);
+  var checkText = joinCues(lastParsed.cues);
+  var btn = document.getElementById("checkBtn");
+  btn.disabled = true; btn.textContent = "評分中...";
+  var clientTag = source === "sample" ? CLIENT + "-sample" : CLIENT; // web-gamescore-sample / web-subscore-sample on sample runs
+  var work = freeLeft() <= 0
+    ? Promise.resolve().then(function(){ renderReport(localCheck(checkText), "local", source); })
+    : fetchWithTimeout(API_BASE + "/v1/check", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text: checkText, client: clientTag })
+      }, 12000).then(function(resp){
+        if (!resp.ok) throw new Error("api_" + resp.status);
+        return resp.json();
+      }).then(function(data){
+        renderReport(data, "api", source);
+      }).catch(function(){
+        // 雲端連不上或 client 標記尚未加入白名單時，改用本地詞表，
+        // 完整結果照常免費顯示，不用留 email。
+        renderReport(localCheck(checkText), "local", source);
+      });
+  work.then(function(){
+    try { localStorage.setItem(quotaKey(), String(freeUsed() + 1)); } catch (e) {}
+    refreshQuota();
+    btn.disabled = false; btn.textContent = "開始評分挑戰";
+  });
+}
+function runSample(){
+  document.getElementById("input").value = SAMPLE_TEXT;
+  track("subscore_sample_click", { product: PRODUCT });
+  run("sample");
+}
+
+if (typeof document !== "undefined" && document.getElementById && document.getElementById("checkBtn")){
+  refreshQuota();
+  initChallengeBanner(runSample);
+  document.getElementById("checkBtn").addEventListener("click", function(){ run("manual"); });
+  document.getElementById("sampleBtn").addEventListener("click", runSample);
+  var subBtn = document.getElementById("subBtn");
+  if (subBtn) subBtn.addEventListener("click", subscribe);
+}
+if (typeof module !== "undefined" && module.exports){
+  module.exports = { gradeOf: gradeOf, parseChallengeParams: parseChallengeParams,
+    buildChallengeUrl: buildChallengeUrl, compareChallenge: compareChallenge,
+    localCheck: localCheck, topIssues: topIssues, parseSrt: parseSrt, joinCues: joinCues,
+    parseTimestamp: parseTimestamp, parseTimeSpan: parseTimeSpan, visibleChars: visibleChars,
+    cueCps: cueCps, subtitleStats: subtitleStats, computeSubtitleResult: computeSubtitleResult,
+    buildCorrectedSrt: buildCorrectedSrt, cardConfig: cardConfig, SAMPLE_TEXT: SAMPLE_TEXT, DICT: DICT };
+}
+
+
+var API_BASE = "https://locrank-checker-api.z2idugagr.workers.dev";
+var FREE_MAX_CHARS = 2000;
+var PRODUCT = "subscore";
+var PAGE_URL = "https://locrank.com/subtitle-score/";
+var UTM = "utm_source=subscore&utm_medium=tool&utm_campaign=subtitle-score";
+var CLIENT = "web-subscore";
+var DICT = [{"wrong": "觀看視頻", "right": "看影片", "note": "「視頻」在台灣說「影片」"}, {"wrong": "網絡行銷", "right": "網路行銷", "note": "「網絡」在台灣說「網路」"}, {"wrong": "信息通知", "right": "訊息通知", "note": "「信息」在台灣說「訊息／資訊」"}, {"wrong": "在線客服", "right": "線上客服", "note": "台灣說「線上」"}, {"wrong": "大年三十", "right": "除夕", "note": "台灣說「除夕」"}, {"wrong": "高質量", "right": "高品質", "note": "「質量」在台灣指物理的 mass，品質才用「高品質」"}, {"wrong": "性價比", "right": "CP 值", "note": "台灣行銷與口語都說 CP 值"}, {"wrong": "方便面", "right": "泡麵", "note": "instant noodles 台灣叫泡麵"}, {"wrong": "出租車", "right": "計程車", "note": "taxi 台灣叫計程車"}, {"wrong": "公交車", "right": "公車", "note": "bus 台灣叫公車"}, {"wrong": "倒計時", "right": "倒數", "note": "countdown 台灣說「倒數」"}, {"wrong": "接地氣", "right": "親民", "note": "品牌文案說「親民／貼近在地」"}, {"wrong": "軟件", "right": "軟體", "note": "software 台灣一律說「軟體」"}, {"wrong": "視頻", "right": "影片", "note": "video 台灣說「影片」"}, {"wrong": "網絡", "right": "網路", "note": "network 台灣說「網路」"}, {"wrong": "信息", "right": "訊息", "note": "message 台灣說「訊息」；正式文件用「資訊」"}, {"wrong": "搜索", "right": "搜尋", "note": "search 台灣說「搜尋」"}, {"wrong": "打印", "right": "列印", "note": "print 台灣說「列印」，機器叫印表機"}, {"wrong": "默認", "right": "預設", "note": "default 台灣說「預設」"}, {"wrong": "設置", "right": "設定", "note": "settings 台灣說「設定」"}, {"wrong": "登錄", "right": "登入", "note": "log in 台灣說「登入」"}, {"wrong": "賬戶", "right": "帳戶", "note": "account 用「帳」不「賬」"}, {"wrong": "賬單", "right": "帳單", "note": "bill 用「帳」不「賬」"}, {"wrong": "用戶", "right": "使用者", "note": "user 消費端說「使用者」"}, {"wrong": "短信", "right": "簡訊", "note": "SMS 台灣說「簡訊」"}, {"wrong": "屏幕", "right": "螢幕", "note": "screen 台灣說「螢幕」"}, {"wrong": "鼠標", "right": "滑鼠", "note": "mouse 台灣說「滑鼠」"}, {"wrong": "菜單", "right": "選單", "note": "軟體介面的 menu 是「選單」；餐廳的才是菜單"}, {"wrong": "程序", "right": "程式", "note": "program 台灣說「程式」；「程序」指行政流程"}, {"wrong": "激活", "right": "啟用", "note": "activate 台灣說「啟用／啟動」"}, {"wrong": "質量", "right": "品質", "note": "quality 台灣說「品質」"}, {"wrong": "土豆", "right": "馬鈴薯", "note": "potato 是「馬鈴薯」；台語的土豆指花生"}, {"wrong": "盒飯", "right": "便當", "note": "boxed meal 台灣叫便當"}, {"wrong": "地鐵", "right": "捷運", "note": "台北、高雄的系統叫捷運"}, {"wrong": "小區", "right": "社區", "note": "residential community 台灣說「社區」"}, {"wrong": "空調", "right": "冷氣", "note": "日常說「冷氣」；「空調」偏工程用語"}, {"wrong": "酸奶", "right": "優酪乳", "note": "yogurt drink 台灣叫優酪乳"}, {"wrong": "水平", "right": "水準", "note": "指程度時用「水準」，如服務水準"}, {"wrong": "包郵", "right": "免運", "note": "free shipping 台灣說「免運」"}, {"wrong": "爆款", "right": "熱銷商品", "note": "台灣說「熱銷／人氣商品」"}, {"wrong": "大促", "right": "促銷", "note": "台灣說「促銷／優惠活動」"}, {"wrong": "手信", "right": "伴手禮", "note": "souvenir 台灣說「伴手禮」"}, {"wrong": "菠蘿", "right": "鳳梨", "note": "pineapple 台灣說「鳳梨」；「菠蘿」為中國大陸用語（出處：教育部重編國語辭典「鳳梨」；2026-12-02 品管核對後補入）"}];
+var S1_WORDS = {"賬戶": 1, "賬單": 1, "激活碼": 1};
+
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function clampScore(n){ return Math.max(0, Math.min(100, Math.round(n))); }
+function gradeOf(score){
+  var s = clampScore(score);
+  if (s >= 90) return "A";
+  if (s >= 80) return "B";
+  if (s >= 70) return "C";
+  if (s >= 60) return "D";
+  return "F";
+}
+function gradeClass(g){ return (g === "A" || g === "B") ? "" : (g === "C" ? " g-mid" : " g-low"); }
+
+// ---- Challenge links: score and grade only, no personal data. The grade is
+// always recomputed from the score, so a hand-edited grade cannot fake a win.
+function parseChallengeParams(search){
+  var q = String(search || "");
+  if (q.charAt(0) === "?") q = q.slice(1);
+  var params = {};
+  q.split("&").forEach(function(pair){
+    if (!pair) return;
+    var i = pair.indexOf("=");
+    var k = i < 0 ? pair : pair.slice(0, i);
+    var v = i < 0 ? "" : pair.slice(i + 1);
+    try { params[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, " ")); }
+    catch (e) { params[k] = v; }
+  });
+  if (params.challenge_score === undefined) return null;
+  if (!/^\d{1,3}$/.test(String(params.challenge_score).trim())) return null;
+  var score = parseInt(params.challenge_score, 10);
+  if (score < 0 || score > 100) return null;
+  return { score: score, grade: gradeOf(score) };
+}
+function buildChallengeUrl(score, variant){
+  var s = clampScore(score);
+  var url = PAGE_URL + "?" + UTM + "&challenge_score=" + s + "&challenge_grade=" + gradeOf(s);
+  if (variant) url += "&utm_content=" + variant;
+  return url;
+}
+function compareChallenge(myScore, challenger){
+  if (!challenger) return null;
+  var mine = clampScore(myScore);
+  var result = mine > challenger.score ? "win" : (mine < challenger.score ? "lose" : "tie");
+  return { result: result, myScore: mine, myGrade: gradeOf(mine),
+           challengeScore: challenger.score, challengeGrade: challenger.grade,
+           diff: mine - challenger.score };
+}
+
+// ---- Local fallback engine (same logic as checker family) ----
+function findHits(text){
+  var hits = []; var occupied = [];
+  DICT.forEach(function(d){
+    var idx = 0;
+    while (true){
+      var i = text.indexOf(d.wrong, idx);
+      if (i < 0) break;
+      var overlap = occupied.some(function(o){ return i < o.end && i + d.wrong.length > o.start; });
+      if (!overlap){ hits.push({start: i, end: i + d.wrong.length, d: d}); occupied.push({start: i, end: i + d.wrong.length}); }
+      idx = i + 1;
+    }
+  });
+  hits.sort(function(a, b){ return a.start - b.start; });
+  return hits;
+}
+function localCheck(text){
+  var truncated = text.length > FREE_MAX_CHARS;
+  var body = truncated ? text.slice(0, FREE_MAX_CHARS) : text;
+  var raw = findHits(body);
+  var counts = {S1: 0, S2: 0, S3: 0};
+  var all = raw.map(function(h){
+    var sev = S1_WORDS[h.d.wrong] ? "S1" : "S2";
+    counts[sev]++;
+    return { start: h.start, end: h.end, found: h.d.wrong, suggest: h.d.right, severity: sev, note: h.d.note, layer: "L1", provenance_grade: "verified" };
+  });
+  var score = Math.max(0, 100 - 10 * counts.S1 - 4 * counts.S2 - 1 * counts.S3);
+  return { termbase_version: "local", char_count: body.length, truncated: truncated,
+           severity_counts: counts, pending_count: 0, hits: all, corrected_text: "",
+           summary: { total: all.length, severity_counts: counts, category_counts: null, worst_category: null, score: score } };
+}
+function wordingScoreOf(r){
+  if (r && r.summary && typeof r.summary.score === "number") return clampScore(r.summary.score);
+  var c = (r && r.severity_counts) || {S1: 0, S2: 0, S3: 0};
+  return Math.max(0, 100 - 10 * (c.S1 || 0) - 4 * (c.S2 || 0) - 1 * (c.S3 || 0));
+}
+function topIssues(hits, limit){
+  var byKey = {};
+  (hits || []).filter(function(h){ return h.provenance_grade !== "pending"; }).forEach(function(h){
+    var k = h.found + ">" + h.suggest;
+    if (!byKey[k]) byKey[k] = { found: h.found, suggest: h.suggest, severity: h.severity || "S2", note: h.note || "", count: 0 };
+    byKey[k].count++;
+    if (h.severity === "S1") byKey[k].severity = "S1";
+  });
+  var sevRank = { S1: 0, S2: 1, S3: 2 };
+  return Object.keys(byKey).map(function(k){ return byKey[k]; }).sort(function(a, b){
+    if (sevRank[a.severity] !== sevRank[b.severity]) return sevRank[a.severity] - sevRank[b.severity];
+    if (b.count !== a.count) return b.count - a.count;
+    return a.found < b.found ? -1 : 1;
+  }).slice(0, limit || 5);
+}
+
+function fetchWithTimeout(url, opts, ms){
+  var ctl = new AbortController();
+  var t = setTimeout(function(){ ctl.abort(); }, ms);
+  opts = opts || {}; opts.signal = ctl.signal;
+  return fetch(url, opts).then(function(r){ clearTimeout(t); return r; }, function(e){ clearTimeout(t); throw e; });
+}
+function track(name, params){
+  if (typeof gtag === "function") gtag("event", name, params || {});
+}
+
+// ---- Soft quota: 20 cloud checks per day per device. Over quota the check
+// still runs on the local word list, so the basic result is never blocked.
+var FREE_CHECK_LIMIT = 20;
+function quotaKey(){
+  var d = new Date();
+  return "lrk_subscore_checks_" + d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+}
+function freeUsed(){ try { return parseInt(localStorage.getItem(quotaKey()) || "0", 10) || 0; } catch (e) { return 0; } }
+function freeLeft(){ return Math.max(0, FREE_CHECK_LIMIT - freeUsed()); }
+
+// ---- Share cards: two 1080x1080 canvas variants.
+// card-a leads with the score, card-b leads with the grade and the challenge.
+// Card text only states the score the tool actually produced.
+function cardConfig(variant, score, grade, total){
+  var url = buildChallengeUrl(score, variant);
+  return {
+    variant: variant,
+    url: url,
+    headline: variant === "card-b" ? PAGE.cardBHeadline(grade) : PAGE.cardAHeadline(score, grade),
+    subline: PAGE.cardSubline(score, grade, total),
+    cta: PAGE.cardCta,
+    site: PAGE_URL.replace("https://", "")
+  };
+}
+function drawCard(canvas, variant, score, grade, total){
+  var cfg = cardConfig(variant, score, grade, total);
+  var ctx = canvas.getContext("2d");
+  var W = 1080, H = 1080;
+  ctx.fillStyle = "#10201E"; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "#2DD4BF"; ctx.lineWidth = 10;
+  ctx.strokeRect(36, 36, W - 72, H - 72);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#A9BAC9";
+  ctx.font = "700 40px Inter, 'Noto Sans TC', sans-serif";
+  ctx.fillText(PAGE.cardKicker, W / 2, 150);
+  if (variant === "card-b"){
+    ctx.fillStyle = (grade === "A" || grade === "B") ? "#2DD4BF" : (grade === "C" ? "#FFD166" : "#FF8A80");
+    ctx.font = "900 420px Inter, 'Noto Sans TC', sans-serif";
+    ctx.fillText(grade, W / 2, 600);
+    ctx.fillStyle = "#E7EEF5";
+    ctx.font = "900 64px Inter, 'Noto Sans TC', sans-serif";
+    wrapText(ctx, cfg.headline, W / 2, 720, 900, 78);
+  } else {
+    ctx.fillStyle = "#2DD4BF";
+    ctx.font = "900 340px Inter, 'Noto Sans TC', sans-serif";
+    ctx.fillText(String(score), W / 2, 560);
+    ctx.fillStyle = "#E7EEF5";
+    ctx.font = "900 64px Inter, 'Noto Sans TC', sans-serif";
+    wrapText(ctx, cfg.headline, W / 2, 680, 900, 78);
+  }
+  ctx.fillStyle = "#B9CADA";
+  ctx.font = "500 42px Inter, 'Noto Sans TC', sans-serif";
+  wrapText(ctx, cfg.subline, W / 2, 850, 900, 56);
+  ctx.fillStyle = "#2DD4BF";
+  ctx.font = "900 46px Inter, 'Noto Sans TC', sans-serif";
+  ctx.fillText(cfg.cta, W / 2, 950);
+  ctx.fillStyle = "#A9BAC9";
+  ctx.font = "700 36px Inter, sans-serif";
+  ctx.fillText(cfg.site, W / 2, 1010);
+  return cfg;
+}
+function wrapText(ctx, text, x, y, maxWidth, lineHeight){
+  var words = String(text).split(" ");
+  var lines = [], line = "";
+  if (words.length === 1 && ctx.measureText(text).width > maxWidth){
+    // CJK without spaces: break by character
+    var chars = String(text).split("");
+    chars.forEach(function(ch){
+      if (ctx.measureText(line + ch).width > maxWidth && line){ lines.push(line); line = ch; }
+      else line += ch;
+    });
+    if (line) lines.push(line);
+  } else {
+    words.forEach(function(w){
+      var test = line ? line + " " + w : w;
+      if (ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = w; }
+      else line = test;
+    });
+    if (line) lines.push(line);
+  }
+  lines.forEach(function(l, i){ ctx.fillText(l, x, y + i * lineHeight); });
+  return lines.length;
+}
+function downloadBlob(blob, filename){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function shareEvent(channel, variant, score, grade){
+  // Fires share_click plus gamescore_share on P2 / subscore_share on P3.
+  track("share_click", { channel: channel, product: PRODUCT, variant: variant || "link" });
+  track(PRODUCT + "_share", { channel: channel, product: PRODUCT, variant: variant || "link", score: score, grade: grade });
+}
+function copyText(text, msgEl, doneText){
+  function done(){ if (msgEl) msgEl.textContent = doneText; }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ if (msgEl) msgEl.textContent = text; });
+  } else if (msgEl) { msgEl.textContent = text; }
+}
+function shareCard(canvas, variant, score, grade, total, msgEl){
+  var cfg = cardConfig(variant, score, grade, total);
+  var text = PAGE.shareText(score, grade, total);
+  shareEvent("webshare", variant, score, grade);
+  function fallbackDownload(){
+    canvas.toBlob(function(blob){
+      if (blob) downloadBlob(blob, PRODUCT + "-" + variant + "-" + grade + score + ".png");
+      copyText(text + " " + cfg.url, msgEl, PAGE.cardFallbackMsg);
+    }, "image/png");
+  }
+  if (navigator.share && canvas.toBlob){
+    canvas.toBlob(function(blob){
+      var file = null;
+      try { file = blob ? new File([blob], PRODUCT + "-" + variant + ".png", { type: "image/png" }) : null; } catch (e) {}
+      var payload = file && navigator.canShare && navigator.canShare({ files: [file] })
+        ? { files: [file], text: text + " " + cfg.url }
+        : { title: PAGE.cardKicker, text: text, url: cfg.url };
+      navigator.share(payload).catch(function(err){
+        if (err && err.name === "AbortError") return;
+        fallbackDownload();
+      });
+    }, "image/png");
+  } else {
+    fallbackDownload();
+  }
+}
+
+// Challenge state from the landing URL (score and grade only).
+var CHALLENGER = (typeof window !== "undefined" && window.location)
+  ? parseChallengeParams(window.location.search) : null;
+
+function challengeBannerHtml(){
+  if (!CHALLENGER) return "";
+  return '<div class="challenge-banner" id="challengeBanner" style="display:block">'
+    + PAGE.challengeBanner(CHALLENGER.score, CHALLENGER.grade)
+    + '<div class="row"><button class="primary" type="button" id="challengeStartBtn">' + PAGE.challengeStart + '</button>'
+    + '<button class="ghost" type="button" id="challengeSampleBtn">' + PAGE.challengeSample + '</button></div></div>';
+}
+function compareHtml(score, grade){
+  var cmp = compareChallenge(score, CHALLENGER);
+  if (!cmp) return "";
+  return '<div class="compare-box"><strong>' + PAGE.compareTitle + '</strong><br/>'
+    + PAGE.compareLine(cmp) + '</div>';
+}
+function shareSectionHtml(score, grade, total){
+  var text = PAGE.shareText(score, grade, total);
+  var challengeUrl = buildChallengeUrl(score, "link");
+  var encText = encodeURIComponent(text + " " + challengeUrl);
+  var encUrl = encodeURIComponent(challengeUrl);
+  var encPlain = encodeURIComponent(text);
+  return '<p style="margin-top:16px;"><strong>' + PAGE.shareTitle + '</strong> ' + PAGE.shareNote + '</p>'
+    + '<div class="card-grid">'
+    + '<div class="card-cell"><canvas id="cardA" width="1080" height="1080" aria-label="card-a"></canvas>'
+    + '<div class="row"><button class="ghost" type="button" id="dlCardA">' + PAGE.dlCardA + '</button>'
+    + '<button class="primary" type="button" id="shareCardA">' + PAGE.shareCardBtn + '</button></div></div>'
+    + '<div class="card-cell"><canvas id="cardB" width="1080" height="1080" aria-label="card-b"></canvas>'
+    + '<div class="row"><button class="ghost" type="button" id="dlCardB">' + PAGE.dlCardB + '</button>'
+    + '<button class="primary" type="button" id="shareCardB">' + PAGE.shareCardBtn + '</button></div></div>'
+    + '</div>'
+    + '<div class="share-row">'
+    + '<button type="button" id="challengeCopyBtn">' + PAGE.challengeCopy + '</button>'
+    + '<a href="https://x.com/intent/tweet?text=' + encText + '" target="_blank" rel="noopener" data-share="x">X</a>'
+    + '<a href="https://www.threads.net/intent/post?text=' + encText + '" target="_blank" rel="noopener" data-share="threads">Threads</a>'
+    + '<a href="https://social-plugins.line.me/lineit/share?url=' + encUrl + '&text=' + encPlain + '" target="_blank" rel="noopener" data-share="line">LINE</a>'
+    + '<a href="https://wa.me/?text=' + encText + '" target="_blank" rel="noopener" data-share="whatsapp">WhatsApp</a>'
+    + '</div><p class="fine" id="shareMsg" aria-live="polite"></p>';
+}
+function bindShareSection(score, grade, total){
+  var msg = document.getElementById("shareMsg");
+  var canvasA = document.getElementById("cardA");
+  var canvasB = document.getElementById("cardB");
+  if (canvasA) drawCard(canvasA, "card-a", score, grade, total);
+  if (canvasB) drawCard(canvasB, "card-b", score, grade, total);
+  function dl(canvas, variant){
+    shareEvent("download", variant, score, grade);
+    canvas.toBlob(function(blob){
+      if (blob) downloadBlob(blob, PRODUCT + "-" + variant + "-" + grade + score + ".png");
+    }, "image/png");
+  }
+  var dlA = document.getElementById("dlCardA");
+  var dlB = document.getElementById("dlCardB");
+  var shA = document.getElementById("shareCardA");
+  var shB = document.getElementById("shareCardB");
+  if (dlA) dlA.addEventListener("click", function(){ dl(canvasA, "card-a"); });
+  if (dlB) dlB.addEventListener("click", function(){ dl(canvasB, "card-b"); });
+  if (shA) shA.addEventListener("click", function(){ shareCard(canvasA, "card-a", score, grade, total, msg); });
+  if (shB) shB.addEventListener("click", function(){ shareCard(canvasB, "card-b", score, grade, total, msg); });
+  var copyBtn = document.getElementById("challengeCopyBtn");
+  if (copyBtn) copyBtn.addEventListener("click", function(){
+    var url = buildChallengeUrl(score, "link");
+    track("challenge_link_created", { product: PRODUCT, score: score, grade: grade, variant: "link" });
+    shareEvent("copy", "link", score, grade);
+    copyText(url, msg, PAGE.challengeCopied);
+  });
+  var links = document.querySelectorAll("[data-share]");
+  for (var i = 0; i < links.length; i++){
+    (function(a){
+      a.addEventListener("click", function(){
+        track("challenge_link_created", { product: PRODUCT, score: score, grade: grade, variant: a.getAttribute("data-share") });
+        shareEvent(a.getAttribute("data-share"), "link", score, grade);
+      });
+    })(links[i]);
+  }
+}
+function afterResult(score, grade){
+  var sub = document.getElementById("subscribeBox");
+  if (sub) sub.style.display = "block";
+  if (CHALLENGER){
+    var cmp = compareChallenge(score, CHALLENGER);
+    track("challenge_completed", { product: PRODUCT, score: score, grade: grade,
+      challenge_score: CHALLENGER.score, challenge_grade: CHALLENGER.grade, result: cmp.result });
+  }
+}
+function subscribe(){
+  var emailEl = document.getElementById("subEmail");
+  var consentEl = document.getElementById("subConsent");
+  var msg = document.getElementById("subMsg");
+  var btn = document.getElementById("subBtn");
+  var email = (emailEl.value || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ msg.textContent = PAGE.subBadEmail; return; }
+  if (!consentEl.checked){ msg.textContent = PAGE.subNoConsent; return; }
+  btn.disabled = true; btn.textContent = PAGE.subSending;
+  fetchWithTimeout(API_BASE + "/v1/lead", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email: email, source: "voluntary-subscribe-" + PRODUCT, consent: true })
+  }, 12000).then(function(resp){
+    if (!resp.ok) throw new Error("api_" + resp.status);
+    return resp.json().catch(function(){ return {}; });
+  }).then(function(){
+    btn.textContent = PAGE.subDoneBtn;
+    msg.textContent = PAGE.subDone;
+    track("subscribe_submit", { source: "voluntary-subscribe-" + PRODUCT });
+  }).catch(function(){
+    btn.disabled = false; btn.textContent = PAGE.subBtn;
+    msg.textContent = PAGE.subFail;
+  });
+}
+function refreshQuota(){
+  var note = document.getElementById("freeQuotaNote");
+  if (!note) return;
+  var left = freeLeft();
+  note.textContent = left > 0 ? PAGE.quotaLeft(left) : PAGE.quotaOut;
+}
+function initChallengeBanner(onSample){
+  var slot = document.getElementById("challengeSlot");
+  if (slot && CHALLENGER){
+    slot.innerHTML = challengeBannerHtml();
+    track("challenge_landing", { product: PRODUCT, challenge_score: CHALLENGER.score, challenge_grade: CHALLENGER.grade });
+    var startBtn = document.getElementById("challengeStartBtn");
+    if (startBtn) startBtn.addEventListener("click", function(){
+      var input = document.getElementById("input");
+      input.scrollIntoView({ behavior: "smooth", block: "center" });
+      input.focus();
+    });
+    var sampleBtn = document.getElementById("challengeSampleBtn");
+    if (sampleBtn && onSample) sampleBtn.addEventListener("click", onSample);
+  }
+}
+
+</script>
+
+<script src="/assets/widget.js" data-api="https://hankloc-ai-support.z2idugagr.workers.dev" defer></script>
+<script src="/assets/lang-switch.js" defer></script>
+<p style="font-size:.85rem;opacity:.75;text-align:center;padding:14px 10px;line-height:1.7">隱私說明：本站使用 Google Analytics 與 Microsoft Clarity 進行匿名流量分析。聯絡信箱： <a href="mailto:hello@hankloc.com">hello@hankloc.com</a></p>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(!a||typeof gtag!=='function')return;var href=a.getAttribute('href')||'';if(href.indexOf('gumroad.com')>-1){var m=href.match(/gumroad\.com\/l\/([^\/?#]+)/);gtag('event','gumroad_click',{product_slug:m?m[1]:'store',link_url:href});}else if(href.indexOf('docs.google.com/forms')>-1){gtag('event','trial_form_click',{link_url:href});}});
+</script>
+</body>
+</html>
