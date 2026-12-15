@@ -5,7 +5,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Game UI String Table Checker for Taiwan Traditional Chinese | LocRank</title>
-<meta name="description" content="Paste your game UI string table (CSV, JSON, or key=value) and check the Taiwan Traditional Chinese strings for mainland wording and simplified residue. Score, total, and the first 2 findings are free. Full findings and a corrected string table unlock with email." />
+<meta name="description" content="Paste your game UI string table (CSV, JSON, or key=value) and check the Taiwan Traditional Chinese strings for mainland wording and simplified residue. The full basic result is free with no login and no email: score, total, all findings, and a corrected string table download. 20 free checks per day per device." />
 <script type="text/javascript">
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zju3bk7mj0");
 </script>
@@ -29,14 +29,11 @@
   button { cursor: pointer; border: none; border-radius: 10px; padding: 13px 22px; font-size: 16px; font-weight: 900; font-family: inherit; }
   .primary { background: #2DD4BF; color: #132E2A; }
   .ghost { background: transparent; color: #B9CADA; border: 1px solid #1F403A; }
-  .cta-box { margin-top: 26px; background: #132E2A; border: 1px dashed #2DD4BF; border-radius: 12px; padding: 18px; text-align: center; line-height: 1.8; color: #B9CADA; }
-  .cta-box a { color: #2DD4BF; font-weight: 700; }
-  .report-gate, .upgrade-box { display: none; margin-top: 18px; border-radius: 12px; padding: 18px; line-height: 1.8; }
-  .report-gate { background: #132E2A; border: 1px solid #2DD4BF; }
-  .report-gate h2, .upgrade-box h2 { font-size: 20px; margin-bottom: 6px; }
-  .report-gate p, .upgrade-box p { color: #B9CADA; }
+  .upgrade-box { display: none; margin-top: 18px; border-radius: 12px; padding: 18px; line-height: 1.8; }
+  .upgrade-box h2 { font-size: 20px; margin-bottom: 6px; }
+  .upgrade-box p { color: #B9CADA; }
   .gate-btn, .upgrade-btn { display: inline-block; margin-top: 12px; border-radius: 10px; padding: 12px 18px; font-weight: 900; text-decoration: none; }
-  .gate-btn { background: #2DD4BF; color: #132E2A; } .cta-box a.gate-btn { color: #132E2A; }
+  .gate-btn { background: #2DD4BF; color: #132E2A; }
   .upgrade-box { background: #132E2A; border: 1px dashed #2DD4BF; }
   .fine { color: #A9BAC9; font-size: 13px; line-height: 1.7; margin-top: 18px; }
   .report { display: none; margin-top: 20px; background: #132E2A; border: 1px solid #1F403A; border-radius: 12px; padding: 18px; line-height: 1.8; }
@@ -64,12 +61,18 @@
   .score-line .score-n { color: #2DD4BF; font-size: 30px; font-weight: 900; }
   .summary-box { background: #10201E; border: 1px solid #1F403A; border-radius: 10px; padding: 12px 16px; margin-top: 12px; line-height: 1.9; }
   .summary-box .sb-t { font-weight: 900; color: #E7EEF5; }
-  .locked-box { border: 1px dashed #2DD4BF; border-radius: 8px; padding: 12px 16px; margin-top: 12px; line-height: 1.8; color: #B9CADA; }
-  .locked-box a { color: #2DD4BF; font-weight: 700; }
-  /* Email gate (2026-12-12 founder order): score is free, full report for an email */
-  #emailGate input[type="email"] { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid #1F403A; background: #132E2A; color: #E7EEF5; font-size: 16px; font-family: inherit; margin: 10px 0 8px; }
-  #emailGate label { display: block; font-size: 14px; line-height: 1.6; margin-bottom: 10px; }
-  #emailGate button { width: 100%; }
+  /* Voluntary subscribe block after results (2026-12-16 founder directive): never blocks the free basic result */
+  .subscribe-box { display: none; margin-top: 18px; background: #132E2A; border: 1px solid #1F403A; border-radius: 12px; padding: 18px; line-height: 1.8; }
+  .subscribe-box h2 { font-size: 20px; margin-bottom: 6px; }
+  .subscribe-box p { color: #B9CADA; }
+  .subscribe-box input[type="email"] { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid #1F403A; background: #10201E; color: #E7EEF5; font-size: 16px; font-family: inherit; margin: 10px 0 8px; }
+  .subscribe-box label { display: block; font-size: 14px; line-height: 1.6; margin-bottom: 10px; color: #B9CADA; }
+  .share-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .share-row button, .share-row a { cursor: pointer; border: 1px solid #1F403A; background: transparent; color: #B9CADA; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 700; font-family: inherit; text-decoration: none; }
+  .paid-box { margin-top: 26px; background: #132E2A; border: 1px dashed #2DD4BF; border-radius: 12px; padding: 18px; line-height: 1.8; color: #B9CADA; }
+  .paid-box h2 { font-size: 20px; color: #E7EEF5; margin-bottom: 6px; }
+  .paid-box a { color: #2DD4BF; font-weight: 700; }
+  .paid-box ul { margin: 8px 0 0 18px; }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Game UI String Table Checker for Taiwan Traditional Chinese","url":"https://locrank.com/game-ui-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Hank Chen","url":"https://locrank.com/"}},{"@type":"Organization","name":"Hank Chen","url":"https://locrank.com/","sameAs":["https://www.instagram.com/a2idugagr/","https://www.tiktok.com/@oni.exe7","https://www.youtube.com/@HankChenTW-k8l","https://www.fiverr.com/chenhank372","https://www.linkedin.com/in/hank-chen-063307382","https://bsky.app/profile/hankchentw.bsky.social"],"areaServed":"TW","knowsLanguage":["zh-Hant-TW","en"]}]}
@@ -82,59 +85,68 @@
   gtag('js', new Date());
   gtag('config', 'G-KXDGRZBR4K');
 </script>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" /><meta property="og:title" content="Game UI String Table Checker for Taiwan Traditional Chinese" /><meta property="og:description" content="Paste a CSV, JSON, or key=value string table. We flag mainland wording and simplified residue in your Taiwan build, key by key. Score and first 2 findings free." /><meta property="og:type" content="website" /><meta property="og:url" content="https://locrank.com/game-ui-checker/" /><meta property="og:image" content="https://locrank.com/assets/og-checker.png" /></head>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" /><meta property="og:title" content="Game UI String Table Checker for Taiwan Traditional Chinese" /><meta property="og:description" content="Paste a CSV, JSON, or key=value string table. We flag mainland wording and simplified residue in your Taiwan build, key by key. Full basic result free, no login, no email." /><meta property="og:type" content="website" /><meta property="og:url" content="https://locrank.com/game-ui-checker/" /><meta property="og:image" content="https://locrank.com/assets/og-checker.png" /></head>
 <body>
 <div class="wrap">
   <a class="back" href="/">← Back to home</a>
   <h1>Game UI <span class="accent">String Table Checker</span></h1>
-  <p class="lead">Shipping a Taiwan Traditional Chinese build? Paste your UI string table below and check it before release. CSV, JSON, and key=value formats are supported, placeholders such as {0}, %s, and {name} are left untouched, and every finding names the string key it came from. The health score, the total count, and the first 2 findings are free. The full findings and a corrected string table you can download unlock with an email. The free check covers the first 2,000 characters of string values per run, so paste your riskiest table first. Full game localization review is available below.</p>
+  <p class="lead">Shipping a Taiwan Traditional Chinese build? Paste your UI string table below and check it before release. CSV, JSON, and key=value formats are supported, placeholders such as {0}, %s, and {name} are left untouched, and every finding names the string key it came from. The full basic result is free, with no login and no email: the health score, the total count, all findings with their string keys, and a corrected string table you can download. You get 20 free checks per day on this device. Each check covers the first 2,000 characters of string values per run, so paste your riskiest table first. Paid human review options are listed separately below.</p>
 
   <textarea id="input" placeholder="Paste your string table here, for example:&#10;key,zh-TW&#10;menu.start,開始遊戲&#10;settings.video,視頻設置&#10;hud.score,{name} 的分數：{0}"></textarea>
   <div class="row">
     <button class="primary" id="checkBtn">Check my string table</button>
     <button class="ghost" id="sampleBtn">Try a sample table</button>
   </div>
-  <p class="fine" id="freeQuotaNote">Free version: 3 checks per device.</p>
+  <p class="fine" id="freeQuotaNote">Free basic check: 20 checks per day on this device. No login or email needed.</p>
 
   <div class="report" id="report" aria-live="polite"></div>
 
   <section class="upgrade-box" id="quotaGate" style="display:none" aria-live="polite">
-    <h2>Free checks used up (3 per device)</h2>
-    <p>To get the whole string table reviewed, two options:</p>
+    <h2>Daily free limit reached (20 checks per day on this device)</h2>
+    <p>Thanks for checking so much today. The free basic check resets tomorrow on this device. If you need the whole string table reviewed now, the paid options below are separate from the free basic result:</p>
     <p style="margin-top:10px"><a class="gate-btn" href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','verify_click',{source:'gameui-quota'})">Verify report Tier 1 · US$149 →</a></p>
     <p class="fine">An eight-section verification report with a risk level and a Pass/Fail call, for content like the table you just checked.</p>
     <p style="margin-top:10px"><a class="gate-btn" href="/trial/">Paid trial US$30 →</a></p>
     <p class="fine">Send one batch first and judge the result before committing to the full table. Delivered in 2 business days.</p>
-    <p style="margin-top:10px">Or use the <a href="/checker/" style="color:#2DD4BF;font-weight:700;">general text checker</a> for store copy and patch notes.</p>
+    <p style="margin-top:10px">Batch, API, enterprise, commercial license, and custom work: see the <a href="/gatekeeping/" style="color:#2DD4BF;font-weight:700;">monthly gatekeeping plan</a> or start with a <a href="/trial/" style="color:#2DD4BF;font-weight:700;">paid trial</a>. Or use the <a href="/checker/" style="color:#2DD4BF;font-weight:700;">general text checker</a> for store copy and patch notes.</p>
   </section>
 
-  <section class="report-gate" id="reportGate" aria-live="polite">
-    <h2>Unlock the full report with an email, and take the reference sheets too</h2>
-    <p>The score, the total, and the first 2 findings are free. Leave an email to unlock every finding with its string key, the corrected string table with a download, and two reference assets: a 42-pair Taiwan wording cheat sheet (instant download on the claim page) and the full 152-rule list (sent by email). Your email is only used to send the report and the assets, and you can unsubscribe at any time.</p>
-    <a class="gate-btn" href="/free/?utm_source=game-ui-checker&utm_medium=tool&utm_campaign=email-gate">Leave an email and claim →</a>
-    <p class="fine">Want a human to review the full table? Start with one batch: <a href="/trial/" style="color:#2DD4BF;font-weight:700;">paid trial US$30</a> (delivered in 2 business days).</p>
+  <section class="subscribe-box" id="subscribeBox" aria-live="polite">
+    <h2>Optional: get Taiwan wording tips by email</h2>
+    <p>This is voluntary and completely optional. Your full basic result above is already free and nothing is locked behind this form. Subscribe only if you want occasional Taiwan Traditional Chinese QA tips, termbase updates, and new free checker announcements. Unsubscribe at any time.</p>
+    <input type="email" id="subEmail" placeholder="you@example.com" autocomplete="email" />
+    <label><input type="checkbox" id="subConsent" /> Yes, email me occasional LocRank updates. I understand this is optional and not required for my result.</label>
+    <button class="primary" id="subBtn" type="button">Subscribe (optional)</button>
+    <p class="fine" id="subMsg" aria-live="polite"></p>
   </section>
 
-  <div class="cta-box">
-    <strong>The check is only the first step</strong><br/>
-    Store page and patch note copy: <a href="/checker/">Taiwan wording checker</a> · Subtitle files: <a href="/srt-checker/">SRT subtitle checker</a><br/>
-    Free first: <a href="/free/?utm_source=game-ui-checker&utm_medium=tool&utm_campaign=email-gate">Taiwan wording cheat sheet (free download)</a> ｜ Try one batch first? <a href="/trial/">Paid trial US$30</a> (delivered in 2 business days)
-  </div>
+  <section class="paid-box" id="paidOptions">
+    <h2>Paid options (separate from the free basic result)</h2>
+    <p>The basic check above is free in full. Pay only if you want a human layer on top:</p>
+    <ul>
+      <li><a href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','verify_click',{source:'gameui-paid'})">Verify report Tier 1, US$149</a>: an eight-section human verification report with a risk level and a Pass/Fail call.</li>
+      <li><a href="/trial/">Paid trial US$30</a>: send one batch first and judge the result before committing to the full table. Delivered in 2 business days.</li>
+      <li>Batch checks, API access, enterprise use, commercial license, and custom work: see the <a href="/gatekeeping/">monthly gatekeeping plan</a> or start with the <a href="/trial/">paid trial</a> and tell us the scope.</li>
+    </ul>
+    <p style="margin-top:10px">More free tools: <a href="/checker/">Taiwan wording checker</a> for store copy and patch notes, <a href="/srt-checker/">SRT subtitle checker</a> for subtitle files, and the <a href="/free/?utm_source=game-ui-checker&utm_medium=tool&utm_campaign=voluntary">Taiwan wording cheat sheet</a>.</p>
+  </section>
 
-  <p class="fine">How it works and its limits: the checker matches your string values against a Taiwan wording termbase, so it flags spots worth a human look rather than making final context calls. Placeholders ({0}, %s, {name}), rich text tags, and escape sequences are preserved in the corrected table. Keys, entry order, and your format (CSV columns, JSON structure, or key=value lines) are preserved as far as feasible. Comments, original spacing, and quoting style are not preserved, and nested YAML indentation is flattened to plain keys, so diff the download before you commit it. Checks run on a cloud API first. Your string values are not stored on the server. The cloud check only records matched terms and character counts (never your original text) to grow the termbase. Every report counts toward the 3 free checks per device, whether it ran in the cloud or locally. If the cloud is unreachable, the check runs in your browser with a smaller local word list, and local checks do not feed the termbase.</p>
+  <p class="fine">How it works and its limits: the checker matches your string values against a Taiwan wording termbase, so it flags spots worth a human look rather than making final context calls. Placeholders ({0}, %s, {name}), rich text tags, and escape sequences are preserved in the corrected table. Keys, entry order, and your format (CSV columns, JSON structure, or key=value lines) are preserved as far as feasible. Comments, original spacing, and quoting style are not preserved, and nested YAML indentation is flattened to plain keys, so diff the download before you commit it. Checks run on a cloud API first. Your string values are not stored on the server. The cloud check only records matched terms and character counts (never your original text) to grow the termbase. Every report counts toward the 20 free checks per day on this device, whether it ran in the cloud or locally. No login or email is required for the basic result. If the cloud is unreachable, the check runs in your browser with a smaller local word list, and local checks do not feed the termbase.</p>
 </div>
 
 <script>
-// === Game UI string table checker variant (2026-12-16 build; list-growth schedule) ===
-// Same checker engine and email gate as the SRT variant (2026-12-12 founder
-// order): score + total + first 2 findings free; full findings with string
-// keys + corrected string table download unlock via /v1/check-full with an
-// email and consent. Measurement client tags: web-gameui (free check),
-// web-gameui-unlock (first unlock), web-gameui-unlock-auto (stored email).
+// === Game UI string table checker (2026-12-16 founder directive) ===
+// Full basic result free, no login, no forced email: score, total, all
+// findings with string keys, corrected string table, and downloads come from
+// /v1/check (assumed to return full findings, corrected text, and report_md
+// after the coordinated Worker deploy). Defensive: if the response carries
+// fewer findings than the total, every field present is still shown and no
+// email lock is ever re-imposed. Quota: 20 checks per day per device
+// (localStorage date key). Voluntary email subscription after results posts
+// to /v1/lead with source voluntary-subscribe-gameui and never blocks the
+// result. Measurement client tag: web-gameui.
 var API_BASE = "https://locrank-checker-api.z2idugagr.workers.dev";
 var FREE_MAX_CHARS = 2000; // matches the API free path MAX_CHARS (counted on joined string values)
-var FREE_PREVIEW_LIMIT = 5; // API free shape detail cap; this page previews only TEASER_LIMIT findings
-var TEASER_LIMIT = 2;
 var DICT = [{"wrong": "觀看視頻", "right": "看影片", "note": "「視頻」在台灣說「影片」"}, {"wrong": "網絡行銷", "right": "網路行銷", "note": "「網絡」在台灣說「網路」"}, {"wrong": "信息通知", "right": "訊息通知", "note": "「信息」在台灣說「訊息／資訊」"}, {"wrong": "在線客服", "right": "線上客服", "note": "台灣說「線上」"}, {"wrong": "大年三十", "right": "除夕", "note": "台灣說「除夕」"}, {"wrong": "高質量", "right": "高品質", "note": "「質量」在台灣指物理的 mass，品質才用「高品質」"}, {"wrong": "性價比", "right": "CP 值", "note": "台灣行銷與口語都說 CP 值"}, {"wrong": "方便面", "right": "泡麵", "note": "instant noodles 台灣叫泡麵"}, {"wrong": "出租車", "right": "計程車", "note": "taxi 台灣叫計程車"}, {"wrong": "公交車", "right": "公車", "note": "bus 台灣叫公車"}, {"wrong": "倒計時", "right": "倒數", "note": "countdown 台灣說「倒數」"}, {"wrong": "接地氣", "right": "親民", "note": "品牌文案說「親民／貼近在地」"}, {"wrong": "軟件", "right": "軟體", "note": "software 台灣一律說「軟體」"}, {"wrong": "視頻", "right": "影片", "note": "video 台灣說「影片」"}, {"wrong": "網絡", "right": "網路", "note": "network 台灣說「網路」"}, {"wrong": "信息", "right": "訊息", "note": "message 台灣說「訊息」；正式文件用「資訊」"}, {"wrong": "搜索", "right": "搜尋", "note": "search 台灣說「搜尋」"}, {"wrong": "打印", "right": "列印", "note": "print 台灣說「列印」，機器叫印表機"}, {"wrong": "默認", "right": "預設", "note": "default 台灣說「預設」"}, {"wrong": "設置", "right": "設定", "note": "settings 台灣說「設定」"}, {"wrong": "登錄", "right": "登入", "note": "log in 台灣說「登入」"}, {"wrong": "賬戶", "right": "帳戶", "note": "account 用「帳」不「賬」"}, {"wrong": "賬單", "right": "帳單", "note": "bill 用「帳」不「賬」"}, {"wrong": "用戶", "right": "使用者", "note": "user 消費端說「使用者」"}, {"wrong": "短信", "right": "簡訊", "note": "SMS 台灣說「簡訊」"}, {"wrong": "屏幕", "right": "螢幕", "note": "screen 台灣說「螢幕」"}, {"wrong": "鼠標", "right": "滑鼠", "note": "mouse 台灣說「滑鼠」"}, {"wrong": "菜單", "right": "選單", "note": "軟體介面的 menu 是「選單」；餐廳的才是菜單"}, {"wrong": "程序", "right": "程式", "note": "program 台灣說「程式」；「程序」指行政流程"}, {"wrong": "激活", "right": "啟用", "note": "activate 台灣說「啟用／啟動」"}, {"wrong": "質量", "right": "品質", "note": "quality 台灣說「品質」"}, {"wrong": "土豆", "right": "馬鈴薯", "note": "potato 是「馬鈴薯」；台語的土豆指花生"}, {"wrong": "盒飯", "right": "便當", "note": "boxed meal 台灣叫便當"}, {"wrong": "地鐵", "right": "捷運", "note": "台北、高雄的系統叫捷運"}, {"wrong": "小區", "right": "社區", "note": "residential community 台灣說「社區」"}, {"wrong": "空調", "right": "冷氣", "note": "日常說「冷氣」；「空調」偏工程用語"}, {"wrong": "酸奶", "right": "優酪乳", "note": "yogurt drink 台灣叫優酪乳"}, {"wrong": "水平", "right": "水準", "note": "指程度時用「水準」，如服務水準"}, {"wrong": "包郵", "right": "免運", "note": "free shipping 台灣說「免運」"}, {"wrong": "爆款", "right": "熱銷商品", "note": "台灣說「熱銷／人氣商品」"}, {"wrong": "大促", "right": "促銷", "note": "台灣說「促銷／優惠活動」"}, {"wrong": "手信", "right": "伴手禮", "note": "souvenir 台灣說「伴手禮」"}, {"wrong": "菠蘿", "right": "鳳梨", "note": "pineapple 台灣說「鳳梨」；「菠蘿」為中國大陸用語（出處：教育部重編國語辭典「鳳梨」；2026-12-02 品管核對後補入）"}];
 var S1_WORDS = {"賬戶": 1, "賬單": 1, "激活碼": 1}; // aligned with the API check.js S1 rule (finance / account terms)
 
@@ -435,25 +447,59 @@ function correctedFilename(parsed){
 }
 var FORMAT_LABELS = { csv: "CSV", tsv: "TSV", json: "JSON", keyvalue: "key=value", xml: "Android strings.xml", plain: "plain lines" };
 
-var lastParsed = null;   // most recent parse (shared by unlock and download)
+var lastParsed = null;   // most recent parse (shared by rendering and download)
 var lastCheckText = "";  // most recent joined check text
 
-// ---- Report rendering (shared by API and local fallback; email gate as on the checker page) ----
-function renderReport(r, mode, full){
+// ---- Report rendering: full basic result, always. Every finding the
+// response carries is shown; corrected table and downloads included.
+function shareText(score){
+  return "My game UI string table scored " + score + "/100 on the free LocRank Taiwan Traditional Chinese checker. No login, no email. Try it: https://locrank.com/game-ui-checker/";
+}
+function shareRowHtml(score){
+  var text = encodeURIComponent(shareText(score));
+  var url = encodeURIComponent("https://locrank.com/game-ui-checker/");
+  return '<p style="margin-top:14px;"><strong>Share your score</strong> (score text only, your strings are never shared):</p>'
+    + '<div class="share-row">'
+    + '<button type="button" id="shareCopy">Copy link</button>'
+    + '<a href="https://x.com/intent/tweet?text=' + text + '" target="_blank" rel="noopener" data-share="x">Share on X</a>'
+    + '<a href="https://www.threads.net/intent/post?text=' + text + '" target="_blank" rel="noopener" data-share="threads">Share on Threads</a>'
+    + '<a href="https://social-plugins.line.me/lineit/share?url=' + url + '&text=' + text + '" target="_blank" rel="noopener" data-share="line">Share on LINE</a>'
+    + '<a href="https://wa.me/?text=' + text + '" target="_blank" rel="noopener" data-share="whatsapp">Share on WhatsApp</a>'
+    + '</div><p class="fine" id="shareMsg" aria-live="polite"></p>';
+}
+function bindShare(score){
+  var copyBtn = document.getElementById("shareCopy");
+  if (copyBtn) copyBtn.addEventListener("click", function(){
+    var msg = document.getElementById("shareMsg");
+    function done(){ if (msg) msg.textContent = "Link and score text copied."; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(shareText(score)).then(done, function(){ if (msg) msg.textContent = shareText(score); });
+    } else if (msg) { msg.textContent = shareText(score); }
+    if (typeof gtag === "function") gtag("event", "share_click", { source: "game-ui-checker", method: "copy" });
+  });
+  var links = document.querySelectorAll("[data-share]");
+  for (var i = 0; i < links.length; i++){
+    (function(a){
+      a.addEventListener("click", function(){
+        if (typeof gtag === "function") gtag("event", "share_click", { source: "game-ui-checker", method: a.getAttribute("data-share") });
+      });
+    })(links[i]);
+  }
+}
+
+function renderReport(r, mode){
   var report = document.getElementById("report");
   var counts = r.severity_counts || {S1: 0, S2: 0, S3: 0};
   var risk = riskOf(counts, r.char_count || 0);
-  var officialAll = (r.hits || []).filter(function(h){ return h.provenance_grade !== "pending"; });
-  var official = full ? officialAll : officialAll.slice().sort(function(a,b){ return (a.category==="字形"?1:0)-(b.category==="字形"?1:0); }).slice(0, TEASER_LIMIT);
+  var official = (r.hits || []).filter(function(h){ return h.provenance_grade !== "pending"; });
   var pending = (r.hits || []).filter(function(h){ return h.provenance_grade === "pending"; });
   var summary = r.summary || { total: (counts.S1 || 0) + (counts.S2 || 0) + (counts.S3 || 0), severity_counts: counts, category_counts: null, worst_category: null, score: Math.max(0, 100 - 10 * (counts.S1 || 0) - 4 * (counts.S2 || 0) - 1 * (counts.S3 || 0)) };
-  var locked = Math.max(0, (summary.total || 0) - official.length);
   var modeBadge = mode === "api"
     ? '<span class="mode-badge">Cloud API · termbase ' + esc(r.termbase_version || "") + '</span>'
     : '<span class="mode-badge">Local fallback · browser word list, ' + DICT.length + ' pairs</span>';
-  var html = full ? '<h2>Full verification report</h2>' : '<h2>Verification report (free preview)</h2>';
+  var html = '<h2>Your full basic result (free)</h2>';
   html += '<p class="meta">Checked ' + (lastParsed ? lastParsed.entries.length : 0) + ' strings (' + (lastParsed ? FORMAT_LABELS[lastParsed.format] : "") + ') · ' + (r.char_count || 0) + ' characters of string values'
-    + (r.truncated ? ' (free checks cover the first ' + FREE_MAX_CHARS + ' characters, so later strings in this table were not checked)' : '') + modeBadge + '</p>';
+    + (r.truncated ? ' (each free check covers the first ' + FREE_MAX_CHARS + ' characters, so later strings in this table were not checked)' : '') + modeBadge + '</p>';
   html += '<p class="score-line">Health score <span class="score-n">' + summary.score + '</span> / 100 · ' + summary.total + ' findings in total</p>';
   html += '<div><span class="risk ' + risk.cls + '">Risk level: ' + risk.level + '</span></div>';
   html += '<p>Recommendation: ' + risk.advice + '</p>';
@@ -473,38 +519,33 @@ function renderReport(r, mode, full){
     return '<div class="hit"><span class="sev sev-' + esc(h.severity || "S2") + '">' + esc(h.severity || "S2") + '</span><span class="w">' + esc(h.found) + '</span> → <span class="r">' + esc(h.suggest) + '</span>' + ref + (h.note ? '<br/><span class="note">' + esc(h.note) + '</span>' : '') + '</div>';
   }
   if (official.length){
-    html += '<p style="margin-top:12px;"><strong>Findings (' + (full ? 'all ' + official.length : 'first ' + official.length + ' preview') + ')</strong></p>';
+    html += '<p style="margin-top:12px;"><strong>All findings (' + official.length + ')</strong></p>';
     html += official.map(hitHtml).join("");
   } else if (!pending.length && summary.total === 0){
     html += '<p>No known issues found in these strings. Nice work.</p>';
   }
-  if (!full && locked > 0){
-    html += '<div class="locked-box" id="emailGate">'
-      + '<p><strong>' + locked + ' more findings are not shown</strong> (including vocabulary level wording pairs, not just character conversion). Every finding with its string key, plus the corrected string table with a download, unlocks free with an email.</p>'
-      + '<input type="email" id="gateEmail" placeholder="you@example.com" autocomplete="email" />'
-      + '<label><input type="checkbox" id="gateConsent" /> I agree to receive the full report and follow-up information. I can unsubscribe at any time. My string values are not stored.</label>'
-      + '<button class="primary" id="gateBtn" type="button">Unlock the full report with email</button>'
-      + '<p class="fine" id="gateMsg" aria-live="polite"></p>'
-      + '<p style="margin-top:10px;">Want a human review? <a href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'verify_click\',{source:\'gameui-gate\'})">Verify report Tier 1 · US$149 →</a> (eight-section report, risk level, Pass/Fail call)</p>'
-      + '</div>';
+  // Defensive honesty: if the server response carried fewer findings than
+  // the total (for example before the full-result Worker deploy), say so.
+  // Nothing is locked behind an email either way.
+  var shownCount = official.length + pending.length;
+  if ((summary.total || 0) > shownCount){
+    html += '<p class="fine">Note: the server returned ' + shownCount + ' of ' + summary.total + ' findings in this response, and every returned finding is shown above. No email is needed. If this persists, the full-result server update may not be live yet; re-checking later or splitting the table will show the rest.</p>';
   }
-  if (full && pending.length){
+  if (pending.length){
     html += '<p style="margin-top:10px;"><strong>Pending notes</strong> (source check not finished yet, not counted in the risk level):</p>' + pending.map(hitHtml).join("");
   }
-  if (full && lastParsed){
+  if (lastParsed){
     var correctedTable = buildCorrectedTable(lastParsed, r.hits);
     html += '<p style="margin-top:12px;"><strong>Corrected string table</strong> (all confirmed fixes above applied; keys, order, placeholders, and format preserved as far as feasible; comments and original spacing are not preserved; terms the termbase does not cover yet may still be in the original wording, so give it a human pass before you commit):</p><div class="corrected">' + esc(correctedTable) + '</div>';
     html += '<p style="margin-top:12px;"><button class="primary" id="dlTableBtn" type="button">Download corrected string table</button>'
       + (r.report_md ? ' <button class="ghost" id="dlReportBtn" type="button">Download full report (.md)</button>' : '') + '</p>';
   }
-  if (full){
-    html += '<p style="margin-top:12px;">Want a human review? <a href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" style="color:#2DD4BF;font-weight:700;" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'verify_click\',{source:\'gameui-full\'})">Verify report Tier 1 · US$149 →</a> (eight-section report, risk level, Pass/Fail call)</p>';
-  }
+  html += shareRowHtml(summary.score);
+  html += '<p style="margin-top:12px;">Want a human review on top of this free result? <a href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" style="color:#2DD4BF;font-weight:700;" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'verify_click\',{source:\'gameui-result\'})">Verify report Tier 1 · US$149 →</a> (eight-section report, risk level, Pass/Fail call). Batch, API, enterprise, and custom work: <a href="/gatekeeping/" style="color:#2DD4BF;font-weight:700;">gatekeeping plan</a> or <a href="/trial/" style="color:#2DD4BF;font-weight:700;">paid trial</a>.</p>';
   html += '<p class="fine">Limits: this report does not verify facts and does not claim whether text was written by AI or by a person. Findings follow the termbase version shown above.</p>';
   report.innerHTML = html;
   report.style.display = "block";
-  var gateBtn = document.getElementById("gateBtn");
-  if (gateBtn) gateBtn.addEventListener("click", unlockEmail);
+  bindShare(summary.score);
   var dlTableBtn = document.getElementById("dlTableBtn");
   if (dlTableBtn) dlTableBtn.addEventListener("click", function(){
     var blob = new Blob([buildCorrectedTable(lastParsed, r.hits)], { type: "text/plain;charset=utf-8" });
@@ -522,7 +563,8 @@ function renderReport(r, mode, full){
     a.download = "locrank-game-ui-verification-report.md";
     document.body.appendChild(a); a.click(); a.remove();
   });
-  document.getElementById("reportGate").style.display = "block";
+  var sub = document.getElementById("subscribeBox");
+  if (sub) sub.style.display = "block";
   // On mobile the report sits below the fold: without auto-scroll, users think the button did nothing (2026-12-12 report)
   try { report.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { report.scrollIntoView(); }
 }
@@ -534,54 +576,59 @@ function fetchWithTimeout(url, opts, ms){
   return fetch(url, opts).then(function(r){ clearTimeout(t); return r; }, function(e){ clearTimeout(t); throw e; });
 }
 
-// === Free quota: 3 checks per device (counted separately from the checker
-// and SRT pages); every report produced counts, cloud or local.
-var FREE_CHECK_LIMIT = 3;
-var FREE_CHECK_KEY = "lrk_gameui_checks_v1";
-function freeUsed(){ try { return parseInt(localStorage.getItem(FREE_CHECK_KEY) || "0", 10) || 0; } catch (e) { return 0; } }
+// === Free quota: 20 checks per day per device, soft limit via a
+// localStorage date key (separate from the checker and SRT pages). Every
+// report produced counts, cloud or local. Resets on the next local day.
+var FREE_CHECK_LIMIT = 20;
+function quotaKey(){
+  var d = new Date();
+  var m = ("0" + (d.getMonth() + 1)).slice(-2), day = ("0" + d.getDate()).slice(-2);
+  return "lrk_gameui_checks_" + d.getFullYear() + "-" + m + "-" + day;
+}
+function freeUsed(){ try { return parseInt(localStorage.getItem(quotaKey()) || "0", 10) || 0; } catch (e) { return 0; } }
 function freeLeft(){ return Math.max(0, FREE_CHECK_LIMIT - freeUsed()); }
 function refreshQuota(){
   var note = document.getElementById("freeQuotaNote");
   var left = freeLeft();
   if (note) note.textContent = left > 0
-    ? "Free version: 3 checks per device, " + left + " left."
-    : "Free checks used up (3 per device).";
+    ? "Free basic check: 20 checks per day on this device, " + left + " left today. No login or email needed."
+    : "Daily free limit reached (20 checks per day on this device). It resets tomorrow.";
   var btn = document.getElementById("checkBtn");
   var gate = document.getElementById("quotaGate");
   if (left <= 0) {
-    btn.disabled = true; btn.textContent = "Free checks used up";
+    btn.disabled = true; btn.textContent = "Daily free limit reached";
     if (gate) gate.style.display = "block";
+  } else {
+    btn.disabled = false; btn.textContent = "Check my string table";
+    if (gate) gate.style.display = "none";
   }
 }
 
-// Email gate state: shared lrk_email_v1 with the checker and SRT pages, so a
-// device that already left an email unlocks automatically.
-var EMAIL_KEY = "lrk_email_v1";
-function storedEmail(){ try { return localStorage.getItem(EMAIL_KEY) || ""; } catch (e) { return ""; } }
-
-function unlockEmail(){
-  var emailEl = document.getElementById("gateEmail");
-  var consentEl = document.getElementById("gateConsent");
-  var msg = document.getElementById("gateMsg");
-  var btn = document.getElementById("gateBtn");
+// === Voluntary email subscription, shown after results. Optional, never
+// blocks the result. Posts to /v1/lead with source voluntary-subscribe-gameui.
+function subscribe(){
+  var emailEl = document.getElementById("subEmail");
+  var consentEl = document.getElementById("subConsent");
+  var msg = document.getElementById("subMsg");
+  var btn = document.getElementById("subBtn");
   var email = (emailEl.value || "").trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ msg.textContent = "Please enter a valid email."; return; }
-  if (!consentEl.checked){ msg.textContent = "Please tick the consent box first."; return; }
-  btn.disabled = true; btn.textContent = "Unlocking…";
-  fetchWithTimeout(API_BASE + "/v1/check-full", {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ msg.textContent = "Please enter a valid email, or simply skip this optional step. Your result stays free either way."; return; }
+  if (!consentEl.checked){ msg.textContent = "Please tick the consent box if you want the updates, or skip this optional step."; return; }
+  btn.disabled = true; btn.textContent = "Subscribing…";
+  fetchWithTimeout(API_BASE + "/v1/lead", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ text: lastCheckText, email: email, consent: true, client: "web-gameui-unlock" })
+    body: JSON.stringify({ email: email, source: "voluntary-subscribe-gameui", consent: true, client: "web-gameui" })
   }, 12000).then(function(resp){
     if (!resp.ok) throw new Error("api_" + resp.status);
-    return resp.json();
-  }).then(function(data){
-    try { localStorage.setItem(EMAIL_KEY, email); } catch (e) {}
-    if (typeof gtag === "function") gtag("event", "gameui_email_unlock", { source: "gameui-gate" });
-    renderReport(data, "api", true);
+    return resp.json().catch(function(){ return {}; });
+  }).then(function(){
+    btn.textContent = "Subscribed";
+    msg.textContent = "Thanks. You are subscribed. Unsubscribe at any time.";
+    if (typeof gtag === "function") gtag("event", "subscribe_submit", { source: "voluntary-subscribe-gameui" });
   }).catch(function(){
-    btn.disabled = false; btn.textContent = "Unlock the full report with email";
-    msg.textContent = "Connection failed. The full report is not unlocked yet. Please try again.";
+    btn.disabled = false; btn.textContent = "Subscribe (optional)";
+    msg.textContent = "Subscription did not go through just now. Your result above is unaffected. Please try again later if you still want the updates.";
   });
 }
 
@@ -590,13 +637,13 @@ function run(){
   var report = document.getElementById("report");
   if (!raw.trim()){
     report.style.display = "block";
-    report.innerHTML = '<p>Paste a string table first (CSV, JSON, or key=value).</p>';
+    report.innerHTML = '<p>Paste a string table first (CSV, JSON, or key=value), or try the sample table.</p>';
     return;
   }
   if (freeLeft() <= 0){
     document.getElementById("quotaGate").style.display = "block";
     report.style.display = "block";
-    report.innerHTML = '<p>Free checks used up (3 per device). The Verify report and the paid trial below can cover the full table, or use the general text checker for store copy.</p>';
+    report.innerHTML = '<p>Daily free limit reached (20 checks per day on this device). It resets tomorrow. The paid options below can cover the full table now, or use the general text checker for store copy.</p>';
     return;
   }
   lastParsed = parseStringTable(raw);
@@ -608,42 +655,30 @@ function run(){
   lastCheckText = joinEntries(lastParsed.entries);
   var btn = document.getElementById("checkBtn");
   btn.disabled = true; btn.textContent = "Checking…";
-  var em = storedEmail();
-  var firstCall = em
-    ? fetchWithTimeout(API_BASE + "/v1/check-full", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ text: lastCheckText, email: em, consent: true, client: "web-gameui-unlock-auto" })
-      }, 12000).then(function(resp){
-        if (!resp.ok) throw new Error("api_" + resp.status);
-        return resp.json();
-      }).then(function(data){ renderReport(data, "api", true); })
-    : Promise.reject(new Error("no_email"));
-  firstCall.catch(function(){
-    return fetchWithTimeout(API_BASE + "/v1/check", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ text: lastCheckText, client: "web-gameui" })
-    }, 12000).then(function(resp){
-      if (!resp.ok) throw new Error("api_" + resp.status);
-      return resp.json();
-    }).then(function(data){
-      renderReport(data, "api", (data.summary && data.summary.total <= TEASER_LIMIT));
-    }).catch(function(){
-      // Graceful fallback: if the API is unreachable, check locally and say so.
-      var local = localCheck(lastCheckText);
-      renderReport(local, "local", (local.summary && local.summary.total <= TEASER_LIMIT));
-    });
+  fetchWithTimeout(API_BASE + "/v1/check", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ text: lastCheckText, client: "web-gameui" })
+  }, 12000).then(function(resp){
+    if (!resp.ok) throw new Error("api_" + resp.status);
+    return resp.json();
+  }).then(function(data){
+    renderReport(data, "api");
+  }).catch(function(){
+    // Graceful fallback: if the API is unreachable, check locally and say so.
+    // The local result is also full and free, with no email step.
+    renderReport(localCheck(lastCheckText), "local");
   }).then(function(){
-    try { localStorage.setItem(FREE_CHECK_KEY, String(freeUsed() + 1)); } catch (e) {}
+    try { localStorage.setItem(quotaKey(), String(freeUsed() + 1)); } catch (e) {}
     refreshQuota();
-    btn.disabled = freeLeft() <= 0; btn.textContent = freeLeft() <= 0 ? "Free checks used up" : "Check my string table";
   });
 }
 
 if (typeof document !== "undefined" && document.getElementById && document.getElementById("checkBtn")){
   refreshQuota();
   document.getElementById("checkBtn").addEventListener("click", run);
+  var subBtn = document.getElementById("subBtn");
+  if (subBtn) subBtn.addEventListener("click", subscribe);
   document.getElementById("sampleBtn").addEventListener("click", function(){
     document.getElementById("input").value =
       "key,en,zh-TW\n" +

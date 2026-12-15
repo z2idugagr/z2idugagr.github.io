@@ -5,7 +5,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SRT 字幕用詞檢查｜免費標出大陸用詞與簡體殘留｜Hank Chen 翻譯</title>
-<meta name="description" content="免註冊、免費檢查 3 次：貼上 SRT 字幕內容，健康分數與問題總數免費看，逐條標出大陸用詞在哪一條字幕；完整明細與修正後 SRT 檔留 email 立即解鎖。" />
+<meta name="description" content="不用登入、不用留 email：貼上 SRT 字幕內容，健康分數、全部逐項明細與修正後 SRT 檔全部免費，逐條標出大陸用詞在哪一條字幕。每台裝置每天免費檢查 20 次。" />
 <script type="text/javascript">
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zju3bk7mj0");
 </script>
@@ -62,15 +62,13 @@
   .score-line .score-n { color: #2DD4BF; font-size: 30px; font-weight: 900; }
   .summary-box { background: #10201E; border: 1px solid #1F403A; border-radius: 10px; padding: 12px 16px; margin-top: 12px; line-height: 1.9; }
   .summary-box .sb-t { font-weight: 900; color: #E7EEF5; }
-  .locked-box { border: 1px dashed #2DD4BF; border-radius: 8px; padding: 12px 16px; margin-top: 12px; line-height: 1.8; color: #B9CADA; }
-  .locked-box a { color: #2DD4BF; font-weight: 700; }
-  /* 信箱門（2026-12-12 創辦人令）：分數免費看、完整報告換信箱 */
-  #emailGate input[type="email"] { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid #1F403A; background: #132E2A; color: #E7EEF5; font-size: 16px; font-family: inherit; margin: 10px 0 8px; }
-  #emailGate label { display: block; font-size: 14px; line-height: 1.6; margin-bottom: 10px; }
-  #emailGate button { width: 100%; }
+  .share-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .share-row button, .share-row a { cursor: pointer; border: 1px solid #1F403A; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 700; font-family: inherit; background: transparent; color: #B9CADA; text-decoration: none; }
+  .sub-box input[type="email"] { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid #1F403A; background: #10201E; color: #E7EEF5; font-size: 16px; font-family: inherit; margin: 10px 0 8px; }
+  .sub-box label { display: block; font-size: 14px; line-height: 1.6; margin-bottom: 10px; color: #B9CADA; }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SRT 字幕用詞檢查 — 台灣用詞檢查","url":"https://locrank.com/srt-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"zh-Hant-TW","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Hank Chen","url":"https://locrank.com/"}},{"@type":"Organization","name":"Hank Chen 翻譯","url":"https://locrank.com/","sameAs":["https://www.instagram.com/a2idugagr/","https://www.tiktok.com/@oni.exe7","https://www.youtube.com/@HankChenTW-k8l","https://www.fiverr.com/chenhank372","https://www.linkedin.com/in/hank-chen-063307382","https://bsky.app/profile/hankchentw.bsky.social"],"areaServed":"TW","knowsLanguage":["zh-Hant-TW","en"]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SRT 字幕用詞檢查 ： 台灣用詞檢查","url":"https://locrank.com/srt-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"zh-Hant-TW","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Hank Chen","url":"https://locrank.com/"}},{"@type":"Organization","name":"Hank Chen 翻譯","url":"https://locrank.com/","sameAs":["https://www.instagram.com/a2idugagr/","https://www.tiktok.com/@oni.exe7","https://www.youtube.com/@HankChenTW-k8l","https://www.fiverr.com/chenhank372","https://www.linkedin.com/in/hank-chen-063307382","https://bsky.app/profile/hankchentw.bsky.social"],"areaServed":"TW","knowsLanguage":["zh-Hant-TW","en"]}]}
 </script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KXDGRZBR4K"></script>
@@ -80,37 +78,50 @@
   gtag('js', new Date());
   gtag('config', 'G-KXDGRZBR4K');
 </script>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" /><meta property="og:title" content="SRT 字幕用詞檢查｜免註冊免費檢查 3 次" /><meta property="og:description" content="貼上 SRT 字幕，逐條標出大陸用詞與簡體殘留（軟件→軟體、視頻→影片），完整明細與修正後 SRT 檔留 email 解鎖。免註冊，每台裝置免費 3 次。" /><meta property="og:type" content="website" /><meta property="og:url" content="https://locrank.com/srt-checker/" /><meta property="og:image" content="https://locrank.com/assets/og-checker.png" /></head>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" /><meta property="og:title" content="SRT 字幕用詞檢查｜免費完整檢查，每天 20 次" /><meta property="og:description" content="貼上 SRT 字幕，逐條標出大陸用詞與簡體殘留（軟件→軟體、視頻→影片），全部明細與修正後 SRT 檔免費下載。不用登入、不用留 email，每台裝置每天免費 20 次。" /><meta property="og:type" content="website" /><meta property="og:url" content="https://locrank.com/srt-checker/" /><meta property="og:image" content="https://locrank.com/assets/og-checker.png" /></head>
 <body>
 <div class="wrap">
   <a class="back" href="/">← 回首頁</a>
   <h1>SRT 字幕<span class="accent">用詞檢查</span></h1>
-  <p class="lead">把 SRT 字幕內容整段貼進來，上架前先掃一遍：健康分數與問題總數免費看，每一項問題標明出現在第幾條字幕、哪個時間點；完整逐項明細與修正後的 SRT 檔，留 email 立即解鎖。短劇出海、YouTube 字幕、課程影片的繁中字幕都適用；沒有時間軸的純字幕文字也能貼。免費版單次檢查字幕文字前 2,000 字，整集、整季字幕請走下方真人把關。</p>
+  <p class="lead">把 SRT 字幕內容整段貼進來，上架前先掃一遍：健康分數、問題總數、全部逐項明細與修正後的 SRT 檔全部免費，不用登入、不用留 email；每一項問題標明出現在第幾條字幕、哪個時間點。短劇出海、YouTube 字幕、課程影片的繁中字幕都適用；沒有時間軸的純字幕文字也能貼。免費版單次檢查字幕文字前 2,000 字，整集、整季字幕請走下方真人把關。</p>
+
+  <div class="cta-box" style="margin:0 0 16px;text-align:left;">
+    <strong>第一次來，手邊沒字幕檔？</strong>先按下方「放一段範例 SRT 試試」，一鍵看完整檢查結果長什麼樣。範例檢查計入每台裝置每天 20 次免費次數中的 1 次。
+  </div>
 
   <textarea id="input" placeholder="把 SRT 內容貼在這裡，例如：&#10;1&#10;00:00:01,000 --> 00:00:03,500&#10;這款軟件的視頻質量很好"></textarea>
   <div class="row">
     <button class="primary" id="checkBtn">開始檢查</button>
     <button class="ghost" id="sampleBtn">放一段範例 SRT 試試</button>
   </div>
-  <p class="fine" id="freeQuotaNote">公開免費版：每台裝置免費檢查 3 次。</p>
+  <p class="fine" id="freeQuotaNote">公開免費版：不用登入、不用留 email，每台裝置每天免費檢查 20 次。</p>
 
   <div class="report" id="report" aria-live="polite"></div>
 
   <section class="upgrade-box" id="quotaGate" style="display:none" aria-live="polite">
-    <h2>免費檢查次數已用完（每台裝置 3 次）</h2>
-    <p>整集、整季字幕要一次顧好，兩條路：</p>
-    <p style="margin-top:10px"><a class="gate-btn" href="/ai-content-pipeline/">AI Content Pipeline 試點 US$1,500 →</a></p>
-    <p class="fine">一條產線、兩週、24 個雙語成品檔案，全檔真人品管。先洽談、後付款。</p>
-    <p style="margin-top:10px"><a class="gate-btn" href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','verify_click',{source:'srt-quota'})">Verify 驗證報告 Tier 1 · US$149 →</a></p>
-    <p class="fine">八節驗證報告＋風險等級＋Pass／Fail 判定，針對你剛檢查的這類字幕內容。</p>
-    <p style="margin-top:10px">或改走 <a href="/checker/" style="color:#2DD4BF;font-weight:700;">一般文字用詞檢查</a>（貼文案、商品頁、App 字串都可以）。</p>
+    <h2>今天的 20 次雲端檢查已用完，明天自動重置</h2>
+    <p>不用等明天：現在按「開始檢查」仍可繼續，改用瀏覽器本地詞表，完整結果與修正版 SRT 下載照常免費。</p>
+    <p style="margin-top:10px">整集、整季字幕要真人把關：<a class="gate-btn" href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','verify_click',{source:'srt-quota'})">Verify 專業驗證報告 · US$149 →</a></p>
+    <p class="fine">批量檢查、API、企業方案、商用授權與客製需求：<a href="/gatekeeping/" style="color:#2DD4BF;font-weight:700;">企業與授權洽談入口</a>；先小規模試做：<a href="/trial/" style="color:#2DD4BF;font-weight:700;">付費試剪／試譯 US$30</a>。</p>
   </section>
 
-  <section class="report-gate" id="reportGate" aria-live="polite">
-    <h2>完整報告用 email 解鎖，資產一併領取</h2>
-    <p>健康分數、問題總數與前 2 項明細免費看；留 email 立即解鎖完整逐項明細、修正後字幕與可下載的修正版 SRT 檔，並可領取兩份資產：42 組對照精華表（領取頁即時下載）與 152 條規則清單完整版（Email 寄送）。email 只用於寄送報告與資產，可隨時取消訂閱。</p>
-    <a class="gate-btn" href="/free/?utm_source=srt-checker&utm_medium=tool&utm_campaign=email-gate">前往留 email 領取 →</a>
-    <p class="fine">字幕量大、要真人逐條審閱？先試一支：<a href="/trial/" style="color:#2DD4BF;font-weight:700;">付費試剪／試譯 US$30</a>（2 個工作天交付）。</p>
+  <section class="report-gate sub-box" id="subscribeBox" aria-live="polite">
+    <h2>自願訂閱：每週台灣用詞小提醒</h2>
+    <p>每週一封台灣用詞小提醒，加上工具更新通知。完全自願訂閱，不影響檢查結果；不訂閱也能免費看完整結果與下載修正檔。Optional subscription. It does not affect your check results.</p>
+    <form id="subscribeForm">
+      <input type="email" id="subEmail" placeholder="you@example.com" autocomplete="email" />
+      <label><input type="checkbox" id="subConsent" /> 我同意接收每週台灣用詞小提醒與工具更新，可隨時取消訂閱。</label>
+      <button class="primary" type="submit" id="subBtn">自願訂閱</button>
+      <p class="fine" id="subMsg" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="upgrade-box" id="paidBox" aria-live="polite">
+    <h2>需要真人把關或整批處理？</h2>
+    <p>基本檢查與修正檔免費；以下為付費服務，價格與範圍先講清楚再開始：</p>
+    <p style="margin-top:10px"><a class="gate-btn" href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','verify_click',{source:'srt-paid'})">Verify 專業驗證報告 · US$149 →</a></p>
+    <p class="fine">八節驗證報告、風險等級與 Pass／Fail 判定，由真人把關。</p>
+    <p style="margin-top:10px">批量檢查、API、企業方案、商用授權與客製需求：<a href="/gatekeeping/" style="color:#2DD4BF;font-weight:700;">企業與授權洽談入口</a>；先小規模試做：<a href="/trial/" style="color:#2DD4BF;font-weight:700;">付費試剪／試譯 US$30</a>。</p>
   </section>
 
   <div class="cta-box">
@@ -119,18 +130,15 @@
     先拿免費的：<a href="/free/?utm_source=srt-checker&utm_medium=tool&utm_campaign=email-gate">《台灣用詞對照精華表》免費下載</a> ｜ 想先試一支？<a href="/trial/">付費試剪／試譯 US$30</a>（2 個工作天交付）
   </div>
 
-  <p class="fine">說明：本工具以詞彙比對找出常見用詞問題，語境判斷仍需人工確認；工具標出的是「值得檢查」的位置。字幕內的格式標籤（如 &lt;i&gt;）在檢查時會先移除，修正版 SRT 檔不保留格式標籤，時間軸與條號原樣保留。檢查優先送雲端 API 處理，字幕文字本身不留存伺服器；雲端檢查僅記錄命中詞彙與字數統計（不含原文），用於擴充詞庫。每次產出報告即計入每台裝置 3 次免費配額（雲端或本機皆計）；雲端連不上時改在你的瀏覽器本機進行，本機檢查不回流詞庫。</p>
+  <p class="fine">說明：本工具以詞彙比對找出常見用詞問題，語境判斷仍需人工確認；工具標出的是「值得檢查」的位置。字幕內的格式標籤（如 &lt;i&gt;）在檢查時會先移除，修正版 SRT 檔不保留格式標籤，時間軸與條號原樣保留。檢查優先送雲端 API 處理，字幕文字本身不留存伺服器；雲端檢查僅記錄命中詞彙與字數統計（不含原文），用於擴充詞庫。每台裝置每天免費檢查 20 次（範例檢查也計 1 次）；達額度後改用瀏覽器本地詞表繼續免費檢查，雲端檢查隔天重置。雲端連不上時同樣改在本機進行，本機檢查不回流詞庫。</p>
 </div>
 
 <script>
-// === SRT 字幕用詞檢查變體（2026-12-14 上線；名單部工單 2026-12-12）===
-// 共用檢查引擎＋信箱門（2026-12-12 創辦人令）：分數＋總數＋前 2 項免費看；
-// 完整逐項明細＋修正後字幕＋修正版 SRT 下載，留 email（附同意）經
-// /v1/check-full 解鎖。量測 client 標記：web-srt／web-srt-unlock／web-srt-unlock-auto。
+// === SRT 字幕用詞檢查變體（2026-12-14 上線；2026-12-16 創辦人令改全免費）===
+// 基本結果全免費、不用 email；自願訂閱在結果後。量測 client 標記：web-srt／web-srt-sample。
 var API_BASE = "https://locrank-checker-api.z2idugagr.workers.dev";
 var FREE_MAX_CHARS = 2000; // 與 API 免費路徑 MAX_CHARS 一致（以字幕文字字數計）
-var FREE_PREVIEW_LIMIT = 5; // API 免費形狀逐項上限；本頁預覽只顯示前 TEASER_LIMIT 項
-var TEASER_LIMIT = 2;
+// 2026-12-16 創辦人令：基本結果全免費，全部逐項明細、修正後字幕與 SRT 下載不設門檻。
 var DICT = [{"wrong": "觀看視頻", "right": "看影片", "note": "「視頻」在台灣說「影片」"}, {"wrong": "網絡行銷", "right": "網路行銷", "note": "「網絡」在台灣說「網路」"}, {"wrong": "信息通知", "right": "訊息通知", "note": "「信息」在台灣說「訊息／資訊」"}, {"wrong": "在線客服", "right": "線上客服", "note": "台灣說「線上」"}, {"wrong": "大年三十", "right": "除夕", "note": "台灣說「除夕」"}, {"wrong": "高質量", "right": "高品質", "note": "「質量」在台灣指物理的 mass，品質才用「高品質」"}, {"wrong": "性價比", "right": "CP 值", "note": "台灣行銷與口語都說 CP 值"}, {"wrong": "方便面", "right": "泡麵", "note": "instant noodles 台灣叫泡麵"}, {"wrong": "出租車", "right": "計程車", "note": "taxi 台灣叫計程車"}, {"wrong": "公交車", "right": "公車", "note": "bus 台灣叫公車"}, {"wrong": "倒計時", "right": "倒數", "note": "countdown 台灣說「倒數」"}, {"wrong": "接地氣", "right": "親民", "note": "品牌文案說「親民／貼近在地」"}, {"wrong": "軟件", "right": "軟體", "note": "software 台灣一律說「軟體」"}, {"wrong": "視頻", "right": "影片", "note": "video 台灣說「影片」"}, {"wrong": "網絡", "right": "網路", "note": "network 台灣說「網路」"}, {"wrong": "信息", "right": "訊息", "note": "message 台灣說「訊息」；正式文件用「資訊」"}, {"wrong": "搜索", "right": "搜尋", "note": "search 台灣說「搜尋」"}, {"wrong": "打印", "right": "列印", "note": "print 台灣說「列印」，機器叫印表機"}, {"wrong": "默認", "right": "預設", "note": "default 台灣說「預設」"}, {"wrong": "設置", "right": "設定", "note": "settings 台灣說「設定」"}, {"wrong": "登錄", "right": "登入", "note": "log in 台灣說「登入」"}, {"wrong": "賬戶", "right": "帳戶", "note": "account 用「帳」不「賬」"}, {"wrong": "賬單", "right": "帳單", "note": "bill 用「帳」不「賬」"}, {"wrong": "用戶", "right": "使用者", "note": "user 消費端說「使用者」"}, {"wrong": "短信", "right": "簡訊", "note": "SMS 台灣說「簡訊」"}, {"wrong": "屏幕", "right": "螢幕", "note": "screen 台灣說「螢幕」"}, {"wrong": "鼠標", "right": "滑鼠", "note": "mouse 台灣說「滑鼠」"}, {"wrong": "菜單", "right": "選單", "note": "軟體介面的 menu 是「選單」；餐廳的才是菜單"}, {"wrong": "程序", "right": "程式", "note": "program 台灣說「程式」；「程序」指行政流程"}, {"wrong": "激活", "right": "啟用", "note": "activate 台灣說「啟用／啟動」"}, {"wrong": "質量", "right": "品質", "note": "quality 台灣說「品質」"}, {"wrong": "土豆", "right": "馬鈴薯", "note": "potato 是「馬鈴薯」；台語的土豆指花生"}, {"wrong": "盒飯", "right": "便當", "note": "boxed meal 台灣叫便當"}, {"wrong": "地鐵", "right": "捷運", "note": "台北、高雄的系統叫捷運"}, {"wrong": "小區", "right": "社區", "note": "residential community 台灣說「社區」"}, {"wrong": "空調", "right": "冷氣", "note": "日常說「冷氣」；「空調」偏工程用語"}, {"wrong": "酸奶", "right": "優酪乳", "note": "yogurt drink 台灣叫優酪乳"}, {"wrong": "水平", "right": "水準", "note": "指程度時用「水準」，如服務水準"}, {"wrong": "包郵", "right": "免運", "note": "free shipping 台灣說「免運」"}, {"wrong": "爆款", "right": "熱銷商品", "note": "台灣說「熱銷／人氣商品」"}, {"wrong": "大促", "right": "促銷", "note": "台灣說「促銷／優惠活動」"}, {"wrong": "手信", "right": "伴手禮", "note": "souvenir 台灣說「伴手禮」"}, {"wrong": "菠蘿", "right": "鳳梨", "note": "pineapple 台灣說「鳳梨」；「菠蘿」為中國大陸用語（出處：教育部重編國語辭典「鳳梨」；2026-12-02 品管核對後補入）"}];
 var S1_WORDS = {"賬戶": 1, "賬單": 1, "激活碼": 1}; // 與 API check.js 的 S1 判準對齊（金融／帳號類）
 
@@ -253,23 +261,20 @@ function buildCorrectedSrt(parsed, hits){
   return out.join("\n\n") + "\n";
 }
 
-var lastParsed = null;   // 最近一次解析結果（解鎖與下載共用）
+var lastParsed = null;   // 最近一次解析結果（渲染與下載共用）
 var lastCheckText = "";  // 最近一次送檢的接合文字
 
-// ---- 報告渲染（API 與本地降級共用；信箱門同檢查器頁）----
-function renderReport(r, mode, full){
+function renderReport(r, mode){
   var report = document.getElementById("report");
   var counts = r.severity_counts || {S1: 0, S2: 0, S3: 0};
   var risk = riskOf(counts, r.char_count || 0);
-  var officialAll = (r.hits || []).filter(function(h){ return h.provenance_grade !== "pending"; });
-  var official = full ? officialAll : officialAll.slice().sort(function(a,b){ return (a.category==="字形"?1:0)-(b.category==="字形"?1:0); }).slice(0, TEASER_LIMIT);
+  var official = (r.hits || []).filter(function(h){ return h.provenance_grade !== "pending"; });
   var pending = (r.hits || []).filter(function(h){ return h.provenance_grade === "pending"; });
   var summary = r.summary || { total: (counts.S1 || 0) + (counts.S2 || 0) + (counts.S3 || 0), severity_counts: counts, category_counts: null, worst_category: null, score: Math.max(0, 100 - 10 * (counts.S1 || 0) - 4 * (counts.S2 || 0) - 1 * (counts.S3 || 0)) };
-  var locked = Math.max(0, (summary.total || 0) - official.length);
   var modeBadge = mode === "api"
     ? '<span class="mode-badge">雲端 API・詞庫 ' + esc(r.termbase_version || "") + '</span>'
-    : '<span class="mode-badge">本地降級模式・瀏覽器詞表 ' + DICT.length + ' 組</span>';
-  var html = full ? '<h2>完整驗證報告</h2>' : '<h2>驗證報告（免費預覽）</h2>';
+    : '<span class="mode-badge">本地模式・瀏覽器詞表 ' + DICT.length + ' 組</span>';
+  var html = '<h2>完整檢查結果（免費）</h2>';
   html += '<p class="meta">受驗字幕 ' + (lastParsed ? lastParsed.cues.length : 0) + ' 條・字幕文字 ' + (r.char_count || 0) + ' 字'
     + (r.truncated ? '（免費版單次上限 ' + FREE_MAX_CHARS + ' 字，本次僅檢查前 ' + FREE_MAX_CHARS + ' 字，後段字幕未檢）' : '') + modeBadge + '</p>';
   html += '<p class="score-line">健康分數 <span class="score-n">' + summary.score + '</span> / 100・問題總數 ' + summary.total + ' 項</p>';
@@ -281,7 +286,7 @@ function renderReport(r, mode, full){
     sb += '<br/>分類統計：' + cats;
     if (summary.worst_category) sb += '<br/>問題最集中類別：' + esc(summary.worst_category);
   } else {
-    sb += '<br/>分類統計：本地降級模式不提供，雲端檢查時即時顯示。';
+    sb += '<br/>分類統計：本地模式不提供，雲端檢查時即時顯示。';
   }
   sb += '</div>';
   html += sb;
@@ -291,58 +296,83 @@ function renderReport(r, mode, full){
     return '<div class="hit"><span class="sev sev-' + esc(h.severity || "S2") + '">' + esc(h.severity || "S2") + '</span><span class="w">' + esc(h.found) + '</span> → <span class="r">' + esc(h.suggest) + '</span>' + ref + (h.note ? '<br/><span class="note">' + esc(h.note) + '</span>' : '') + '</div>';
   }
   if (official.length){
-    html += '<p style="margin-top:12px;"><strong>逐項明細（' + (full ? '全部 ' + official.length + ' 項' : '前 ' + official.length + ' 項預覽') + '）</strong></p>';
+    html += '<p style="margin-top:12px;"><strong>逐項明細（全部 ' + official.length + ' 項）</strong></p>';
     html += official.map(hitHtml).join("");
   } else if (!pending.length && summary.total === 0){
     html += '<p>這段字幕未檢出已知問題，做得好！</p>';
   }
-  if (!full && locked > 0){
-    html += '<div class="locked-box" id="emailGate">'
-      + '<p><strong>還有 ' + locked + ' 項問題未顯示</strong>（含詞彙層的大陸用詞對照，不只是字形轉換）。完整逐項明細（逐條對照時間軸）＋修正後字幕＋可下載的修正版 SRT 檔，留 email 立即解鎖（免費）。</p>'
-      + '<input type="email" id="gateEmail" placeholder="you@example.com" autocomplete="email" />'
-      + '<label><input type="checkbox" id="gateConsent" /> 我同意接收完整報告與後續資訊，可隨時取消訂閱。字幕文字本身不儲存。</label>'
-      + '<button class="primary" id="gateBtn" type="button">留 email 解鎖完整報告</button>'
-      + '<p class="fine" id="gateMsg" aria-live="polite"></p>'
-      + '<p style="margin-top:10px;">需要真人把關？<a href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'verify_click\',{source:\'srt-gate\'})">Verify 驗證報告 Tier 1 · US$149 →</a>（八節報告＋風險等級＋Pass／Fail 判定）</p>'
-      + '</div>';
-  }
-  if (full && pending.length){
+  if (pending.length){
     html += '<p style="margin-top:10px;"><strong>待核提示</strong>（尚未完成出處核對，不計入風險級）：</p>' + pending.map(hitHtml).join("");
   }
-  if (full && lastParsed){
-    var correctedSrt = buildCorrectedSrt(lastParsed, r.hits);
+  var correctedSrt = "";
+  if (lastParsed){
+    correctedSrt = buildCorrectedSrt(lastParsed, r.hits);
     html += '<p style="margin-top:12px;"><strong>修正後字幕</strong>（已套用上方全部已確認修正，條號與時間軸原樣保留；詞庫未收錄或待核的詞彙可能仍保留原文，上架前請再人工掃一遍）：</p><div class="corrected">' + esc(correctedSrt) + '</div>';
-    html += '<p style="margin-top:12px;"><button class="primary" id="dlSrtBtn" type="button">下載修正版 SRT 檔</button>'
-      + (r.report_md ? ' <button class="ghost" id="dlReportBtn" type="button">下載完整報告（.md）</button>' : '') + '</p>';
+    html += '<p style="margin-top:12px;"><button class="primary" id="dlSrtBtn" type="button">下載修正版 SRT 檔</button> <button class="ghost" id="dlReportBtn" type="button">下載基本報告（.md）</button></p>';
   }
-  if (full){
-    html += '<p style="margin-top:12px;">需要真人把關？<a href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" style="color:#2DD4BF;font-weight:700;" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'verify_click\',{source:\'srt-full\'})">Verify 驗證報告 Tier 1 · US$149 →</a>（八節報告＋風險等級＋Pass／Fail 判定）</p>';
-  }
+  html += '<p style="margin-top:16px;"><strong>分享你的分數</strong>（只分享分數與連結，不含你貼的文字）</p><div class="share-row" id="shareRow">'
+    + '<button type="button" data-share="copy">複製連結</button>'
+    + '<a href="#" target="_blank" rel="noopener" data-share="x">分享到 X</a>'
+    + '<a href="#" target="_blank" rel="noopener" data-share="threads">分享到 Threads</a>'
+    + '<a href="#" target="_blank" rel="noopener" data-share="line">分享到 LINE</a>'
+    + '<a href="#" target="_blank" rel="noopener" data-share="whatsapp">分享到 WhatsApp</a></div>'
+    + '<p class="fine" id="shareMsg" aria-live="polite"></p>';
   html += '<p class="fine">限制聲明：本報告不驗證事實真偽、不斷言文本由 AI 或人工產生；判讀以報告所載詞庫版號為基準。</p>';
   report.innerHTML = html;
   report.style.display = "block";
-  var gateBtn = document.getElementById("gateBtn");
-  if (gateBtn) gateBtn.addEventListener("click", unlockEmail);
   var dlSrtBtn = document.getElementById("dlSrtBtn");
   if (dlSrtBtn) dlSrtBtn.addEventListener("click", function(){
-    var blob = new Blob([buildCorrectedSrt(lastParsed, r.hits)], { type: "text/plain;charset=utf-8" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = lastParsed.hasTime ? "corrected-subtitles.srt" : "corrected-subtitles.txt";
-    document.body.appendChild(a); a.click(); a.remove();
+    downloadText(lastParsed.hasTime ? "corrected-subtitles.srt" : "corrected-subtitles.txt", correctedSrt);
     if (typeof gtag === "function") gtag("event", "srt_corrected_download", { source: "srt-checker" });
   });
   var dlBtn = document.getElementById("dlReportBtn");
   if (dlBtn) dlBtn.addEventListener("click", function(){
-    var blob = new Blob([r.report_md], { type: "text/markdown;charset=utf-8" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "locrank-srt-verification-report.md";
-    document.body.appendChild(a); a.click(); a.remove();
+    var md = r.report_md || basicReportMd({ hits: r.hits, corrected_text: correctedSrt }, summary, "SRT 字幕用詞檢查基本報告");
+    downloadText("locrank-srt-checker-report.md", md, "text/markdown;charset=utf-8");
   });
-  document.getElementById("reportGate").style.display = "block";
-  // 手機上報告在摺線下：不自動捲動，使用者會以為按了沒反應（2026-12-12 客戶回報）
+  wireShare(summary.score, summary.total, "https://locrank.com/srt-checker/", "srt-checker");
+  document.getElementById("subscribeBox").style.display = "block";
+  document.getElementById("paidBox").style.display = "block";
   try { report.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { report.scrollIntoView(); }
+}
+
+// 分享：只帶分數、問題總數與頁面連結，絕不帶使用者貼上的文字。
+function wireShare(score, total, pageUrl, sourceTag){
+  var text = "我的台灣用詞檢查健康分數是 " + score + "/100，發現 " + total + " 項問題。你也來免費檢查，不用登入、不用留 email：";
+  var enc = encodeURIComponent(text + " " + pageUrl);
+  var urls = {
+    x: "https://twitter.com/intent/tweet?text=" + enc,
+    threads: "https://www.threads.net/intent/post?text=" + enc,
+    line: "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(pageUrl) + "&text=" + encodeURIComponent(text),
+    whatsapp: "https://wa.me/?text=" + enc
+  };
+  document.querySelectorAll("#shareRow [data-share]").forEach(function(el){
+    var m = el.getAttribute("data-share");
+    if (urls[m]) el.setAttribute("href", urls[m]);
+    el.addEventListener("click", function(ev){
+      if (typeof gtag === "function") gtag("event", "share_click", { method: m, source: sourceTag });
+      if (m === "copy"){
+        ev.preventDefault();
+        var msg = document.getElementById("shareMsg");
+        var done = function(){ if (msg) msg.textContent = "連結已複製。"; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pageUrl).then(done, function(){ if (msg) msg.textContent = pageUrl; });
+        else if (msg) msg.textContent = pageUrl;
+      }
+    });
+  });
+}
+function basicReportMd(r, summary, title){
+  if (r.report_md) return r.report_md;
+  var lines = ["# " + title, "", "健康分數：" + summary.score + " / 100", "問題總數：" + summary.total + " 項", "", "## 逐項明細", ""];
+  (r.hits || []).forEach(function(h, i){ lines.push((i + 1) + ". " + h.found + " -> " + h.suggest + (h.note ? "（" + h.note + "）" : "")); });
+  if (r.corrected_text) lines.push("", "## 修正後全文", "", r.corrected_text);
+  return lines.join("\n") + "\n";
+}
+function downloadText(filename, content, type){
+  var blob = new Blob([content], { type: type || "text/plain;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
 }
 
 function fetchWithTimeout(url, opts, ms){
@@ -352,57 +382,29 @@ function fetchWithTimeout(url, opts, ms){
   return fetch(url, opts).then(function(r){ clearTimeout(t); return r; }, function(e){ clearTimeout(t); throw e; });
 }
 
-// === 免費配額：每台裝置 3 次（與檢查器頁分開計）；每次產出報告即計次 ===
-var FREE_CHECK_LIMIT = 3;
-var FREE_CHECK_KEY = "lrk_srt_checks_v1";
-function freeUsed(){ try { return parseInt(localStorage.getItem(FREE_CHECK_KEY) || "0", 10) || 0; } catch (e) { return 0; } }
+
+// === 免費額度（2026-12-16 創辦人令）：每台裝置每天 20 次軟性額度 ===
+// localStorage 以日期為鍵，跨日自動重置。達額度後不擋結果：改走瀏覽器
+// 本地詞表檢查（完整結果照常顯示），雲端檢查隔天恢復。
+var FREE_CHECK_LIMIT = 20;
+function quotaKey(){ var d = new Date(); return "lrk_srt_checks_v2_" + d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function freeUsed(){ try { return parseInt(localStorage.getItem(quotaKey()) || "0", 10) || 0; } catch (e) { return 0; } }
 function freeLeft(){ return Math.max(0, FREE_CHECK_LIMIT - freeUsed()); }
 function refreshQuota(){
   var note = document.getElementById("freeQuotaNote");
   var left = freeLeft();
   if (note) note.textContent = left > 0
-    ? "公開免費版：每台裝置免費檢查 3 次，剩餘 " + left + " 次。"
-    : "免費檢查次數已用完（每台裝置 3 次）。";
-  var btn = document.getElementById("checkBtn");
+    ? "公開免費版：不用登入、不用留 email，每台裝置每天免費檢查 20 次，今天剩餘 " + left + " 次。"
+    : "今天的 20 次雲端檢查已用完，明天自動重置。現在仍可繼續檢查，改用瀏覽器本地詞表，完整結果照常顯示。";
   var gate = document.getElementById("quotaGate");
-  if (left <= 0) {
-    btn.disabled = true; btn.textContent = "免費次數已用完";
-    if (gate) gate.style.display = "block";
-  }
+  if (gate && left <= 0) gate.style.display = "block";
 }
 refreshQuota();
 
-// 信箱門狀態：與檢查器頁共用 lrk_email_v1，留過 email 的裝置自動解鎖。
-var EMAIL_KEY = "lrk_email_v1";
-function storedEmail(){ try { return localStorage.getItem(EMAIL_KEY) || ""; } catch (e) { return ""; } }
-
-function unlockEmail(){
-  var emailEl = document.getElementById("gateEmail");
-  var consentEl = document.getElementById("gateConsent");
-  var msg = document.getElementById("gateMsg");
-  var btn = document.getElementById("gateBtn");
-  var email = (emailEl.value || "").trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ msg.textContent = "請填有效的 email。"; return; }
-  if (!consentEl.checked){ msg.textContent = "請先勾選同意接收。"; return; }
-  btn.disabled = true; btn.textContent = "解鎖中…";
-  fetchWithTimeout(API_BASE + "/v1/check-full", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ text: lastCheckText, email: email, consent: true, client: "web-srt-unlock" })
-  }, 12000).then(function(resp){
-    if (!resp.ok) throw new Error("api_" + resp.status);
-    return resp.json();
-  }).then(function(data){
-    try { localStorage.setItem(EMAIL_KEY, email); } catch (e) {}
-    if (typeof gtag === "function") gtag("event", "srt_email_unlock", { source: "srt-gate" });
-    renderReport(data, "api", true);
-  }).catch(function(){
-    btn.disabled = false; btn.textContent = "留 email 解鎖完整報告";
-    msg.textContent = "連線失敗，完整報告尚未解鎖，請再試一次。";
-  });
-}
-
-function run(){
+// clientTag 區分量測來源：手動貼文 web-srt、範例一鍵 web-srt-sample。
+// 基本結果全免費：直接呼叫 /v1/check 取完整結果，不用 email。
+// 達當日軟性額度或雲端連不上時，改用本地詞表，完整結果照常。
+function run(clientTag){
   var raw = document.getElementById("input").value;
   var report = document.getElementById("report");
   if (!raw.trim()){
@@ -410,46 +412,29 @@ function run(){
     report.innerHTML = '<p>先貼一段 SRT 字幕進來吧。</p>';
     return;
   }
-  if (freeLeft() <= 0){
-    document.getElementById("quotaGate").style.display = "block";
-    report.style.display = "block";
-    report.innerHTML = '<p>免費檢查次數已用完（每台裝置 3 次）。下方有 Pipeline 試點與 Verify 驗證報告兩條路，或改走一般文字檢查。</p>';
-    return;
-  }
   lastParsed = parseSrt(raw);
   lastCheckText = joinCues(lastParsed.cues);
   var btn = document.getElementById("checkBtn");
   btn.disabled = true; btn.textContent = "檢查中…";
-  var em = storedEmail();
-  var firstCall = em
-    ? fetchWithTimeout(API_BASE + "/v1/check-full", {
+  var overQuota = freeLeft() <= 0;
+  var work = overQuota
+    ? Promise.resolve().then(function(){ renderReport(localCheck(lastCheckText), "local"); })
+    : fetchWithTimeout(API_BASE + "/v1/check", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ text: lastCheckText, email: em, consent: true, client: "web-srt-unlock-auto" })
+        body: JSON.stringify({ text: lastCheckText, client: clientTag || "web-srt" })
       }, 12000).then(function(resp){
         if (!resp.ok) throw new Error("api_" + resp.status);
         return resp.json();
-      }).then(function(data){ renderReport(data, "api", true); })
-    : Promise.reject(new Error("no_email"));
-  firstCall.catch(function(){
-    return fetchWithTimeout(API_BASE + "/v1/check", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ text: lastCheckText, client: "web-srt" })
-    }, 12000).then(function(resp){
-      if (!resp.ok) throw new Error("api_" + resp.status);
-      return resp.json();
-    }).then(function(data){
-      renderReport(data, "api", (data.summary && data.summary.total <= TEASER_LIMIT));
-    }).catch(function(){
-      // 優雅降級：API 連不上時退回本地檢查，頁面不壞死，並誠實標示模式。
-      var local = localCheck(lastCheckText);
-      renderReport(local, "local", (local.summary && local.summary.total <= TEASER_LIMIT));
-    });
-  }).then(function(){
-    try { localStorage.setItem(FREE_CHECK_KEY, String(freeUsed() + 1)); } catch (e) {}
+      }).then(function(data){
+        renderReport(data, "api");
+      }).catch(function(){
+        renderReport(localCheck(lastCheckText), "local");
+      });
+  work.then(function(){
+    try { localStorage.setItem(quotaKey(), String(freeUsed() + 1)); } catch (e) {}
     refreshQuota();
-    btn.disabled = freeLeft() <= 0; btn.textContent = freeLeft() <= 0 ? "免費次數已用完" : "開始檢查";
+    btn.disabled = false; btn.textContent = "開始檢查";
   });
 }
 document.getElementById("checkBtn").addEventListener("click", run);
@@ -459,7 +444,30 @@ document.getElementById("sampleBtn").addEventListener("click", function(){
     "2\n00:00:04,000 --> 00:00:06,500\n支持在線搜索，還能打印文件\n\n" +
     "3\n00:00:07,000 --> 00:00:09,500\n用戶登錄賬戶後有默認的短信通知\n\n" +
     "4\n00:00:10,000 --> 00:00:12,500\n網絡速度很快，屏幕也很大";
-  run();
+  if (typeof gtag === "function") gtag("event", "srt_sample_click", { source: "srt-sample-bar" });
+  run("web-srt-sample");
+});
+
+// 自願訂閱：結果顯示後才出現，永遠不擋結果；POST 既有 /v1/lead。
+document.getElementById("subscribeForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var email = (document.getElementById("subEmail").value || "").trim().toLowerCase();
+  var msg = document.getElementById("subMsg");
+  var btn = document.getElementById("subBtn");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ msg.textContent = "請填有效的 email。"; return; }
+  if (!document.getElementById("subConsent").checked){ msg.textContent = "請先勾選同意接收。"; return; }
+  btn.disabled = true; msg.textContent = "送出中…";
+  fetchWithTimeout(API_BASE + "/v1/lead", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email: email, consent: true, source: "voluntary-subscribe-srt" })
+  }, 8000).then(function(resp){
+    if (!resp.ok) throw new Error("lead_" + resp.status);
+    msg.textContent = "訂閱完成，謝謝你。每週台灣用詞小提醒會寄到這個信箱，可隨時取消。";
+    if (typeof gtag === "function") gtag("event", "subscribe_submit", { source: "voluntary-subscribe-srt" });
+  }).catch(function(){
+    msg.textContent = "送出失敗，檢查結果不受影響，請稍後再試。";
+  }).then(function(){ btn.disabled = false; });
 });
 </script>
 <script src="/assets/widget.js" data-api="https://hankloc-ai-support.z2idugagr.workers.dev" defer></script>

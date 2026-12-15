@@ -3,17 +3,20 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Free Steam Page Health Check (Sample Report) | LocRank</title>
-<meta name="description" content="Free sample health check for your Steam page Traditional Chinese (Taiwan) text. Paste your Steam store URL or your text, leave your email, and get a sample report: score, total issue count, and the first findings with fixes." />
+<title>Free Steam Page Health Check for Taiwan Traditional Chinese | LocRank</title>
+<meta name="description" content="Free health check for your Steam page Traditional Chinese (Taiwan) text. Paste your Steam store URL or your text and get the full basic result with no login and no email: score, total issue count, all findings with fixes, and corrected text. 20 free checks per day per device." />
 <link rel="canonical" href="https://locrank.com/health-check/" />
 <meta property="og:url" content="https://locrank.com/health-check/" />
-<meta property="og:title" content="Free Steam Page Health Check (Sample Report) | LocRank" />
-<meta property="og:description" content="See what Taiwan players see: a sample check of your Traditional Chinese store text, free. Full report available as a paid step." />
+<meta property="og:title" content="Free Steam Page Health Check for Taiwan Traditional Chinese | LocRank" />
+<meta property="og:description" content="See what Taiwan players see: a full basic check of your Traditional Chinese store text, free, with no login and no email. Paid human verification is available separately." />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: "Inter", "Noto Sans TC", sans-serif; background: #10201E; color: #E7EEF5; min-height: 100vh; }
   .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 60px; }
+  /* Mobile floating widgets (language button / AI assistant, fixed bottom corners)
+     must not cover the last lines: body bottom padding lets content scroll above them */
+  @media (max-width: 640px) { body { padding-bottom: 120px; } }
   a.back { color: #A9BAC9; text-decoration: none; font-size: 14px; }
   h1 { font-size: 29px; font-weight: 900; margin: 16px 0 8px; line-height: 1.4; }
   h1 .accent { color: #2DD4BF; }
@@ -36,13 +39,21 @@
   .sev { display: inline-block; font-size: 12px; font-weight: 900; border: 1px solid #1F403A; border-radius: 6px; padding: 1px 7px; margin-left: 8px; color: #F2A03D; }
   .ladder a { color: #2DD4BF; font-weight: 700; }
   .fine { color: #A9BAC9; font-size: 13px; line-height: 1.7; margin-top: 18px; }
+  .ghost-btn { display: inline-block; background: transparent; color: #B9CADA; border: 1px solid #1F403A; font-weight: 700; font-size: 15px; padding: 12px 18px; border-radius: 10px; cursor: pointer; margin: 16px 0 0 8px; font-family: inherit; }
+  .corrected { background: #0C1A18; border: 1px solid #1F403A; border-radius: 10px; padding: 14px 16px; white-space: pre-wrap; word-break: break-word; margin-top: 8px; font-size: 15px; line-height: 1.8; }
+  .dl-btn { display: inline-block; background: #2DD4BF; color: #132E2A; font-weight: 900; font-size: 15px; padding: 11px 18px; border-radius: 10px; border: none; cursor: pointer; margin: 12px 8px 0 0; font-family: inherit; }
+  .share-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .share-row button, .share-row a { cursor: pointer; border: 1px solid #1F403A; background: transparent; color: #B9CADA; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 700; font-family: inherit; text-decoration: none; }
+  #subscribeBox { display: none; }
+  #subscribeBox label.consent { font-weight: 400; display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+  .ladder ul { margin: 8px 0 0 18px; color: #B9CADA; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="back" href="/">← LocRank</a>
-  <h1>Free <span class="accent">Steam page health check</span> (sample report)</h1>
-  <p class="lead">Paste your Steam store page URL, or paste your Traditional Chinese (Taiwan) text directly. Leave your email and the sample report runs on the spot: a health score, the total issue count, and the first findings with the fix for each. The full report is a paid step, so the free layer stays a sample.</p>
+  <h1>Free <span class="accent">Steam page health check</span></h1>
+  <p class="lead">Paste your Steam store page URL, or paste your Traditional Chinese (Taiwan) text directly. The full basic result runs on the spot with no login and no email: a health score, the total issue count, all findings with the fix for each, and the corrected text. You get 20 free checks per day on this device. Paid human verification options are listed separately below.</p>
 
   <div class="card">
     <div class="tabs">
@@ -57,60 +68,90 @@
       <label for="rawText">Your Traditional Chinese text (store page, UI strings, or marketing copy)</label>
       <textarea id="rawText" placeholder="Paste your text here"></textarea>
     </div>
-    <label for="email">Email (required, the sample report is generated after this step)</label>
-    <input type="email" id="email" placeholder="you@studio.com" />
-    <label style="font-weight:400; display:flex; gap:8px; align-items:flex-start; cursor:pointer">
-      <input type="checkbox" id="consent" style="margin-top:4px" />
-      <span>Email me the sample report follow-up and occasional LocRank updates on Taiwan Traditional Chinese QA. I agree to receive them. (Required: the report follow-up is sent by email.)</span>
-    </label>
-    <button class="run-btn" id="runBtn" type="button">Run my free sample check</button>
-    <p class="err" id="err"></p>
+    <button class="run-btn" id="runBtn" type="button">Run my free check</button>
+    <button class="ghost-btn" id="sampleBtn" type="button">Try a sample text</button>
+    <p class="fine" id="freeQuotaNote">Free basic check: 20 checks per day on this device. No login or email needed.</p>
+    <p class="err" id="err" aria-live="polite"></p>
   </div>
 
-  <div class="card" id="result">
+  <div class="card" id="result" aria-live="polite">
     <p>Health score</p>
     <p class="score" id="score">-</p>
     <p id="totalLine"></p>
     <div id="hits"></div>
-    <p id="lockedLine" style="margin-top:10px"></p>
+    <p id="partialNote" class="fine" style="margin-top:10px"></p>
+    <div id="correctedWrap" style="display:none">
+      <p style="margin-top:14px"><strong>Corrected text</strong> (all confirmed fixes above applied; give it a human pass before you publish):</p>
+      <div class="corrected" id="correctedText"></div>
+    </div>
+    <div id="downloadRow"></div>
+    <p style="margin-top:14px"><strong>Share your score</strong> (score text only, your page text is never shared):</p>
+    <div class="share-row" id="shareRow"></div>
+    <p class="fine" id="shareMsg" aria-live="polite"></p>
   </div>
 
-  <h2>Want the full report?</h2>
+  <div class="card" id="subscribeBox">
+    <h2 style="margin-top:0">Optional: get Taiwan wording tips by email</h2>
+    <p style="color:#B9CADA">This is voluntary and completely optional. Your full basic result above is already free and nothing is locked behind this form. Subscribe only if you want occasional Taiwan Traditional Chinese QA tips, termbase updates, and new free checker announcements. Unsubscribe at any time.</p>
+    <label for="subEmail">Email (optional)</label>
+    <input type="email" id="subEmail" placeholder="you@studio.com" autocomplete="email" />
+    <label class="consent">
+      <input type="checkbox" id="subConsent" style="margin-top:4px" />
+      <span>Yes, email me occasional LocRank updates. I understand this is optional and not required for my result.</span>
+    </label>
+    <button class="run-btn" id="subBtn" type="button">Subscribe (optional)</button>
+    <p class="fine" id="subMsg" aria-live="polite"></p>
+  </div>
+
+  <h2>Paid options (separate from the free basic result)</h2>
   <div class="card ladder">
-    <p>The free sample shows the first findings only. The full steps:</p>
-    <ul style="margin:8px 0 0 18px; color:#B9CADA">
-      <li><a href="https://zidug.gumroad.com/l/owcuj">Steam TC Health Check Pro, US$29</a>: the complete check of your store page text, every finding with its fix.</li>
-      <li><a href="https://zidug.gumroad.com/l/mjdksd">LocRank Verify Tier 1, from US$149</a>: an independent verification report with a Pass or Fail statement, for teams that need documented QA.</li>
-      <li><a href="/trial/">Or start with a US$30 paid trial</a>: a trial edit or trial translation, delivered in 2 business days.</li>
-      <li><a href="/gatekeeping/">Keep every update at standard: the monthly gatekeeping plan</a>: each version update and DLC checked and corrected before release.</li>
+    <p>The basic check above is free in full, including all findings and the corrected text. Pay only if you want a packaged product or a human layer on top:</p>
+    <ul>
+      <li><a href="https://zidug.gumroad.com/l/owcuj">Steam TC Health Check Pro, US$29</a>: the existing packaged paid check for your store page text on Gumroad. The free basic result above already shows every finding the basic checker returns, so choose this only if you want the packaged paid product.</li>
+      <li><a href="https://www.paypal.me/a2idugagr/149USD" onclick="if(typeof gtag==='function')gtag('event','verify_click',{source:'healthcheck-paid'})">LocRank Verify Tier 1, US$149</a>: an independent human verification report with a Pass or Fail statement, for teams that need documented QA. Also on <a href="https://zidug.gumroad.com/l/mjdksd">Gumroad</a>.</li>
+      <li><a href="/trial/">Paid trial US$30</a>: a trial edit or trial translation, delivered in 2 business days.</li>
+      <li>Batch checks, API access, enterprise use, commercial license, and custom work: see the <a href="/gatekeeping/">monthly gatekeeping plan</a> (each version update and DLC checked and corrected before release) or start with the <a href="/trial/">paid trial</a> and tell us the scope.</li>
     </ul>
   </div>
 
   <h2>Need it verified, not just checked? Verify (paid layer)</h2>
   <div class="card ladder">
-    <p>The free sample and the US$29 full check are automated scans. <strong>LocRank Verify</strong> is the human verification layer on top: a reviewer works through the findings in your actual document or build, and you receive a formal verification report (eight sections, every finding listed with severity and evidence) with a clear statement at the end.</p>
+    <p>The free basic check and the US$29 packaged check are automated scans. <strong>LocRank Verify</strong> is the human verification layer on top: a reviewer works through the findings in your actual document or build, and you receive a formal verification report (eight sections, every finding listed with severity and evidence) with a clear statement at the end.</p>
     <ul style="margin:8px 0 0 18px; color:#B9CADA">
       <li><strong>Verify Tier 1, US$149</strong>: full verification report on one document or store page text set, risk grade, and a Pass / Fail statement you can file or show your publisher.</li>
       <li><strong>Verify Tier 2, US$290</strong>: everything in Tier 1, plus a correction pass on every flagged string and a signed verification statement.</li>
     </ul>
     <p style="margin-top:10px">Pay by PayPal (the report starts when payment lands):</p>
     <p style="margin-top:8px">
-      <a class="inline" href="https://www.paypal.me/a2idugagr/149USD" style="font-size:17px">Pay US$149 for Verify Tier 1</a><br />
+      <a class="inline" href="https://www.paypal.me/a2idugagr/149USD" style="font-size:17px" onclick="if(typeof gtag==='function')gtag('event','verify_click',{source:'healthcheck-verify'})">Pay US$149 for Verify Tier 1</a><br />
       <a class="inline" href="https://www.paypal.me/a2idugagr/290USD" style="font-size:17px">Pay US$290 for Verify Tier 2</a>
     </p>
-    <p style="margin-top:8px; color:#B9CADA">After paying, reply to your sample report email or write to us with the text or document to verify. Larger scopes (full game builds, recurring releases) are quoted per case; the <a href="/gatekeeping/">monthly gatekeeping plan</a> covers recurring updates.</p>
+    <p style="margin-top:8px; color:#B9CADA">After paying, write to us with the text or document to verify. Larger scopes (full game builds, recurring releases) are quoted per case; the <a href="/gatekeeping/">monthly gatekeeping plan</a> covers recurring updates.</p>
   </div>
 
-  <h2>免費健檢（樣本報告）</h2>
+  <h2>免費健檢（完整基本結果）</h2>
   <div class="card">
-    <p style="color:#B9CADA">貼上 Steam 商店頁網址，或直接貼繁體中文文本，留下信箱即可產出樣本健檢報告：健康分數、問題總數、前幾項問題與修法方向。完整報告為付費階梯，免費層只給樣本量。本頁檢查的是台灣繁體用詞與字形，事實正確性請自行核對。</p>
+    <p style="color:#B9CADA">貼上 Steam 商店頁網址，或直接貼繁體中文文本，不需登入、不需留下信箱，即可產出完整基本健檢結果：健康分數、問題總數、全部問題與修法、修正後文本。每台裝置每天 20 次免費檢查。付費人工驗證為獨立選項，列於上方。本頁檢查的是台灣繁體用詞與字形，事實正確性請自行核對。</p>
   </div>
 
-  <p class="fine">The check covers Taiwan Traditional Chinese usage and glyph forms against the LocRank termbase. It does not verify facts; please verify factual claims in your text manually. Your email is used for the report follow-up and LocRank updates; the checked text is processed for the check and not published.</p>
+  <p class="fine">The check covers Taiwan Traditional Chinese usage and glyph forms against the LocRank termbase. It does not verify facts; please verify factual claims in your text manually. No email is required for the basic result. If you voluntarily subscribe after your result, your email is used only for occasional LocRank updates and you can unsubscribe at any time. The checked text is processed for the check and not published.</p>
 </div>
 <script>
+  // Steam page health check (2026-12-16 founder directive): full basic
+  // result free, no login, no forced email. Text checks post to /v1/check
+  // with client tag health-check-entry and are assumed to return full
+  // findings, corrected_text, and report_md after the coordinated Worker
+  // deploy; defensively, every field present is shown and no email lock is
+  // ever re-imposed. URL checks post to /v1/check-url without an email
+  // unless the visitor voluntarily subscribed earlier in this session; if
+  // the server still rejects without an email, an honest message is shown
+  // and the paste-text path remains fully free. Quota: 20 checks per day
+  // per device (localStorage date key), counted on a produced result.
+  // Voluntary subscription after results posts to /v1/lead with source
+  // voluntary-subscribe-healthcheck and never blocks the result.
   var API = "https://locrank-checker-api.z2idugagr.workers.dev";
   var mode = "url";
+  var voluntaryEmail = ""; // set only after a voluntary subscription in this session
   var tabUrl = document.getElementById("tabUrl"), tabText = document.getElementById("tabText");
   var paneUrl = document.getElementById("paneUrl"), paneText = document.getElementById("paneText");
   function setMode(m) {
@@ -124,16 +165,94 @@
   tabText.addEventListener("click", function () { setMode("text"); });
   var runBtn = document.getElementById("runBtn"), err = document.getElementById("err");
   function showError(msg) { err.textContent = msg; }
-  function render(d) {
+
+  // ---- Quota: 20 per day per device, soft limit, friendly message ----
+  var FREE_CHECK_LIMIT = 20;
+  function quotaKey() {
+    var d = new Date();
+    var m = ("0" + (d.getMonth() + 1)).slice(-2), day = ("0" + d.getDate()).slice(-2);
+    return "lrk_healthcheck_checks_" + d.getFullYear() + "-" + m + "-" + day;
+  }
+  function freeUsed() { try { return parseInt(localStorage.getItem(quotaKey()) || "0", 10) || 0; } catch (e) { return 0; } }
+  function freeLeft() { return Math.max(0, FREE_CHECK_LIMIT - freeUsed()); }
+  function refreshQuota() {
+    var note = document.getElementById("freeQuotaNote");
+    var left = freeLeft();
+    if (note) note.textContent = left > 0
+      ? "Free basic check: 20 checks per day on this device, " + left + " left today. No login or email needed."
+      : "Daily free limit reached (20 checks per day on this device). It resets tomorrow. Paid options below can cover you now.";
+    runBtn.disabled = left <= 0;
+    runBtn.textContent = left <= 0 ? "Daily free limit reached" : "Run my free check";
+  }
+  function countCheck() {
+    try { localStorage.setItem(quotaKey(), String(freeUsed() + 1)); } catch (e) {}
+    refreshQuota();
+  }
+
+  function shareText(score) {
+    return "My Steam page Taiwan Traditional Chinese scored " + score + "/100 on the free LocRank health check. No login, no email. Try it: https://locrank.com/health-check/";
+  }
+  function renderShare(score) {
+    var row = document.getElementById("shareRow");
+    var msg = document.getElementById("shareMsg");
+    row.innerHTML = "";
+    var text = encodeURIComponent(shareText(score));
+    var url = encodeURIComponent("https://locrank.com/health-check/");
+    var copyBtn = document.createElement("button");
+    copyBtn.type = "button"; copyBtn.textContent = "Copy link";
+    copyBtn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareText(score)).then(
+          function () { msg.textContent = "Link and score text copied."; },
+          function () { msg.textContent = shareText(score); });
+      } else { msg.textContent = shareText(score); }
+      if (typeof gtag === "function") gtag("event", "share_click", { source: "health-check", method: "copy" });
+    });
+    row.appendChild(copyBtn);
+    [["x", "Share on X", "https://x.com/intent/tweet?text=" + text],
+     ["threads", "Share on Threads", "https://www.threads.net/intent/post?text=" + text],
+     ["line", "Share on LINE", "https://social-plugins.line.me/lineit/share?url=" + url + "&text=" + text],
+     ["whatsapp", "Share on WhatsApp", "https://wa.me/?text=" + text]].forEach(function (item) {
+      var a = document.createElement("a");
+      a.href = item[2]; a.target = "_blank"; a.rel = "noopener"; a.textContent = item[1];
+      a.addEventListener("click", function () {
+        if (typeof gtag === "function") gtag("event", "share_click", { source: "health-check", method: item[0] });
+      });
+      row.appendChild(a);
+    });
+  }
+
+  // Defensive corrected text: prefer the API field; otherwise apply the
+  // returned verified hits to the pasted text by offset. URL mode has no
+  // client-side original, so it relies on the API field.
+  function buildCorrected(d, originalText) {
+    if (d.corrected_text) return d.corrected_text;
+    if (!originalText || !d.hits) return "";
+    var hits = d.hits.filter(function (h) {
+      return h.provenance_grade !== "pending" && typeof h.start === "number" && typeof h.end === "number";
+    }).sort(function (a, b) { return a.start - b.start; });
+    if (!hits.length) return originalText;
+    var out = "", last = 0;
+    hits.forEach(function (h) {
+      if (h.start < last) return;
+      out += originalText.slice(last, h.start) + (h.suggest || "");
+      last = h.end;
+    });
+    return out + originalText.slice(last);
+  }
+
+  function render(d, originalText) {
     document.getElementById("result").style.display = "";
-    document.getElementById("score").textContent = d.summary ? d.summary.score : "-";
+    var score = d.summary ? d.summary.score : "-";
+    document.getElementById("score").textContent = score;
     var total = d.summary ? d.summary.total : 0;
+    var hits = d.hits || [];
     document.getElementById("totalLine").textContent = total === 0
-      ? "No known issues found in the checked text."
-      : total + " issue(s) found in the checked text. Sample findings:";
+      ? "No known issues found in the checked text. Full basic result below."
+      : total + " issue(s) found in the checked text. All findings returned are shown below:";
     var box = document.getElementById("hits");
     box.innerHTML = "";
-    (d.hits || []).forEach(function (h) {
+    hits.forEach(function (h) {
       var div = document.createElement("div");
       div.className = "hit";
       var sev = document.createElement("span");
@@ -148,37 +267,119 @@
       if (h.category) div.appendChild(document.createTextNode("  (" + h.category + ")"));
       box.appendChild(div);
     });
-    var locked = d.preview ? d.preview.locked : 0;
-    document.getElementById("lockedLine").textContent = locked > 0
-      ? locked + " more finding(s) are in the full report (paid step below)."
-      : "";
+    // Defensive honesty: if the server returned fewer findings than the
+    // total (for example before the full-result Worker deploy), say so.
+    // Nothing is locked behind an email either way.
+    var partial = document.getElementById("partialNote");
+    if (total > hits.length) {
+      partial.textContent = "Note: the server returned " + hits.length + " of " + total + " findings in this response, and every returned finding is shown above. No email is needed. If this persists, the full-result server update may not be live yet; re-checking later will show the rest.";
+    } else {
+      partial.textContent = "";
+    }
+    var corrected = buildCorrected(d, originalText);
+    var wrap = document.getElementById("correctedWrap");
+    if (corrected) {
+      wrap.style.display = "";
+      document.getElementById("correctedText").textContent = corrected;
+    } else {
+      wrap.style.display = "none";
+    }
+    var dl = document.getElementById("downloadRow");
+    dl.innerHTML = "";
+    function addDownload(label, content, filename, type) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "dl-btn"; b.textContent = label;
+      b.addEventListener("click", function () {
+        var blob = new Blob([content], { type: type });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+      });
+      dl.appendChild(b);
+    }
+    if (corrected) addDownload("Download corrected text", corrected, "corrected-steam-tc.txt", "text/plain;charset=utf-8");
+    if (d.report_md) addDownload("Download full report (.md)", d.report_md, "locrank-health-check-report.md", "text/markdown;charset=utf-8");
+    renderShare(score);
+    document.getElementById("subscribeBox").style.display = "";
+    countCheck();
+    try { document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
   }
-  runBtn.addEventListener("click", function () {
+
+  function run() {
     showError("");
-    var email = document.getElementById("email").value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showError("Please enter a valid email first."); return; }
-    if (!document.getElementById("consent").checked) { showError("Please tick the consent box so we can email your report follow-up."); return; }
+    if (freeLeft() <= 0) {
+      showError("Daily free limit reached (20 checks per day on this device). It resets tomorrow. The paid options below can cover you now.");
+      refreshQuota();
+      return;
+    }
     runBtn.disabled = true;
     runBtn.textContent = "Checking...";
-    var done = function () { runBtn.disabled = false; runBtn.textContent = "Run my free sample check"; };
+    var done = function () { refreshQuota(); };
     if (mode === "url") {
       var u = document.getElementById("steamUrl").value.trim();
-      fetch(API + "/v1/check-url", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url: u, email: email }) })
-        .then(function (r) { return r.json(); })
-        .then(function (d) { done(); if (d.error) { showError("Could not check that URL (" + d.error + "). Check the link is a Steam app page, or use the paste-text tab."); return; } render(d); })
-        .catch(function () { done(); showError("Network error. Please try again."); });
+      if (!u) { done(); showError("Please paste your Steam store page URL first, or try the sample text."); return; }
+      var payload = { url: u, client: "health-check-entry" };
+      if (voluntaryEmail) { payload.email = voluntaryEmail; payload.consent = true; }
+      fetch(API + "/v1/check-url", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          done();
+          var d = res.d || {};
+          if (d.error === "email_required" || d.error === "invalid_email") {
+            // Honest message: this page does not lock results behind an
+            // email, but the URL service still asks for one server-side.
+            showError("The URL check service still asks for an email on the server side, so it could not run without one. This page does not lock your result behind an email: switch to the Paste text tab for the full free basic result right now, no email needed. The URL path will run without an email once the server update is live.");
+            return;
+          }
+          if (!res.ok || d.error) { showError("Could not check that URL (" + (d.error || "request failed") + "). Check the link is a Steam app page, or use the paste-text tab."); return; }
+          render(d, "");
+        })
+        .catch(function () { done(); showError("Network error. Please try again, or use the paste-text tab."); });
     } else {
       var t = document.getElementById("rawText").value;
-      if (!t.trim()) { done(); showError("Please paste some text first."); return; }
-      fetch(API + "/v1/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: email, source: "health-check-entry" }) })
-        .then(function () {
-          return fetch(API + "/v1/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: t, client: "health-check-entry" }) });
+      if (!t.trim()) { done(); showError("Please paste some text first, or try the sample text."); return; }
+      fetch(API + "/v1/check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: t, client: "health-check-entry" }) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          done();
+          var d = res.d || {};
+          if (!res.ok || d.error) { showError("Check failed (" + (d.error || "request failed") + "). Please try again."); return; }
+          render(d, t);
         })
-        .then(function (r) { return r.json(); })
-        .then(function (d) { done(); if (d.error) { showError("Check failed (" + d.error + ")."); return; } render(d); })
         .catch(function () { done(); showError("Network error. Please try again."); });
     }
+  }
+  runBtn.addEventListener("click", run);
+  document.getElementById("sampleBtn").addEventListener("click", function () {
+    setMode("text");
+    document.getElementById("rawText").value = "全新版本上線！觀看視頻了解新地圖，登錄賬戶查看短信通知，默認使用網絡支付，全場包郵。軟件設置裡可以調整屏幕亮度，激活碼在用戶中心領取。";
+    run();
   });
+
+  // ---- Voluntary subscription after results: optional, never blocking ----
+  document.getElementById("subBtn").addEventListener("click", function () {
+    var msg = document.getElementById("subMsg");
+    var btn = document.getElementById("subBtn");
+    var email = document.getElementById("subEmail").value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "Please enter a valid email, or simply skip this optional step. Your result stays free either way."; return; }
+    if (!document.getElementById("subConsent").checked) { msg.textContent = "Please tick the consent box if you want the updates, or skip this optional step."; return; }
+    btn.disabled = true; btn.textContent = "Subscribing...";
+    fetch(API + "/v1/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: email, source: "voluntary-subscribe-healthcheck", consent: true, client: "health-check-entry" }) })
+      .then(function (r) { if (!r.ok) throw new Error("api_" + r.status); return r.json().catch(function () { return {}; }); })
+      .then(function () {
+        voluntaryEmail = email;
+        btn.textContent = "Subscribed";
+        msg.textContent = "Thanks. You are subscribed. Unsubscribe at any time.";
+        if (typeof gtag === "function") gtag("event", "subscribe_submit", { source: "voluntary-subscribe-healthcheck" });
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = "Subscribe (optional)";
+        msg.textContent = "Subscription did not go through just now. Your result above is unaffected. Please try again later if you still want the updates.";
+      });
+  });
+
+  refreshQuota();
 </script>
 </body>
 </html>
