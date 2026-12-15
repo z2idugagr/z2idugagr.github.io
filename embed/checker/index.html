@@ -63,7 +63,17 @@
 
   <div class="result" id="result" aria-live="polite"></div>
 
-  <p class="powered">Powered by <a href="https://locrank.com/checker/?utm_source=embed&utm_medium=widget&utm_campaign=embed-checker" target="_blank" rel="noopener">LocRank 台灣用詞檢查工具</a>：完整版檢查、修正後全文與報告下載都在主站免費使用。</p>
+  <p class="powered">Powered by <a id="poweredLink" href="https://locrank.com/checker/?utm_source=embed&utm_medium=widget&utm_campaign=embed-checker" target="_blank" rel="noopener">LocRank 台灣用詞檢查工具</a>：完整版檢查、修正後全文與報告下載都在主站免費使用。</p>
+
+  <details class="fine" style="margin-top:12px;">
+    <summary style="cursor:pointer;font-weight:700;">訂閱更新（完全自願）/ Subscribe (optional)</summary>
+    <p style="margin-top:8px;">上面的檢查結果已經免費完整顯示，不訂閱也能用。想收到台灣用詞更新再填即可，隨時可取消。Your result above is already free and complete. Subscribe only if you want occasional Taiwan wording updates.</p>
+    <form id="embedSubscribeForm" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+      <input id="embedSubscribeEmail" type="email" required placeholder="email@example.com" aria-label="Email" style="flex:1;min-width:200px;padding:10px 12px;border-radius:10px;border:1px solid #1F403A;background:#132E2A;color:#E7EEF5;font-size:15px;" />
+      <button class="primary" type="submit" style="padding:10px 16px;">Subscribe</button>
+    </form>
+    <p class="fine" id="embedSubscribeMsg" aria-live="polite"></p>
+  </details>
 
   <section class="embed-box" id="embedBox">
     <h2>把這個小工具嵌入你的網站</h2>
@@ -87,6 +97,23 @@ var FREE_CHECK_LIMIT = 20;
 var DICT = [{"wrong": "觀看視頻", "right": "看影片", "note": "「視頻」在台灣說「影片」"}, {"wrong": "網絡行銷", "right": "網路行銷", "note": "「網絡」在台灣說「網路」"}, {"wrong": "信息通知", "right": "訊息通知", "note": "「信息」在台灣說「訊息／資訊」"}, {"wrong": "在線客服", "right": "線上客服", "note": "台灣說「線上」"}, {"wrong": "大年三十", "right": "除夕", "note": "台灣說「除夕」"}, {"wrong": "高質量", "right": "高品質", "note": "「質量」在台灣指物理的 mass，品質才用「高品質」"}, {"wrong": "性價比", "right": "CP 值", "note": "台灣行銷與口語都說 CP 值"}, {"wrong": "方便面", "right": "泡麵", "note": "instant noodles 台灣叫泡麵"}, {"wrong": "出租車", "right": "計程車", "note": "taxi 台灣叫計程車"}, {"wrong": "公交車", "right": "公車", "note": "bus 台灣叫公車"}, {"wrong": "倒計時", "right": "倒數", "note": "countdown 台灣說「倒數」"}, {"wrong": "接地氣", "right": "親民", "note": "品牌文案說「親民／貼近在地」"}, {"wrong": "軟件", "right": "軟體", "note": "software 台灣一律說「軟體」"}, {"wrong": "視頻", "right": "影片", "note": "video 台灣說「影片」"}, {"wrong": "網絡", "right": "網路", "note": "network 台灣說「網路」"}, {"wrong": "信息", "right": "訊息", "note": "message 台灣說「訊息」；正式文件用「資訊」"}, {"wrong": "搜索", "right": "搜尋", "note": "search 台灣說「搜尋」"}, {"wrong": "打印", "right": "列印", "note": "print 台灣說「列印」，機器叫印表機"}, {"wrong": "默認", "right": "預設", "note": "default 台灣說「預設」"}, {"wrong": "設置", "right": "設定", "note": "settings 台灣說「設定」"}, {"wrong": "登錄", "right": "登入", "note": "log in 台灣說「登入」"}, {"wrong": "賬戶", "right": "帳戶", "note": "account 用「帳」不「賬」"}, {"wrong": "賬單", "right": "帳單", "note": "bill 用「帳」不「賬」"}, {"wrong": "用戶", "right": "使用者", "note": "user 消費端說「使用者」"}, {"wrong": "短信", "right": "簡訊", "note": "SMS 台灣說「簡訊」"}, {"wrong": "屏幕", "right": "螢幕", "note": "screen 台灣說「螢幕」"}, {"wrong": "鼠標", "right": "滑鼠", "note": "mouse 台灣說「滑鼠」"}, {"wrong": "菜單", "right": "選單", "note": "軟體介面的 menu 是「選單」；餐廳的才是菜單"}, {"wrong": "程序", "right": "程式", "note": "program 台灣說「程式」；「程序」指行政流程"}, {"wrong": "激活", "right": "啟用", "note": "activate 台灣說「啟用／啟動」"}, {"wrong": "質量", "right": "品質", "note": "quality 台灣說「品質」"}, {"wrong": "土豆", "right": "馬鈴薯", "note": "potato 是「馬鈴薯」；台語的土豆指花生"}, {"wrong": "盒飯", "right": "便當", "note": "boxed meal 台灣叫便當"}, {"wrong": "地鐵", "right": "捷運", "note": "台北、高雄的系統叫捷運"}, {"wrong": "小區", "right": "社區", "note": "residential community 台灣說「社區」"}, {"wrong": "空調", "right": "冷氣", "note": "日常說「冷氣」；「空調」偏工程用語"}, {"wrong": "酸奶", "right": "優酪乳", "note": "yogurt drink 台灣叫優酪乳"}, {"wrong": "水平", "right": "水準", "note": "指程度時用「水準」，如服務水準"}, {"wrong": "包郵", "right": "免運", "note": "free shipping 台灣說「免運」"}, {"wrong": "爆款", "right": "熱銷商品", "note": "台灣說「熱銷／人氣商品」"}, {"wrong": "大促", "right": "促銷", "note": "台灣說「促銷／優惠活動」"}, {"wrong": "手信", "right": "伴手禮", "note": "souvenir 台灣說「伴手禮」"}, {"wrong": "菠蘿", "right": "鳳梨", "note": "pineapple 台灣說「鳳梨」；「菠蘿」為中國大陸用語（出處：教育部重編國語辭典「鳳梨」；2026-12-02 品管核對後補入）"}];
 var S1_WORDS = {"賬戶": 1, "賬單": 1, "激活碼": 1};
 var EMBEDDED = window.self !== window.top;
+var REF_CODE = (function(){
+  try {
+    var raw = new URLSearchParams(window.location.search).get("ref") || "";
+    raw = raw.trim();
+    return /^[A-Za-z0-9_-]{1,64}$/.test(raw) ? raw : "";
+  } catch (e) { return ""; }
+})();
+window.__locrankRef = REF_CODE;
+function refUtmContent(){ return REF_CODE ? "ref-" + REF_CODE : ""; }
+function poweredHref(){
+  var base = "https://locrank.com/checker/?utm_source=embed&utm_medium=widget&utm_campaign=embed-checker";
+  return REF_CODE ? base + "&utm_content=" + encodeURIComponent(refUtmContent()) : base;
+}
+(function(){
+  var a = document.getElementById("poweredLink");
+  if (a) a.href = poweredHref();
+})();
 
 function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function fetchWithTimeout(url, opts, ms){
@@ -163,7 +190,7 @@ function renderResult(r, mode){
   if (r.corrected_text){
     html += '<p style="margin-top:12px;"><strong>修正後全文</strong></p><div class="corrected">' + esc(r.corrected_text) + '</div>';
   }
-  html += '<p class="fine">想要完整報告與下載？到 <a href="https://locrank.com/checker/?utm_source=embed&utm_medium=widget&utm_campaign=embed-checker" target="_blank" rel="noopener" style="color:#2DD4BF;font-weight:700;">LocRank 主站檢查工具</a>，一樣免費、不用留 email。</p>';
+  html += '<p class="fine">想要完整報告與下載？到 <a href="' + poweredHref() + '" target="_blank" rel="noopener" style="color:#2DD4BF;font-weight:700;">LocRank 主站檢查工具</a>，一樣免費、不用留 email。</p>';
   box.innerHTML = html;
   box.style.display = "block";
 }
@@ -213,7 +240,7 @@ document.getElementById("sampleBtn").addEventListener("click", function(){
 /* Snippet section: only when the page is opened directly, not when
    it is already embedded in somebody else's iframe. */
 if (!EMBEDDED){
-  var snippet = '<iframe src="https://locrank.com/embed/checker/" width="100%" height="560" style="border:0;max-width:640px;border-radius:12px;" loading="lazy" title="LocRank 台灣用詞檢查小工具"></iframe>';
+  var snippet = '<iframe src="https://locrank.com/embed/checker/' + (REF_CODE ? '?ref=' + encodeURIComponent(REF_CODE) : '') + '" width="100%" height="560" style="border:0;max-width:640px;border-radius:12px;" loading="lazy" title="LocRank 台灣用詞檢查小工具"></iframe>';
   document.getElementById("embedBox").style.display = "block";
   document.getElementById("embedCode").value = snippet;
   document.getElementById("copyEmbedBtn").addEventListener("click", function(){
@@ -228,7 +255,24 @@ if (!EMBEDDED){
     if (typeof gtag === "function") gtag("event", "embed_snippet_copy", { source: "embed-checker" });
   });
 }
-if (typeof gtag === "function") gtag("event", "embed_view", { embedded: EMBEDDED ? "iframe" : "direct" });
+document.getElementById("embedSubscribeForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var email = document.getElementById("embedSubscribeEmail").value.trim();
+  var msg = document.getElementById("embedSubscribeMsg");
+  if (!email) return;
+  var source = REF_CODE ? "voluntary-subscribe-embed-ref-" + REF_CODE : "voluntary-subscribe-embed";
+  fetchWithTimeout(API_BASE + "/v1/lead", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email: email, consent: true, source: source, client: "web-embed" })
+  }, 12000).then(function(r){
+    msg.textContent = r.ok ? "Thanks. You are subscribed. Unsubscribe at any time." : "Subscription could not be completed. Your free result above is unaffected.";
+    if (r.ok && typeof gtag === "function") gtag("event", "subscribe_submit", { source: source });
+  }).catch(function(){
+    msg.textContent = "Subscription could not be completed. Your free result above is unaffected.";
+  });
+});
+if (typeof gtag === "function") gtag("event", "embed_view", { embedded: EMBEDDED ? "iframe" : "direct", ref: REF_CODE || "none" });
 </script>
 </body>
 </html>
