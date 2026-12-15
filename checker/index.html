@@ -51,6 +51,12 @@
   .upgrade-box .price { color: #2DD4BF; font-size: 24px; font-weight: 900; }
   .upgrade-btn { background: transparent; color: #2DD4BF; border: 1px solid #2DD4BF; }
   .fine { color: #A9BAC9; font-size: 13px; line-height: 1.7; margin-top: 18px; }
+  /* 範例優先（2026-12-16）：首次訪客不用先找文案，一鍵看完整檢查長相 */
+  .sample-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: #132E2A; border: 1px dashed #2DD4BF; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; line-height: 1.7; }
+  .sample-bar .sb-copy { flex: 1 1 240px; color: #B9CADA; font-size: 15px; }
+  .sample-bar .sb-copy strong { color: #E7EEF5; }
+  .sample-bar button { flex: 1 1 220px; background: transparent; color: #2DD4BF; border: 2px solid #2DD4BF; }
+  .sample-bar button:disabled { opacity: .45; cursor: default; }
 
   .tbl-h { font-size: 21px; font-weight: 900; margin: 34px 0 12px; line-height: 1.5; }
   table.dict { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -114,11 +120,15 @@
   <h1>簡轉繁用詞<span class="accent">檢查工具</span></h1>
   <p class="lead">把文字貼進來，健康分數、問題總數與前 2 項逐項命中（原文 → 台灣說法，附級別）免費即時顯示；完整逐項明細、修正後全文與可下載報告，留 email 立即解鎖（免費）。檢查優先由雲端 API 以最新詞庫執行並標示詞庫版號；連不上時自動改用瀏覽器本地詞表，不會讓你卡住。</p>
 
+  <div class="sample-bar">
+    <p class="sb-copy"><strong>第一次來，手邊沒文案？</strong><br/>一鍵用範例文字跑一次完整檢查，先看分數與逐項命中長什麼樣。範例檢查計入每台裝置 3 次免費次數中的 1 次。</p>
+    <button id="sampleBtn" type="button">一鍵看範例檢查結果</button>
+  </div>
+
   <textarea id="input" placeholder="把要檢查的文字貼在這裡，例如：這款軟件的視頻質量很好，支持在線搜索和打印。"></textarea>
   <div class="row">
     <button class="primary" id="checkBtn">開始檢查</button>
     <button class="ghost" id="fixBtn" style="display:none;">套用已顯示的修正</button>
-    <button class="ghost" id="sampleBtn">放一段範例試試</button>
   </div>
   <p class="fine" id="freeQuotaNote">公開免費版：每台裝置免費檢查 3 次。</p>
 
@@ -456,8 +466,10 @@ function refreshQuota(){
     : "免費檢查次數已用完（每台裝置 3 次）。";
   var btn = document.getElementById("checkBtn");
   var gate = document.getElementById("quotaGate");
+  var sampleBtn = document.getElementById("sampleBtn");
   if (left <= 0) {
     btn.disabled = true; btn.textContent = "免費次數已用完";
+    if (sampleBtn) { sampleBtn.disabled = true; sampleBtn.textContent = "免費次數已用完"; }
     if (gate) gate.style.display = "block";
   }
 }
@@ -494,7 +506,10 @@ function unlockEmail(){
   });
 }
 
-function run(){
+// clientTag 區分量測來源：手動貼文 web-free、範例一鍵 web-free-sample。
+// 已留 email 裝置走 check-full 自動解鎖，Worker 白名單會把標籤收斂為
+// web-free-unlock-auto，範例標籤僅涵蓋未留 email 的首次訪客（漏斗目標群）。
+function run(clientTag){
   var text = document.getElementById("input").value;
   var report = document.getElementById("report");
   if (!text.trim()){
@@ -526,7 +541,7 @@ function run(){
     return fetchWithTimeout(API_BASE + "/v1/check", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ text: text, client: "web-free" })
+      body: JSON.stringify({ text: text, client: clientTag || "web-free" })
     }, 12000).then(function(resp){
       if (!resp.ok) throw new Error("api_" + resp.status);
       return resp.json();
@@ -551,7 +566,8 @@ document.getElementById("fixBtn").addEventListener("click", function(){
 });
 document.getElementById("sampleBtn").addEventListener("click", function(){
   document.getElementById("input").value = "這款軟件的視頻質量很好，支持在線搜索、打印文件，還有默認的短信通知。用戶登錄賬戶後，可以觀看視頻，網絡速度也很快。";
-  run();
+  if (typeof gtag === "function") gtag("event", "checker_sample_click", { source: "checker-sample-bar" });
+  run("web-free-sample");
 });
 
 // ---- 詞庫版號／條數動態標示：API 通則顯示雲端版號與正式條數，不通顯示本地詞表數 ----
