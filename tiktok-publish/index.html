@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publish to TikTok | LocRank Publisher</title>
+<meta name="description" content="Review your video, caption, privacy and disclosure settings, then publish to TikTok only when you press Publish.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://locrank.com/tiktok-publish/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0f1514; --panel: #16211f; --panel2: #1b2926; --line: #2a3d39;
+    --text: #eef4f2; --muted: #a9bdb8; --accent: #2dd4bf; --accent-ink: #0b2420;
+    --pink: #fe2c55; --warn: #fbbf24; --err: #f87171; --ok: #34d399;
+  }
+  body { font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  @media (max-width: 640px) { body { padding-bottom: 120px; } }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 56px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+  .brand { font-weight: 900; font-size: 20px; letter-spacing: .2px; }
+  .brand span { color: var(--accent); }
+  .badge { font-size: 12px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+  h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 900; line-height: 1.2; margin: 14px 0 8px; }
+  .lead { color: var(--muted); line-height: 1.7; max-width: 760px; margin-bottom: 22px; }
+  .steps { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+  .step-pill { flex: 1 1 180px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--muted); }
+  .step-pill b { color: var(--text); display: block; font-size: 15px; margin-bottom: 2px; }
+  .step-pill .num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--panel2); border: 1px solid var(--line); color: var(--accent); font-weight: 900; font-size: 12px; margin-right: 8px; vertical-align: middle; }
+  .grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+  .card h2 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+  .card .hint { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 14px; }
+  .creator { display: flex; align-items: center; gap: 14px; }
+  .avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--panel2); border: 1px dashed var(--line); display: flex; align-items: center; justify-content: center; font-weight: 900; color: var(--muted); overflow: hidden; flex: 0 0 auto; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .creator-name { font-weight: 800; font-size: 17px; }
+  .creator-handle { color: var(--muted); font-size: 14px; }
+  .creator-meta { color: var(--muted); font-size: 13px; margin-top: 10px; line-height: 1.6; }
+  .phone { background: #000; border: 1px solid var(--line); border-radius: 22px; aspect-ratio: 9 / 16; max-height: 600px; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+  .phone video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .phone .empty { color: var(--muted); text-align: center; padding: 24px; line-height: 1.7; font-size: 15px; }
+  .file-meta { color: var(--muted); font-size: 13px; margin-top: 10px; line-height: 1.6; word-break: break-all; }
+  label.field-label { display: block; font-weight: 700; font-size: 15px; margin: 18px 0 8px; }
+  label.field-label:first-of-type { margin-top: 0; }
+  textarea { width: 100%; min-height: 110px; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); font: inherit; font-size: 16px; line-height: 1.6; resize: vertical; }
+  textarea:focus, input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .count-row { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .count-row .over { color: var(--err); font-weight: 700; }
+  .radio-card { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); background: var(--panel2); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; }
+  .radio-card:hover { border-color: var(--accent); }
+  .radio-card input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--accent); flex: 0 0 auto; }
+  .radio-card b { display: block; font-size: 15px; }
+  .radio-card small { color: var(--muted); line-height: 1.55; display: block; margin-top: 2px; }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid var(--line); }
+  .toggle-row:first-of-type { border-top: 0; }
+  .toggle-row b { font-size: 15px; display: block; }
+  .toggle-row small { color: var(--muted); line-height: 1.55; display: block; margin-top: 2px; }
+  .switch { position: relative; width: 52px; height: 30px; flex: 0 0 auto; }
+  .switch input { opacity: 0; width: 100%; height: 100%; position: absolute; margin: 0; cursor: pointer; z-index: 2; }
+  .track { position: absolute; inset: 0; background: #33463f; border-radius: 999px; transition: background .15s; }
+  .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: left .15s; }
+  .switch input:checked + .track { background: var(--accent); }
+  .switch input:checked + .track::after { left: 25px; }
+  .switch input:focus-visible + .track { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .switch input:disabled { cursor: not-allowed; }
+  .sub-options { margin: 4px 0 6px 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); display: none; }
+  .sub-options.open { display: block; }
+  .check-card { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; cursor: pointer; }
+  .check-card input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--accent); flex: 0 0 auto; }
+  .check-card b { font-size: 15px; display: block; }
+  .check-card small { color: var(--muted); line-height: 1.55; display: block; margin-top: 2px; }
+  .label-preview { margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .label-chip { display: inline-block; background: #3a2f10; color: var(--warn); border: 1px solid #6b5518; border-radius: 6px; padding: 2px 9px; font-weight: 700; font-size: 13px; margin-right: 6px; }
+  .notice { border-radius: 12px; padding: 13px 15px; font-size: 14px; line-height: 1.65; margin-top: 14px; display: none; }
+  .notice.show { display: block; }
+  .notice.err { background: #33181c; border: 1px solid #6e2a33; color: #fecdd3; }
+  .notice.info { background: var(--panel2); border: 1px solid var(--line); color: var(--muted); }
+  .notice.ok { background: #0f2c22; border: 1px solid #1d5c46; color: #bbf7d0; }
+  .consent { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); background: var(--panel2); border-radius: 12px; padding: 15px; cursor: pointer; line-height: 1.65; font-size: 14px; }
+  .consent input { margin-top: 3px; width: 19px; height: 19px; accent-color: var(--accent); flex: 0 0 auto; }
+  .summary { font-size: 14px; line-height: 1.9; color: var(--muted); }
+  .summary b { color: var(--text); }
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+  button { cursor: pointer; border: 0; border-radius: 12px; padding: 14px 24px; font: inherit; font-size: 16px; font-weight: 900; }
+  button.primary { background: var(--pink); color: #fff; flex: 1 1 220px; }
+  button.primary:disabled { background: #4a3a3f; color: #b8a6ab; cursor: not-allowed; }
+  button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 700; }
+  button.ghost:hover { border-color: var(--accent); }
+  .publish-note { color: var(--muted); font-size: 13px; line-height: 1.65; margin-top: 12px; }
+  footer { color: var(--muted); font-size: 13px; line-height: 1.75; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 6px; }
+  footer a { color: var(--accent); }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.72); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; max-width: 560px; width: 100%; padding: 24px; max-height: 90vh; overflow: auto; }
+  .modal h2 { font-size: 21px; margin-bottom: 10px; }
+  .modal p { color: var(--muted); line-height: 1.7; font-size: 15px; margin-bottom: 12px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Loc<span>Rank</span> Publisher</div>
+    <div class="badge">TikTok Direct Post</div>
+  </header>
+
+  <h1>Publish to TikTok</h1>
+  <p class="lead">Nothing is posted automatically. Review the creator account, video, caption, privacy and disclosure settings below. Your video is sent to TikTok only after you choose every required setting and press Publish.</p>
+
+  <div class="steps" aria-label="Publishing steps">
+    <div class="step-pill"><span class="num">1</span><b>Creator</b>Confirm the account</div>
+    <div class="step-pill"><span class="num">2</span><b>Video and caption</b>Preview before posting</div>
+    <div class="step-pill"><span class="num">3</span><b>Settings</b>Privacy, interactions, disclosure</div>
+    <div class="step-pill"><span class="num">4</span><b>Review and publish</b>Explicit confirmation</div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <section class="card" aria-labelledby="creator-heading">
+        <h2 id="creator-heading">1. Creator account</h2>
+        <p class="hint">This is the TikTok account your video will be posted to. In production these fields are loaded from the TikTok creator info API after you connect your account.</p>
+        <div class="creator">
+          <div class="avatar" id="creatorAvatar" aria-hidden="true">?</div>
+          <div>
+            <div class="creator-name" id="creatorNickname">Not connected yet</div>
+            <div class="creator-handle" id="creatorHandle">Connect TikTok to load creator info</div>
+          </div>
+        </div>
+        <p class="creator-meta" id="creatorMeta">Privacy options, interaction availability and maximum video duration are read from the connected creator account. Until an account is connected, publishing stays disabled.</p>
+        <div class="btn-row">
+          <button type="button" class="ghost" id="loadDemoCreatorBtn">Load demo creator profile</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="preview-heading">
+        <h2 id="preview-heading">Video preview</h2>
+        <p class="hint">Check the exact video that will be posted.</p>
+        <div class="phone">
+          <div class="empty" id="previewEmpty">No video selected yet.<br>Choose a video file or load the sample video to preview it here.</div>
+          <video id="previewVideo" controls playsinline style="display:none"></video>
+        </div>
+        <p class="file-meta" id="fileMeta">No file selected.</p>
+        <div class="btn-row">
+          <button type="button" class="ghost" id="chooseVideoBtn">Choose video file</button>
+          <button type="button" class="ghost" id="sampleVideoBtn">Use sample video</button>
+          <input type="file" id="videoFile" accept="video/*" class="sr-only" aria-label="Choose a video file">
+        </div>
+      </section>
+    </div>
+
+    <div>
+      <section class="card" aria-labelledby="caption-heading">
+        <h2 id="caption-heading">2. Caption</h2>
+        <p class="hint">Write the caption exactly as it should appear on TikTok. Hashtags and mentions are kept as typed.</p>
+        <label class="field-label" for="caption">Caption</label>
+        <textarea id="caption" maxlength="2200" placeholder="Describe your video. Add #hashtags and @mentions if you want them."></textarea>
+        <div class="count-row">
+          <span id="hashtagCount">0 hashtags</span>
+          <span id="captionCount">0 / 2200 characters</span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="privacy-heading">
+        <h2 id="privacy-heading">3. Who can watch this video</h2>
+        <p class="hint">Choose a privacy level yourself. No option is preselected, and Publish stays disabled until you pick one.</p>
+        <div role="radiogroup" aria-label="Privacy level">
+          <label class="radio-card">
+            <input type="radio" name="privacy" value="PUBLIC_TO_EVERYONE">
+            <span><b>Public</b><small>Everyone on TikTok can watch this video.</small></span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="privacy" value="MUTUAL_FOLLOW_FRIENDS">
+            <span><b>Friends</b><small>Only followers you follow back can watch this video.</small></span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="privacy" value="SELF_ONLY">
+            <span><b>Private</b><small>Only you can watch this video.</small></span>
+          </label>
+        </div>
+        <div class="notice err" id="privacyNotice" role="alert"></div>
+      </section>
+
+      <section class="card" aria-labelledby="interaction-heading">
+        <h2 id="interaction-heading">Interactions</h2>
+        <p class="hint">All interaction settings start off. Turn on only the ones you want for this video.</p>
+        <div class="toggle-row">
+          <div><b>Allow comments</b><small>Viewers can comment on this video.</small></div>
+          <label class="switch"><input type="checkbox" id="allowComment" aria-label="Allow comments"><span class="track"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div><b>Allow Duet</b><small>Other creators can Duet with this video.</small></div>
+          <label class="switch"><input type="checkbox" id="allowDuet" aria-label="Allow Duet"><span class="track"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div><b>Allow Stitch</b><small>Other creators can Stitch this video into theirs.</small></div>
+          <label class="switch"><input type="checkbox" id="allowStitch" aria-label="Allow Stitch"><span class="track"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div><b>AI-generated content</b><small>Turn this on if the video was generated or significantly edited with AI, so TikTok can label it.</small></div>
+          <label class="switch"><input type="checkbox" id="isAigc" aria-label="AI-generated content"><span class="track"></span></label>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="commercial-heading">
+        <h2 id="commercial-heading">Commercial content disclosure</h2>
+        <p class="hint">Disclose if this video promotes a brand, product or service, including your own. TikTok applies a visible label based on your answers.</p>
+        <div class="toggle-row">
+          <div><b>This video contains commercial content</b><small>Turn this on for branded content or promotion of your own brand.</small></div>
+          <label class="switch"><input type="checkbox" id="commercialToggle" aria-label="This video contains commercial content"><span class="track"></span></label>
+        </div>
+        <div class="sub-options" id="commercialOptions">
+          <label class="check-card">
+            <input type="checkbox" id="brandOrganicToggle">
+            <span><b>Your brand</b><small>You are promoting your own brand, product or service. TikTok labels the post as promotional content.</small></span>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" id="brandedContentToggle">
+            <span><b>Branded content</b><small>You are promoting a third party brand, for example in a paid partnership. TikTok labels the post as a paid partnership. Branded content cannot be posted as private.</small></span>
+          </label>
+          <p class="label-preview" id="labelPreview">Select at least one option so the correct TikTok label can be applied.</p>
+        </div>
+        <div class="notice err" id="commercialNotice" role="alert"></div>
+      </section>
+
+      <section class="card" aria-labelledby="review-heading">
+        <h2 id="review-heading">4. Review and publish</h2>
+        <p class="hint">Check the summary. Nothing has been sent to TikTok yet.</p>
+        <p class="summary" id="summary">Creator: <b>not connected</b><br>Video: <b>not selected</b><br>Privacy: <b>not chosen</b><br>Interactions: <b>comments off, Duet off, Stitch off</b><br>Commercial disclosure: <b>off</b></p>
+        <div style="height:14px"></div>
+        <label class="consent">
+          <input type="checkbox" id="consentCheckbox">
+          <span>I confirm this is my video or I have the rights to post it, the settings above are the ones I chose, and I want to publish it to the TikTok account shown. By posting, I agree to TikTok's Terms of Service and Music Usage Confirmation.</span>
+        </label>
+        <div class="notice info show" id="missingNotice">To enable Publish: connect a creator account, select a video, choose a privacy level, and tick the confirmation above.</div>
+        <div class="btn-row">
+          <button type="button" class="primary" id="publishBtn" disabled>Publish to TikTok</button>
+        </div>
+        <p class="publish-note">Publishing is never automatic and never happens in the background. After you press Publish and confirm, TikTok may take a few minutes to process the video before it appears on the profile.</p>
+        <div class="notice ok" id="resultNotice" role="status"></div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <p>LocRank Publisher, TikTok Direct Post interface. This page is an internal product demo for API review and recording: the demo creator profile and sample video are placeholders, and pressing Publish in this demo does not post anything to TikTok. In production, the same screen is populated from the connected creator account through the TikTok Content Posting API, and the video is posted only after the creator reviews these settings and explicitly confirms.</p>
+    <p style="margin-top:8px"><a href="/">LocRank home</a> · <a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms</a></p>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal">
+    <h2 id="confirmTitle">Confirm publish</h2>
+    <p id="confirmBody">Please confirm the settings before anything is sent to TikTok.</p>
+    <p class="summary" id="confirmSummary"></p>
+    <div class="btn-row">
+      <button type="button" class="ghost" id="cancelPublishBtn">Go back and edit</button>
+      <button type="button" class="primary" id="confirmPublishBtn">Confirm and publish</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // API-ready state. In production, creatorInfo is filled from the TikTok
+  // creator info query (nickname, avatar URL, privacy options, interaction
+  // availability, max video post duration) after Login Kit authorization.
+  var state = {
+    creatorInfo: null,
+    video: null, // { name: string, sizeBytes: number|null, source: "upload"|"sample" }
+    objectUrl: null
+  };
+
+  var el = {};
+  ["creatorAvatar","creatorNickname","creatorHandle","creatorMeta","loadDemoCreatorBtn",
+   "previewEmpty","previewVideo","fileMeta","chooseVideoBtn","sampleVideoBtn","videoFile",
+   "caption","captionCount","hashtagCount","allowComment","allowDuet","allowStitch","isAigc",
+   "commercialToggle","commercialOptions","brandOrganicToggle","brandedContentToggle",
+   "labelPreview","commercialNotice","privacyNotice","summary","consentCheckbox",
+   "missingNotice","publishBtn","resultNotice","confirmModal","confirmSummary",
+   "cancelPublishBtn","confirmPublishBtn"].forEach(function (id) { el[id] = document.getElementById(id); });
+
+  function privacyValue() {
+    var checked = document.querySelector('input[name="privacy"]:checked');
+    return checked ? checked.value : null;
+  }
+  function privacyLabel(v) {
+    return { PUBLIC_TO_EVERYONE: "Public", MUTUAL_FOLLOW_FRIENDS: "Friends", SELF_ONLY: "Private" }[v] || "not chosen";
+  }
+  function onOff(b) { return b ? "on" : "off"; }
+
+  function populateCreatorInfo(info) {
+    state.creatorInfo = info;
+    el.creatorNickname.textContent = info.nickname;
+    el.creatorHandle.textContent = "@" + info.username;
+    if (info.avatarUrl) {
+      el.creatorAvatar.innerHTML = "";
+      var img = document.createElement("img");
+      img.src = info.avatarUrl;
+      img.alt = "";
+      el.creatorAvatar.appendChild(img);
+    } else {
+      el.creatorAvatar.textContent = info.nickname.charAt(0).toUpperCase();
+    }
+    el.creatorMeta.textContent =
+      "Privacy options available: " + info.privacyLevelOptions.map(privacyLabel).join(", ") +
+      ". Maximum video duration: " + info.maxVideoPostDurationSec + " seconds." +
+      (info.isDemo ? " This is a clearly labelled demo profile used for interface recording." : "");
+    // Respect creator-level interaction availability from the API.
+    el.allowComment.disabled = !!info.commentDisabled;
+    el.allowDuet.disabled = !!info.duetDisabled;
+    el.allowStitch.disabled = !!info.stitchDisabled;
+    refresh();
+  }
+
+  el.loadDemoCreatorBtn.addEventListener("click", function () {
+    populateCreatorInfo({
+      nickname: "Demo Creator",
+      username: "demo.creator",
+      avatarUrl: null,
+      privacyLevelOptions: ["PUBLIC_TO_EVERYONE", "MUTUAL_FOLLOW_FRIENDS", "SELF_ONLY"],
+      commentDisabled: false,
+      duetDisabled: false,
+      stitchDisabled: false,
+      maxVideoPostDurationSec: 600,
+      isDemo: true
+    });
+    el.loadDemoCreatorBtn.textContent = "Demo creator profile loaded";
+    el.loadDemoCreatorBtn.disabled = true;
+  });
+
+  function setVideo(video, src) {
+    state.video = video;
+    el.previewVideo.src = src;
+    el.previewVideo.style.display = "block";
+    el.previewEmpty.style.display = "none";
+    var size = video.sizeBytes ? " (" + (video.sizeBytes / 1048576).toFixed(1) + " MB)" : "";
+    el.fileMeta.textContent = "Selected: " + video.name + size;
+    refresh();
+  }
+
+  el.chooseVideoBtn.addEventListener("click", function () { el.videoFile.click(); });
+  el.videoFile.addEventListener("change", function () {
+    var file = el.videoFile.files && el.videoFile.files[0];
+    if (!file) return;
+    if (state.objectUrl) URL.revokeObjectURL(state.objectUrl);
+    state.objectUrl = URL.createObjectURL(file);
+    setVideo({ name: file.name, sizeBytes: file.size, source: "upload" }, state.objectUrl);
+  });
+  el.sampleVideoBtn.addEventListener("click", function () {
+    setVideo({ name: "sample-video.mp4 (demo sample)", sizeBytes: null, source: "sample" }, "/demo-reel.mp4");
+  });
+
+  el.caption.addEventListener("input", refresh);
+  document.querySelectorAll('input[name="privacy"]').forEach(function (r) {
+    r.addEventListener("change", refresh);
+  });
+  [el.allowComment, el.allowDuet, el.allowStitch, el.isAigc, el.consentCheckbox].forEach(function (c) {
+    c.addEventListener("change", refresh);
+  });
+
+  el.commercialToggle.addEventListener("change", function () {
+    el.commercialOptions.classList.toggle("open", el.commercialToggle.checked);
+    if (!el.commercialToggle.checked) {
+      el.brandOrganicToggle.checked = false;
+      el.brandedContentToggle.checked = false;
+    }
+    refresh();
+  });
+  [el.brandOrganicToggle, el.brandedContentToggle].forEach(function (c) {
+    c.addEventListener("change", refresh);
+  });
+
+  function commercialState() {
+    return {
+      disclosed: el.commercialToggle.checked,
+      yourBrand: el.brandOrganicToggle.checked,
+      brandedContent: el.brandedContentToggle.checked
+    };
+  }
+
+  function validation() {
+    var missing = [];
+    var errors = [];
+    if (!state.creatorInfo) missing.push("connect a creator account");
+    if (!state.video) missing.push("select a video");
+    var privacy = privacyValue();
+    if (!privacy) missing.push("choose a privacy level");
+    var c = commercialState();
+    if (c.disclosed && !c.yourBrand && !c.brandedContent) {
+      errors.push("Commercial disclosure is on. Select Your brand, Branded content, or both, so TikTok can apply the correct label.");
+    }
+    if (c.brandedContent && privacy === "SELF_ONLY") {
+      errors.push("Branded content cannot be posted as private. Choose Public or Friends, or turn off Branded content.");
+    }
+    if (!el.consentCheckbox.checked) missing.push("tick the confirmation");
+    return { missing: missing, errors: errors, privacy: privacy, commercial: c };
+  }
+
+  function summaryHtml() {
+    var c = commercialState();
+    var disclosure = !c.disclosed ? "off" :
+      [c.yourBrand ? "Your brand (promotional content label)" : null,
+       c.brandedContent ? "Branded content (paid partnership label)" : null]
+        .filter(Boolean).join(", ") || "on, type not selected";
+    return "Creator: <b>" + (state.creatorInfo ? "@" + state.creatorInfo.username : "not connected") + "</b><br>" +
+      "Video: <b>" + (state.video ? state.video.name : "not selected") + "</b><br>" +
+      "Caption: <b>" + el.caption.value.length + " characters</b><br>" +
+      "Privacy: <b>" + privacyLabel(privacyValue()) + "</b><br>" +
+      "Interactions: <b>comments " + onOff(el.allowComment.checked) +
+        ", Duet " + onOff(el.allowDuet.checked) +
+        ", Stitch " + onOff(el.allowStitch.checked) +
+        ", AI-generated label " + onOff(el.isAigc.checked) + "</b><br>" +
+      "Commercial disclosure: <b>" + disclosure + "</b>";
+  }
+
+  function refresh() {
+    var len = el.caption.value.length;
+    el.captionCount.textContent = len + " / 2200 characters";
+    el.captionCount.className = len >= 2200 ? "over" : "";
+    var tags = el.caption.value.match(/#[^\s#]+/g);
+    el.hashtagCount.textContent = (tags ? tags.length : 0) + " hashtags";
+
+    var c = commercialState();
+    if (c.disclosed) {
+      var chips = [];
+      if (c.yourBrand) chips.push('<span class="label-chip">Promotional content</span>');
+      if (c.brandedContent) chips.push('<span class="label-chip">Paid partnership</span>');
+      el.labelPreview.innerHTML = chips.length
+        ? "TikTok will label this post: " + chips.join("")
+        : "Select at least one option so the correct TikTok label can be applied.";
+    }
+
+    var v = validation();
+    var commercialErrors = v.errors;
+    el.commercialNotice.textContent = commercialErrors.join(" ");
+    el.commercialNotice.classList.toggle("show", commercialErrors.length > 0);
+    el.privacyNotice.classList.remove("show");
+
+    el.summary.innerHTML = summaryHtml();
+    var ready = v.missing.length === 0 && v.errors.length === 0;
+    el.publishBtn.disabled = !ready;
+    if (ready) {
+      el.missingNotice.textContent = "Ready. Press Publish to review one last time before anything is sent to TikTok.";
+    } else if (v.errors.length) {
+      el.missingNotice.textContent = "Fix the disclosure or privacy issue above to enable Publish.";
+    } else {
+      el.missingNotice.textContent = "To enable Publish: " + v.missing.join(", ") + ".";
+    }
+  }
+
+  el.publishBtn.addEventListener("click", function () {
+    var v = validation();
+    if (v.missing.length || v.errors.length) { refresh(); return; }
+    el.confirmSummary.innerHTML = summaryHtml();
+    el.confirmModal.classList.add("open");
+    el.confirmPublishBtn.focus();
+  });
+  el.cancelPublishBtn.addEventListener("click", function () {
+    el.confirmModal.classList.remove("open");
+    el.publishBtn.focus();
+  });
+  el.confirmModal.addEventListener("click", function (e) {
+    if (e.target === el.confirmModal) el.confirmModal.classList.remove("open");
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") el.confirmModal.classList.remove("open");
+  });
+
+  el.confirmPublishBtn.addEventListener("click", function () {
+    el.confirmModal.classList.remove("open");
+    // Demo build: no request is sent. In production this step calls the
+    // TikTok Direct Post init endpoint with exactly the settings above,
+    // then uploads the file and polls publish status.
+    el.resultNotice.textContent =
+      "Demo complete. No video was posted to TikTok. In production, this confirmation sends the video and the exact settings you selected to TikTok Direct Post, and processing status is shown here until the post is live.";
+    el.resultNotice.classList.add("show");
+    el.resultNotice.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
