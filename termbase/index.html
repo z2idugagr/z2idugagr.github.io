@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Taiwan Wording Termbase: Release Notes | LocRank</title>
+<meta name="description" content="Release notes for the LocRank Taiwan wording termbase: version, exact entry counts, coverage, data quality rules, update cadence, and draft licensing tiers." />
+<link rel="canonical" href="https://locrank.com/termbase/" />
+<meta property="og:url" content="https://locrank.com/termbase/" />
+<meta property="og:title" content="Taiwan Wording Termbase: Release Notes | LocRank" />
+<meta property="og:description" content="Exact counts, coverage, and data quality rules for the termbase behind the LocRank Taiwan wording checker." />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Noto Sans TC", sans-serif; background: #10201E; color: #E7EEF5; min-height: 100vh; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 40px 20px 60px; }
+  @media (max-width: 640px) { body { padding-bottom: 120px; } }
+  a.back { color: #A9BAC9; text-decoration: none; font-size: 14px; }
+  h1 { font-size: 29px; font-weight: 900; margin: 16px 0 8px; line-height: 1.4; }
+  h1 .accent { color: #2DD4BF; }
+  p.lead { color: #B9CADA; line-height: 1.8; margin-bottom: 22px; }
+  h2 { font-size: 21px; font-weight: 900; margin: 34px 0 12px; line-height: 1.5; }
+  h3 { font-size: 17px; font-weight: 900; margin: 20px 0 8px; }
+  p, li { color: #B9CADA; line-height: 1.8; }
+  ul { margin: 8px 0 8px 20px; }
+  .card { background: #132E2A; border: 1px solid #1F403A; border-radius: 12px; padding: 18px; line-height: 1.8; margin-bottom: 14px; }
+  .card h3 { margin-top: 0; }
+  .big { font-size: 30px; font-weight: 900; color: #2DD4BF; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; color: #2DD4BF; word-break: break-all; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 10px 0 16px; }
+  th, td { border: 1px solid #1F403A; padding: 9px 11px; text-align: left; line-height: 1.6; vertical-align: top; }
+  th { background: #1B3330; color: #E7EEF5; }
+  td { color: #B9CADA; }
+  .cta-btn { display: inline-block; background: #2DD4BF; color: #132E2A; font-weight: 900; font-size: 17px; padding: 13px 26px; border-radius: 10px; text-decoration: none; margin-top: 10px; }
+  .fine { color: #A9BAC9; font-size: 13px; line-height: 1.7; margin-top: 18px; }
+  a.inline { color: #2DD4BF; font-weight: 700; }
+  .draft { border: 1px dashed #FFD166; }
+  .draft h3 { color: #FFD166; }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KXDGRZBR4K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KXDGRZBR4K');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">&larr; LocRank</a>
+  <h1>Taiwan wording <span class="accent">termbase</span></h1>
+  <p class="lead">The data asset behind the <a class="inline" href="/checker/">Taiwan wording checker</a> and its <a class="inline" href="/api/">API</a>: pairs of Mainland or Simplified Chinese terms with the wording Taiwan readers actually use, each entry carrying its category, usage context, source, and date. This page is the release record. Counts below are exact, and they are small. We would rather publish a small verified set than inflate the number.</p>
+
+  <div class="card">
+    <h3>Current release</h3>
+    <p><span class="big">41</span> official entries, master version v0.4 (2026-12-05), synced to the checker data on 2026-12-18 as data version 1.1-draft. Plus <strong>22 pending entries</strong> that are not yet verified: pending entries are excluded from scoring and only returned when a caller explicitly asks for them. A separate candidate queue of 39 unreviewed pairs is held internally and is not part of the termbase until reviewed.</p>
+    <p class="fine">Live counts are always readable at <a class="inline" href="https://locrank-checker-api.z2idugagr.workers.dev/v1/termbase/version">GET /v1/termbase/version</a> and the official list at <a class="inline" href="https://locrank-checker-api.z2idugagr.workers.dev/v1/terms">GET /v1/terms</a>. If this page and the API ever disagree, the API response is the deployed truth.</p>
+  </div>
+
+  <h2>Release history</h2>
+  <table>
+    <tr><th>Date</th><th>Version</th><th>Official entries</th><th>Change</th></tr>
+    <tr><td>2026-12-03</td><td>v0.1</td><td>22</td><td>Baseline from quality control records.</td></tr>
+    <tr><td>2026-12-04</td><td>v0.2</td><td>30</td><td>Reconciliation correction, 8 sourced entries added.</td></tr>
+    <tr><td>2026-12-05</td><td>v0.3</td><td>32</td><td>2 food terms added from QC records.</td></tr>
+    <tr><td>2026-12-05</td><td>v0.4</td><td>41</td><td>9 entries promoted after review of the candidate queue.</td></tr>
+    <tr><td>2026-12-18</td><td>data 1.1-draft</td><td>41 official, 22 pending</td><td>Deployed checker data regenerated from the master file. 10 official entries that were missing from the deployed data were added, and 9 duplicates were removed from the pending list.</td></tr>
+  </table>
+
+  <h2>Coverage</h2>
+  <p>Official entries by area, grouped from the category field (41 total):</p>
+  <table>
+    <tr><th>Area</th><th>Entries</th><th>Examples</th></tr>
+    <tr><td>Software, IT, and online services</td><td>14</td><td>登錄 to 登入, 軟件 to 軟體, 服務器 to 伺服器, 鼠標 to 滑鼠</td></tr>
+    <tr><td>Games</td><td>12</td><td>聯機 to 連線, 皮膚 to 造型, 扭蛋 to 轉蛋, 手柄 to 手把</td></tr>
+    <tr><td>Daily life and food</td><td>5</td><td>菠蘿 to 鳳梨, 土豆 to 馬鈴薯, 方便面 to 泡麵, 盒飯 to 便當</td></tr>
+    <tr><td>E-commerce</td><td>3</td><td>大促 to 促銷活動, 包郵 to 免運, 滿千包郵 to 滿千免運</td></tr>
+    <tr><td>Transport</td><td>2</td><td>出租車 to 計程車, 地鐵 to 捷運</td></tr>
+    <tr><td>Media, social, marketing, payments, other</td><td>5</td><td>視頻 to 影片, 關注公眾號 to 追蹤官方帳號, 性價比 to CP 值, 賬戶 to 帳戶, 質量 to 品質</td></tr>
+  </table>
+  <p class="fine">Context limits are recorded per entry. For example 菜單 to 選單 applies to software menus only, since 菜單 is correct for a restaurant menu, and 質量 to 品質 does not apply when 質量 means physical mass. Entries with this kind of ambiguity are flagged in the data.</p>
+
+  <h2>Data quality rules</h2>
+  <ul>
+    <li><strong>Source required.</strong> Every official entry names its source: an internal quality control record from real delivery work, a verification report, or a public authority such as the Ministry of Education dictionary. Entries without a source do not enter the official set.</li>
+    <li><strong>Review before promotion.</strong> Candidate pairs mined from QC records sit in a pending queue. A human review promotes, rejects, or holds each candidate. Rejected and held candidates stay on record with the reason.</li>
+    <li><strong>Pending never scores.</strong> Unverified entries are excluded from the health score and from default API results. Callers who opt in with <code>include_pending=1</code> get them flagged as pending.</li>
+    <li><strong>Evidence in every finding.</strong> API findings cite the termbase version and the entry source, so any single correction can be traced back.</li>
+    <li><strong>Honest scale.</strong> 41 verified entries will miss real issues. No findings does not mean a text is fully correct for Taiwan. The set grows from delivery work, not from bulk importing unverified lists.</li>
+  </ul>
+
+  <h2>Update cadence</h2>
+  <p>Candidates are collected continuously from delivery and QC work and consolidated in a weekly review, which bumps the minor version when entries are promoted. A major version is reserved for 500 and 1,000 official entries. Each release updates this page and the API version endpoint together.</p>
+
+  <div class="card draft">
+    <h3>Licensing tiers: DRAFT, awaiting approval</h3>
+    <p>The tiers below are a draft structure only. They are not approved, not on sale, and no price is promised here. If you are interested, tell us your use case and budget range through the <a class="inline" href="/gatekeeping/">enterprise and licensing entry</a> and we will confirm scope and terms in reply.</p>
+    <ul>
+      <li><strong>Free with attribution (draft):</strong> use the public term list and free API tier in your own tools, with a visible credit link to LocRank.</li>
+      <li><strong>Commercial (draft):</strong> embed the termbase or API in a paid product or client workflow, with update access. Price by contact, budget first.</li>
+      <li><strong>Enterprise (draft):</strong> private termbase extensions for your product lines, review service, and agreed service levels. Price by contact, budget first.</li>
+    </ul>
+  </div>
+
+  <h2>Use it today</h2>
+  <p>Try the <a class="inline" href="/checker/">free web checker</a>, read the <a class="inline" href="/api/">API documentation</a>, or drop in the <a class="inline" href="/embed/checker/">embed widget</a>. For commercial licensing, start with your budget range.</p>
+  <a class="cta-btn" href="/gatekeeping/">Licensing and enterprise entry</a>
+  <p class="fine">External proven usage of the API and termbase is zero so far, and sales are zero. This page documents the asset as it is, so early adopters can judge it on the data.</p>
+</div>
+<p style="font-size:.85rem;opacity:.75;text-align:center;padding:14px 10px;line-height:1.7">Privacy: this site uses Google Analytics and Microsoft Clarity for anonymous traffic analysis. Contact: <a href="mailto:hello@hankloc.com" style="color:#2DD4BF">hello@hankloc.com</a></p>
+<script src="/assets/lang-switch.js" defer></script>
+</body>
+</html>

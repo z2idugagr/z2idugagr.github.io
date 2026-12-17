@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Taiwan Wording Checker API | LocRank</title>
+<meta name="description" content="Developer documentation for the LocRank Taiwan wording checker API: check Simplified Chinese and Mainland terms against Taiwan usage, get findings, a health score, and corrected text. Free tier, no sign-up." />
+<link rel="canonical" href="https://locrank.com/api/" />
+<meta property="og:url" content="https://locrank.com/api/" />
+<meta property="og:title" content="Taiwan Wording Checker API | LocRank" />
+<meta property="og:description" content="Check text for Mainland terms and simplified glyphs, get Taiwan corrections with evidence. Free tier, no sign-up." />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Noto Sans TC", sans-serif; background: #10201E; color: #E7EEF5; min-height: 100vh; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 40px 20px 60px; }
+  @media (max-width: 640px) { body { padding-bottom: 120px; } }
+  a.back { color: #A9BAC9; text-decoration: none; font-size: 14px; }
+  h1 { font-size: 29px; font-weight: 900; margin: 16px 0 8px; line-height: 1.4; }
+  h1 .accent { color: #2DD4BF; }
+  p.lead { color: #B9CADA; line-height: 1.8; margin-bottom: 22px; }
+  h2 { font-size: 21px; font-weight: 900; margin: 34px 0 12px; line-height: 1.5; }
+  h3 { font-size: 17px; font-weight: 900; margin: 20px 0 8px; }
+  p, li { color: #B9CADA; line-height: 1.8; }
+  ul { margin: 8px 0 8px 20px; }
+  .card { background: #132E2A; border: 1px solid #1F403A; border-radius: 12px; padding: 18px; line-height: 1.8; margin-bottom: 14px; }
+  .card h3 { margin-top: 0; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; color: #2DD4BF; word-break: break-all; }
+  pre { background: #0B1715; border: 1px solid #1F403A; border-radius: 10px; padding: 14px 16px; overflow-x: auto; margin: 10px 0 16px; }
+  pre code { color: #E7EEF5; font-size: 13.5px; line-height: 1.65; word-break: normal; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 10px 0 16px; }
+  th, td { border: 1px solid #1F403A; padding: 9px 11px; text-align: left; line-height: 1.6; vertical-align: top; }
+  th { background: #1B3330; color: #E7EEF5; }
+  td { color: #B9CADA; }
+  .cta-btn { display: inline-block; background: #2DD4BF; color: #132E2A; font-weight: 900; font-size: 17px; padding: 13px 26px; border-radius: 10px; text-decoration: none; margin-top: 10px; }
+  .fine { color: #A9BAC9; font-size: 13px; line-height: 1.7; margin-top: 18px; }
+  a.inline { color: #2DD4BF; font-weight: 700; }
+  .tag { display: inline-block; border: 1px solid #2DD4BF; color: #2DD4BF; border-radius: 20px; padding: 1px 10px; font-size: 12px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KXDGRZBR4K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KXDGRZBR4K');
+</script>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">&larr; LocRank</a>
+  <h1>Taiwan wording checker <span class="accent">API</span></h1>
+  <p class="lead">Send Chinese text, get back the Mainland terms and simplified glyphs that read wrong in Taiwan, each with the Taiwan correction, a severity grade, the evidence source, a health score, and the corrected text. The same engine powers the free <a class="inline" href="/checker/">web checker</a> and the <a class="inline" href="/embed/checker/">embed widget</a>. No sign-up and no API key are needed for the free tier.</p>
+
+  <div class="card">
+    <h3>Base URL and status</h3>
+    <p><code>https://locrank-checker-api.z2idugagr.workers.dev</code></p>
+    <p>All endpoints live under <code>/v1/</code>. Check the live status, termbase version, and entry counts at <a class="inline" href="https://locrank-checker-api.z2idugagr.workers.dev/v1/health">GET /v1/health</a>. This API is new: we claim zero external production users so far, and the termbase is still small (see the <a class="inline" href="/termbase/">termbase release notes</a> for exact counts). What is documented here is only what the deployed code actually does.</p>
+  </div>
+
+  <h2>Quickstart</h2>
+  <h3>curl</h3>
+  <pre><code>curl -X POST https://locrank-checker-api.z2idugagr.workers.dev/v1/check \
+  -H "content-type: application/json" \
+  -d '{"text": "請登錄後觀看視頻，使用手柄進行設置。", "client": "api"}'</code></pre>
+  <h3>JavaScript</h3>
+  <pre><code>const res = await fetch("https://locrank-checker-api.z2idugagr.workers.dev/v1/check", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ text: "請登錄後觀看視頻，使用手柄進行設置。", client: "api" })
+});
+const data = await res.json();
+console.log(data.summary.score, data.corrected_text);</code></pre>
+  <p>Real response captured from the live API on 2026-12-18, trimmed for length (the full response also carries every hit and a Markdown report in <code>report_md</code>):</p>
+  <pre><code>{
+  "termbase_version": "1.0-draft",
+  "mode_used": "rules",
+  "char_count": 18,
+  "truncated": false,
+  "hit_count": 4,
+  "severity_counts": { "S1": 0, "S2": 4, "S3": 0 },
+  "pending_count": 0,
+  "hits": [
+    {
+      "start": 1, "end": 3,
+      "found": "登錄", "suggest": "登入",
+      "category": "軟體介面", "note": "帳號登入動作",
+      "layer": "L1", "source": "termbase",
+      "pending_verification": false, "ambiguous": false,
+      "issue_type": "non_taiwan_term", "severity": "S2",
+      "provenance_grade": "verified",
+      "evidence": {
+        "basis": "termbase",
+        "termbase_version": "1.0-draft",
+        "entry_source": "QC records/2026-12-02_opening-pack-4_QC.md",
+        "grade": "verified"
+      }
+    }
+    // ... 3 more hits: 視頻 to 影片, 手柄 to 手把, 設置 to 設定
+  ],
+  "corrected_text": "請登入後觀看影片，使用手把進行設定。",
+  "degraded": true,
+  "degraded_reason": "L2 semantic layer not yet implemented (stub); results are L0+L1 rules only",
+  "client": "api",
+  "auth": "free",
+  "summary": {
+    "total": 4,
+    "severity_counts": { "S1": 0, "S2": 4, "S3": 0 },
+    "category_counts": { "軟體介面": 2, "媒體": 1, "遊戲硬體": 1 },
+    "worst_category": "軟體介面",
+    "score": 84
+  },
+  "corrected_scope": "full",
+  "preview": { "shown": 4, "total": 4, "locked": 0 }
+}</code></pre>
+  <p class="fine">Score formula v1: start at 100, deduct 10 per S1 finding, 4 per S2, 1 per S3, floor 0. Pending (unverified) findings never count toward the score. <code>degraded: true</code> is honest labeling: the semantic layer is a stub today, results are rules only (L0 simplified glyphs plus L1 termbase).</p>
+
+  <h2>Endpoints</h2>
+  <table>
+    <tr><th>Method and path</th><th>What it does</th><th>Auth</th></tr>
+    <tr><td><code>GET /v1/health</code></td><td>Status, termbase version and counts, feature flags.</td><td>None</td></tr>
+    <tr><td><code>GET /v1/termbase/version</code></td><td>Termbase version, generation date, official and pending counts.</td><td>None</td></tr>
+    <tr><td><code>GET /v1/terms</code></td><td>Official term list (wrong, right, category, context, ambiguous, status). Add <code>?include_pending=1</code> to also list pending entries.</td><td>None</td></tr>
+    <tr><td><code>POST /v1/check</code></td><td>Check text. Body: <code>text</code> (required), optional <code>client</code> tag, optional <code>mode</code>. Query: <code>?include_pending=1</code> adds unverified findings, flagged and excluded from the score.</td><td>Optional Bearer key</td></tr>
+    <tr><td><code>POST /v1/check-url</code></td><td>Steam store page check. Body: <code>url</code> (a store.steampowered.com app URL), optional voluntary <code>email</code> with <code>consent: true</code>. Returns the full basic report for the page text, capped at 20,000 characters.</td><td>None</td></tr>
+    <tr><td><code>POST /v1/activate</code></td><td>Exchange a license key for an API key. Body: <code>license_key</code>. The API key is shown once; re-activating rotates and revokes the previous key.</td><td>License key</td></tr>
+    <tr><td><code>GET /v1/usage</code></td><td>Your tier, characters used this month, and monthly quota.</td><td>Bearer key</td></tr>
+    <tr><td><code>POST /v1/lead</code></td><td>Voluntary subscription. Body: <code>email</code>, optional <code>source</code>. Never required to see results.</td><td>None</td></tr>
+    <tr><td><code>POST /v1/waitlist</code></td><td>Launch notification list. Body: <code>email</code>, optional <code>source</code>.</td><td>None</td></tr>
+    <tr><td><code>GET /v1/stats</code>, <code>GET /v1/checklog</code>, <code>GET /v1/lead/count</code>, <code>GET /v1/waitlist/count</code></td><td>Aggregate counters only (total checks, top matched terms, counts by client tag). No raw text and no per-user data.</td><td>None</td></tr>
+  </table>
+  <p class="fine">Errors are JSON with an <code>error</code> field: <code>400</code> for invalid input (for example <code>text_required</code>, <code>invalid_json</code>, <code>invalid_email</code>), <code>401 invalid_api_key</code>, <code>402 monthly_quota_exceeded</code>, <code>404 not_found</code>. An invalid API key is an error, never a silent downgrade to free.</p>
+
+  <h2>Limits, as implemented</h2>
+  <ul>
+    <li><strong>Free tier (no key):</strong> up to 2,000 characters per request. Longer text is truncated to the first 2,000 characters and flagged with <code>truncated: true</code>, not rejected. All findings, the full corrected text, and the Markdown report are returned. The web checker and embed widget apply a soft quota of 20 cloud checks per device per day in the browser; after that they fall back to a local word list so results stay free. Direct API calls have no server-side daily cap in the current code, which is a known limitation listed below, not a promise of unlimited use.</li>
+    <li><strong>Key tiers:</strong> 10,000 characters per request. Monthly character quota is 100,000 on the personal tier and 1,000,000 on the studio tier, metered per calendar month (UTC). Over quota returns <code>402</code> before the check runs.</li>
+    <li><strong>Steam URL check:</strong> page text capped at 20,000 characters.</li>
+    <li><strong>Email fields:</strong> maximum 254 characters, format validated, deduplicated by hash.</li>
+  </ul>
+
+  <h2>Client tags and measurement</h2>
+  <p>Every free check is logged with a client tag so usage can be split by surface. Only the matched term strings and the character count are logged, never your raw text. Tags in use:</p>
+  <table>
+    <tr><th>Tag</th><th>Surface</th></tr>
+    <tr><td><code>web-free</code> (and <code>web-free-sample</code>)</td><td>The <a class="inline" href="/checker/">web checker</a> page.</td></tr>
+    <tr><td><code>web-embed</code> (and <code>web-embed-sample</code>)</td><td>The <a class="inline" href="/embed/checker/">embed widget</a>.</td></tr>
+    <tr><td><code>web-srt</code>, <code>web-gameui</code></td><td>Subtitle and game UI checker variants.</td></tr>
+    <tr><td><code>health-check-entry</code></td><td>Steam URL health check.</td></tr>
+    <tr><td><code>api</code></td><td>Direct API calls. This is the default when no <code>client</code> field is sent. You may send your own tag in the <code>client</code> field: lowercase letters, digits, hyphens, and underscores, up to 64 characters. Anything else is treated as <code>api</code>.</td></tr>
+  </table>
+  <p class="fine">Key-authenticated checks are metered for quota and are not written to the free-check term log.</p>
+
+  <h2>Abuse protection and honest gaps</h2>
+  <ul>
+    <li>Per-request character caps on every path (2,000 free, 10,000 key tiers, 20,000 Steam URL), with truncation instead of unbounded processing.</li>
+    <li>API keys and license keys are stored only as SHA-256 hashes. Plaintext keys never touch storage.</li>
+    <li>Invalid keys fail closed with <code>401</code>. Quota is checked before a paid check runs.</li>
+    <li>Client tags are sanitized to a short slug so aggregate stats cannot be polluted with arbitrary strings.</li>
+    <li>Lead and waitlist emails are deduplicated by hash, so repeat submissions do not inflate counts.</li>
+    <li>Free-check logging stores matched terms and character counts only. Your submitted text is not stored.</li>
+    <li><strong>Known gap:</strong> there is no server-side rate limit or IP throttle on the free API path yet. The 20 per day quota is enforced by our own web pages in the browser. Please be reasonable; commercial volume belongs on a key tier or a commercial license.</li>
+  </ul>
+
+  <h2>Versioning</h2>
+  <p>The API is versioned in the path: everything above is <code>/v1/</code>. Breaking changes would ship under a new version prefix. The termbase has its own version, returned in every check response as <code>termbase_version</code> and at <code>GET /v1/termbase/version</code>, so you can pin your expectations to the data you tested against. Release notes and counts are on the <a class="inline" href="/termbase/">termbase page</a>.</p>
+
+  <h2>Embed widget</h2>
+  <p>Want the checker on your own site without writing API code? The free <a class="inline" href="/embed/checker/">embed widget</a> drops in with one snippet, no sign-up and no key.</p>
+
+  <h2>Commercial use and licensing</h2>
+  <p>Evaluating the free tier needs no permission. For commercial volume, white-label use, termbase licensing, or a service level commitment, start at the <a class="inline" href="/gatekeeping/">enterprise and licensing entry</a>. Tell us your use case, expected volume, and budget range first, and we will reply with scope and terms. No prices are promised on this page.</p>
+  <a class="cta-btn" href="/gatekeeping/">Commercial licensing entry</a>
+  <p class="fine">The checker flags known wording issues against the termbase version in the response. No findings does not guarantee a text is fully correct for Taiwan, and context calls (for example a restaurant menu) still need a human eye. For a human-reviewed report, see the <a class="inline" href="/gatekeeping/">gatekeeping plan</a>.</p>
+</div>
+<p style="font-size:.85rem;opacity:.75;text-align:center;padding:14px 10px;line-height:1.7">Privacy: this site uses Google Analytics and Microsoft Clarity for anonymous traffic analysis. Contact: <a href="mailto:hello@hankloc.com" style="color:#2DD4BF">hello@hankloc.com</a></p>
+<script src="/assets/lang-switch.js" defer></script>
+</body>
+</html>
