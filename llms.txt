@@ -6,6 +6,8 @@
 - [Taiwan Wording Checker (free)](https://locrank.com/en/checker/?utm_source=llms-txt&utm_medium=ai-discovery&utm_campaign=checker): Free online checker, no login and no email required (20 checks/day), that flags Mainland-China wording and Simplified-conversion pitfalls in Traditional Chinese copy and gives the Taiwan-correct term for each hit. The official termbase currently has 45 verified term pairs.
 - [Checker API](https://locrank.com/api/): Free-tier API for the same checker, including single and batch checks. No sign-up or API key needed for the free tier.
 - [Embed widget](https://locrank.com/partners/embed/): Free embeddable checker widget for partner sites, no sign-up and no key.
+- [Taiwan Chinese Test Center](https://locrank.com/test-center/): Free hub for the quiz, wording challenge, checker, converter, subtitle and game UI checks.
+- [Mainland to Taiwan Wording Converter](https://locrank.com/converter/): Local browser conversion using a broader 141-pair suggestion dictionary; distinct from the checker 45 verified official scoring pairs.
 - [Taiwan wording quiz](https://locrank.com/quiz/): Short quiz built from the checker dictionary, for testing whether copy reads as Taiwan Traditional Chinese.
 - [Termbase release notes](https://locrank.com/termbase/): Version history and exact official/pending term counts.
 - [LocRank Quality Score](https://locrank.com/quality-score/): Published scoring formula and methodology for checker reports. Pending terms never count toward the score.
