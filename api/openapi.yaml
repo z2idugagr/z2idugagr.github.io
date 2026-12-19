@@ -1,0 +1,359 @@
+openapi: 3.1.0
+info:
+  title: LocRank Taiwan Wording Checker API
+  version: 1.0.0
+  description: |
+    Check Chinese text for Mainland terms and simplified glyphs that read
+    wrong in Taiwan, with Taiwan corrections, severity grades, evidence
+    sources, a health score, and corrected text. Free tier needs no sign-up
+    and no API key. Human documentation: https://locrank.com/api/
+    No findings does not guarantee a text is fully correct for Taiwan.
+    Context calls still need a human eye.
+  contact:
+    name: LocRank
+    url: https://locrank.com/api/
+servers:
+  - url: https://locrank-checker-api.z2idugagr.workers.dev
+    description: Production API
+paths:
+  /v1/health:
+    get:
+      operationId: getHealth
+      summary: Status, termbase version and counts, feature flags
+      responses:
+        '200':
+          description: API is up
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /v1/termbase/version:
+    get:
+      operationId: getTermbaseVersion
+      summary: Termbase version, generation date, official and pending counts
+      responses:
+        '200':
+          description: Current termbase release
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TermbaseVersion'
+  /v1/terms:
+    get:
+      operationId: listTerms
+      summary: Official term list
+      parameters:
+        - name: include_pending
+          in: query
+          required: false
+          description: Set to 1 to also list pending (unverified) entries
+          schema:
+            type: string
+            enum: ['1']
+      responses:
+        '200':
+          description: Term list for the current termbase version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TermList'
+  /v1/check:
+    post:
+      operationId: checkText
+      summary: Check text for Mainland wording
+      description: |
+        Free tier (no key): up to 2,000 characters per request. Longer text
+        is truncated to the first 2,000 characters and flagged with
+        truncated true, not rejected. Optional Bearer key tiers allow 10,000
+        characters with a monthly character quota. An invalid key returns
+        401, never a silent downgrade to free.
+      parameters:
+        - name: include_pending
+          in: query
+          required: false
+          description: Set to 1 to add unverified findings, flagged and excluded from the score
+          schema:
+            type: string
+            enum: ['1']
+      security:
+        - {}
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckRequest'
+            example:
+              text: 請登錄後觀看視頻，使用手柄進行設置。
+              client: api
+      responses:
+        '200':
+          description: Check result with hits, score, and corrected text
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/InvalidKey'
+        '402':
+          $ref: '#/components/responses/QuotaExceeded'
+  /v1/check-url:
+    post:
+      operationId: checkSteamUrl
+      summary: Check a Steam store page for Taiwan wording
+      description: |
+        Fetches the store page text (capped at 20,000 characters) and returns
+        the full basic report. Optional voluntary email with consent true.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckUrlRequest'
+      responses:
+        '200':
+          description: Check result for the page text
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Optional API key for key tiers. Omit for the free tier.
+  responses:
+    BadRequest:
+      description: Invalid input, for example text_required, invalid_json, invalid_email, not_a_steam_app_url
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    InvalidKey:
+      description: Invalid API key (invalid_api_key)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    QuotaExceeded:
+      description: Monthly character quota exceeded (monthly_quota_exceeded)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          example: text_required
+    Health:
+      type: object
+      properties:
+        status:
+          type: string
+          example: ok
+        termbase_version:
+          type: string
+          example: 1.1-draft
+        termbase_counts:
+          $ref: '#/components/schemas/TermCounts'
+        l2_available:
+          type: boolean
+          description: Semantic layer availability. False means rules only and check results report degraded true.
+        keys_enabled:
+          type: boolean
+        waitlist_enabled:
+          type: boolean
+    TermCounts:
+      type: object
+      properties:
+        official:
+          type: integer
+          example: 41
+        pending:
+          type: integer
+          example: 22
+    TermbaseVersion:
+      type: object
+      properties:
+        version:
+          type: string
+          example: 1.1-draft
+        generated:
+          type: string
+          format: date
+          example: '2026-12-18'
+        counts:
+          $ref: '#/components/schemas/TermCounts'
+    Term:
+      type: object
+      properties:
+        wrong:
+          type: string
+          example: 登錄
+        right:
+          type: string
+          example: 登入
+        category:
+          type: string
+          example: 軟體介面
+        context:
+          type: string
+          example: 帳號登入動作
+        ambiguous:
+          type: boolean
+        status:
+          type: string
+          enum: [official, pending]
+    TermList:
+      type: object
+      properties:
+        version:
+          type: string
+        terms:
+          type: array
+          items:
+            $ref: '#/components/schemas/Term'
+    CheckRequest:
+      type: object
+      required: [text]
+      properties:
+        text:
+          type: string
+          description: Text to check. Free tier truncates beyond 2,000 characters.
+        client:
+          type: string
+          maxLength: 64
+          description: Optional client tag, lowercase letters, digits, hyphens, underscores. Defaults to api.
+          example: api
+        mode:
+          type: string
+          description: Optional mode selector. The response reports mode_used.
+    CheckUrlRequest:
+      type: object
+      required: [url]
+      properties:
+        url:
+          type: string
+          format: uri
+          description: A store.steampowered.com app URL
+        email:
+          type: string
+          format: email
+          maxLength: 254
+          description: Optional voluntary email, only used with consent true
+        consent:
+          type: boolean
+    Hit:
+      type: object
+      properties:
+        start:
+          type: integer
+          description: Start offset in the submitted text
+        end:
+          type: integer
+          description: End offset in the submitted text
+        found:
+          type: string
+          example: 登錄
+        suggest:
+          type: string
+          example: 登入
+        category:
+          type: string
+        note:
+          type: string
+        layer:
+          type: string
+          example: L1
+        source:
+          type: string
+          example: termbase
+        pending_verification:
+          type: boolean
+        ambiguous:
+          type: boolean
+        issue_type:
+          type: string
+          example: non_taiwan_term
+        severity:
+          type: string
+          enum: [S1, S2, S3]
+        provenance_grade:
+          type: string
+          example: verified
+        evidence:
+          type: object
+          additionalProperties: true
+    CheckResult:
+      type: object
+      properties:
+        termbase_version:
+          type: string
+        mode_used:
+          type: string
+          example: rules
+        char_count:
+          type: integer
+        truncated:
+          type: boolean
+        hit_count:
+          type: integer
+        severity_counts:
+          type: object
+          additionalProperties:
+            type: integer
+          example:
+            S1: 0
+            S2: 4
+            S3: 0
+        pending_count:
+          type: integer
+        hits:
+          type: array
+          items:
+            $ref: '#/components/schemas/Hit'
+        corrected_text:
+          type: string
+        degraded:
+          type: boolean
+          description: True while the semantic layer is a stub. Results are L0 plus L1 rules only.
+        degraded_reason:
+          type: string
+        client:
+          type: string
+        auth:
+          type: string
+          example: free
+        summary:
+          type: object
+          description: Score starts at 100, deduct 10 per S1, 4 per S2, 1 per S3, floor 0. Pending findings never count.
+          properties:
+            total:
+              type: integer
+            score:
+              type: integer
+              minimum: 0
+              maximum: 100
+            worst_category:
+              type: [string, 'null']
+            severity_counts:
+              type: object
+              additionalProperties:
+                type: integer
+            category_counts:
+              type: object
+              additionalProperties:
+                type: integer
+        report_md:
+          type: string
+          description: Markdown report of the findings
