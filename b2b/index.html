@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>B2B Demand and Supplier Matching | LocRank</title>
+<meta name="description" content="Post a B2B production demand, see matched delivery lanes and a quote estimate, or join as a supplier. Manual confirmation within one business day." />
+<link rel="canonical" href="https://locrank.com/b2b/" />
+<meta property="og:url" content="https://locrank.com/b2b/" />
+<meta property="og:title" content="B2B Demand and Supplier Matching | LocRank" />
+<meta property="og:description" content="Demand posting, supplier matching and quote estimates for localization, subtitles, short-form video and automation." />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,"Noto Sans TC",sans-serif;background:#10201E;color:#E7EEF5;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}a.back{color:#A9BAC9;text-decoration:none;font-size:14px}
+h1{font-size:29px;font-weight:900;margin:16px 0 8px;line-height:1.4}h1 .accent{color:#2DD4BF}
+p.lead{color:#B9CADA;line-height:1.8;margin-bottom:22px}h2{font-size:21px;font-weight:900;margin:34px 0 12px}
+.card{background:#132E2A;border:1px solid #1F403A;border-radius:12px;padding:18px;line-height:1.8;margin-bottom:14px;color:#B9CADA}
+label{display:block;font-size:14px;margin:12px 0 4px;color:#E7EEF5}
+input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #1F403A;background:#10201E;color:#E7EEF5;font-size:15px}
+button{background:#2DD4BF;color:#132E2A;font-weight:900;font-size:16px;padding:12px 24px;border:0;border-radius:10px;margin-top:16px;cursor:pointer}
+.fine{color:#A9BAC9;font-size:13px;line-height:1.7;margin-top:14px}.score{color:#2DD4BF;font-weight:900}
+a.inline{color:#2DD4BF;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="/">&larr; LocRank</a>
+<h1>B2B demand, <span class="accent">matched supply</span>, clear quote</h1>
+<p class="lead">Post a production demand and see which delivery lanes fit, with a quote estimate where standard pricing exists. A human confirms scope, price and turnaround in writing before any payment. Suppliers can register capacity below.</p>
+
+<h2>1. Post a demand</h2>
+<div class="card">
+<label>Service category</label>
+<select id="d-cat">
+<option value="short-video">Short-form video editing (per video)</option>
+<option value="subtitles">Subtitles (per minute)</option>
+<option value="localization-tw">Taiwan Traditional Chinese localization</option>
+<option value="game-loc">Game localization</option>
+<option value="ai-automation">AI automation / workflow</option>
+<option value="design">Design</option>
+<option value="other">Other</option>
+</select>
+<label>Volume (units)</label><input id="d-vol" type="number" min="1" value="10" />
+<label>Deadline (days from now)</label><input id="d-days" type="number" min="1" value="7" />
+<label>Budget USD (optional, 0 = not set)</label><input id="d-budget" type="number" min="0" value="0" />
+<label>Brief</label><textarea id="d-brief" rows="3" placeholder="Deliverable, market, format, materials ready?"></textarea>
+<label>Work email</label><input id="d-email" type="email" placeholder="you@company.com" />
+<button onclick="runMatch()">Match and estimate</button>
+<div id="d-result"></div>
+<p class="fine">Estimates use standard lane pricing where published (video from US$55 per video, subtitles US$3 to 5 per minute). Other categories are priced after brief review. An estimate is not a binding quote.</p>
+</div>
+
+<h2>2. Join as a supplier</h2>
+<div class="card">
+<label>Capability</label>
+<select id="s-cat">
+<option value="short-video">Short-form video editing</option>
+<option value="subtitles">Subtitles</option>
+<option value="localization-tw">Taiwan Traditional Chinese localization</option>
+<option value="game-loc">Game localization</option>
+<option value="ai-automation">AI automation / workflow</option>
+<option value="design">Design</option>
+<option value="other">Other</option>
+</select>
+<label>Weekly capacity (units)</label><input id="s-cap" type="number" min="1" value="10" />
+<label>Turnaround (days)</label><input id="s-days" type="number" min="1" value="3" />
+<label>Portfolio link</label><input id="s-link" type="url" placeholder="https://" />
+<label>Work email</label><input id="s-email" type="email" placeholder="you@company.com" />
+<button onclick="joinSupplier()">Register capacity</button>
+<div id="s-result"></div>
+<p class="fine">No registration fee, ever. Suppliers are paid after client payment is received and delivery passes QC.</p>
+</div>
+
+<h2>How it works</h2>
+<div class="card"><ol style="margin-left:18px">
+<li>Demand posted, lanes matched by category, capacity, deadline and budget fit.</li>
+<li>LocRank confirms scope, price and turnaround in writing within one business day.</li>
+<li>Paid pilot first, then scale. Payment terms confirmed before work starts.</li>
+</ol></div>
+<p class="fine">Prefer email? <a class="inline" href="mailto:hello@hankloc.com?subject=B2B%20demand">hello@hankloc.com</a> · <a class="inline" href="/white-label/">White-label</a> · <a class="inline" href="/en/checker/">Free checker</a></p>
+</div>
+<script>
+// LocRank B2B matching + quote logic. Pure functions, no network.
+// Capability pools are generic delivery lanes, not named third parties.
+var POOLS = [
+  { id: "locrank-inhouse", name: "LocRank in-house desk", cats: ["short-video","subtitles","localization-tw","game-loc"], capacityPerWeek: 15, minLeadDays: 1, unit: { "short-video": [55, 90], "subtitles": [3, 5], "localization-tw": null, "game-loc": null } },
+  { id: "roster-video", name: "Vetted video roster", cats: ["short-video","subtitles"], capacityPerWeek: 40, minLeadDays: 2, unit: { "short-video": [55, 110], "subtitles": [3, 6] } },
+  { id: "roster-language", name: "Native language roster", cats: ["localization-tw","game-loc","subtitles"], capacityPerWeek: 30, minLeadDays: 2, unit: { "localization-tw": null, "game-loc": null, "subtitles": [3, 6] } },
+  { id: "partner-automation", name: "Automation partner lane", cats: ["ai-automation"], capacityPerWeek: 5, minLeadDays: 5, unit: { "ai-automation": null } },
+  { id: "partner-design", name: "Design partner lane", cats: ["design"], capacityPerWeek: 10, minLeadDays: 3, unit: { "design": null } }
+];
+function matchPools(demand) {
+  return POOLS.filter(function (p) { return p.cats.indexOf(demand.category) >= 0; })
+    .map(function (p) {
+      var score = 50, reasons = ["category match"];
+      if (demand.volume <= p.capacityPerWeek) { score += 20; reasons.push("volume within weekly capacity"); }
+      else { score -= 15; reasons.push("volume above one week capacity, phased delivery"); }
+      if (demand.deadlineDays >= p.minLeadDays) { score += 20; reasons.push("deadline feasible"); }
+      else { score -= 25; reasons.push("deadline tighter than standard lead time"); }
+      var q = quoteFor(p, demand);
+      if (q && demand.budget > 0) {
+        if (demand.budget >= q.low) { score += 10; reasons.push("budget covers estimate low end"); }
+        else { score -= 10; reasons.push("budget below estimate, scope trim needed"); }
+      }
+      return { pool: p.id, name: p.name, score: Math.max(0, Math.min(100, score)), reasons: reasons, quote: q };
+    }).sort(function (a, b) { return b.score - a.score; });
+}
+function quoteFor(pool, demand) {
+  var u = pool.unit[demand.category];
+  if (!u) return null; // priced after brief, no invented number
+  var rush = demand.deadlineDays < pool.minLeadDays + 1 ? 1.3 : 1;
+  return { low: Math.round(u[0] * demand.volume * rush), high: Math.round(u[1] * demand.volume * rush), currency: "USD", rush: rush > 1 };
+}
+if (typeof module !== "undefined") module.exports = { POOLS: POOLS, matchPools: matchPools, quoteFor: quoteFor };
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function capture(email,source){if(email){fetch("https://locrank-checker-api.z2idugagr.workers.dev/v1/lead",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:email,consent:true,source:source})}).catch(function(){})}}
+function runMatch(){
+  var d={category:document.getElementById("d-cat").value,volume:+document.getElementById("d-vol").value||1,deadlineDays:+document.getElementById("d-days").value||7,budget:+document.getElementById("d-budget").value||0};
+  var brief=document.getElementById("d-brief").value,email=document.getElementById("d-email").value;
+  var m=matchPools(d),out="";
+  if(!m.length){out="<p>No standard lane for this category yet. Send the brief and we review manually.</p>"}
+  m.forEach(function(x){out+="<p><span class='score'>"+x.score+"/100</span> "+esc(x.name)+" - "+esc(x.reasons.join("; "))+(x.quote?". Estimate US$"+x.quote.low+" to US$"+x.quote.high+(x.quote.rush?" (rush applied)":"")+".":". Priced after brief review.")+"</p>"});
+  var body="Category: "+d.category+"\nVolume: "+d.volume+"\nDeadline days: "+d.deadlineDays+"\nBudget USD: "+d.budget+"\nBrief: "+brief+"\nEmail: "+email;
+  out+="<p style='margin-top:12px'><a class='inline' href='mailto:hello@hankloc.com?subject="+encodeURIComponent("B2B demand: "+d.category)+"&body="+encodeURIComponent(body)+"'>Send this demand for confirmation</a></p>";
+  document.getElementById("d-result").innerHTML=out;
+  capture(email,"b2b-demand");
+}
+function joinSupplier(){
+  var cat=document.getElementById("s-cat").value,cap=document.getElementById("s-cap").value,days=document.getElementById("s-days").value,link=document.getElementById("s-link").value,email=document.getElementById("s-email").value;
+  var body="Capability: "+cat+"\nWeekly capacity: "+cap+"\nTurnaround days: "+days+"\nPortfolio: "+link+"\nEmail: "+email;
+  document.getElementById("s-result").innerHTML="<p style='margin-top:12px'><a class='inline' href='mailto:hello@hankloc.com?subject="+encodeURIComponent("B2B supplier: "+cat)+"&body="+encodeURIComponent(body)+"'>Send supplier registration</a></p>";
+  capture(email,"b2b-supplier");
+}
+</script>
+</body>
+</html>
