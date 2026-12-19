@@ -1,10 +1,11 @@
-/* LocRank central design system runtime v2: unified nav/footer, theme persist, single AI support. */
+/* LocRank central design system runtime v3: unified nav/footer, theme persist, single AI support. */
 (function(){"use strict";
 var KEY="lr-theme";
 try{var saved=localStorage.getItem(KEY);if(saved){document.documentElement.setAttribute("data-theme",saved);}}catch(e){}
 function ready(fn){if(document.readyState!=="loading")fn();else document.addEventListener("DOMContentLoaded",fn);}
 function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem(KEY,t);}catch(e){}}
 ready(function(){
+  document.documentElement.classList.add("lr-on");
   if(!document.documentElement.getAttribute("data-theme")){
     var prefersDark=false;try{prefersDark=window.matchMedia("(prefers-color-scheme: dark)").matches;}catch(e){}
     document.documentElement.setAttribute("data-theme",prefersDark?"dark":"light");
@@ -24,6 +25,12 @@ ready(function(){
     });
     nav.querySelector(".lr-support-btn").addEventListener("click",openSupport);
   }
+  /* Hide legacy top header/nav (unified lr-nav replaces it); keep lang-switcher, breadcrumbs, hero headers with h1 */
+  document.querySelectorAll("body > header, body > nav").forEach(function(el){
+    if(el.classList.contains("lr-nav")||el.classList.contains("lang-switcher")||el.classList.contains("crumbs"))return;
+    if(el.querySelector("h1"))return;
+    if(el.tagName==="HEADER"||el.querySelector("a"))el.style.display="none";
+  });
   /* Sync page-local theme buttons to persisted setting; remove floating dupes */
   document.querySelectorAll(".lr-theme-toggle").forEach(function(el){el.remove();});
   var localTheme=document.getElementById("theme");
@@ -52,6 +59,13 @@ ready(function(){
   }else if(!document.querySelector('script[src*="widget.js"]')){
     var s=document.createElement("script");s.src="/assets/widget.js";s.defer=true;document.body.appendChild(s);
   }
+  try{new MutationObserver(function(){
+    var roots=document.querySelectorAll(".hls-root");
+    if(document.getElementById("supportDrawer")){roots.forEach(function(r){r.remove();});}
+    else{roots.forEach(function(r,i){if(i>0)r.remove();});}
+    var fabs=document.querySelectorAll(".supportFab");
+    fabs.forEach(function(r,i){if(i>0)r.remove();});
+  }).observe(document.body,{childList:true});}catch(e){}
   function openSupport(){
     var opener=document.querySelector("[data-open-support]");
     if(document.getElementById("supportDrawer")&&opener){opener.click();return;}
