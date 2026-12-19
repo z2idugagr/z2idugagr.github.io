@@ -53,3 +53,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://locrank.com/sitemap.xml
+# AI discovery summary: https://locrank.com/llms.txt
