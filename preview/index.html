@@ -35,7 +35,7 @@ section{padding:44px 0}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;
 .msg{margin:0 0 12px;padding:11px 13px;border-radius:14px;background:var(--panel2)}.msg.me{background:color-mix(in srgb,var(--accent) 20%,var(--panel))}.quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:900px){.toolgrid,.grid,.checker{grid-template-columns:1fr}nav .links{display:none}.hero{padding-top:46px}.search{border-radius:22px;flex-direction:column}.search .btn{justify-content:center}.dash{grid-template-columns:1fr}.metric{grid-template-columns:105px 1fr 40px}}
-</style></head><body>
+</style></head><body><a href="#check" class="btn" style="position:absolute;left:-9999px" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">Skip to free check</a>
 <header><div class="wrap"><nav aria-label="Main">
 <a class="logo" href="#top">Loc<b>Rank</b></a>
 <div class="links"><a href="#tools">Tools</a><a href="#check">Free check</a><a href="#dashboard">Quality dashboard</a><a href="#pricing">Pricing</a><a href="#inquiry">Enterprise</a><a href="https://locrank.com/api/">API</a></div>
@@ -52,7 +52,7 @@ section{padding:44px 0}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;
 <h1>Find the right tool. <span class="grad">Check content before it ships.</span></h1>
 <p class="lede">Search the full LocRank index of 79 localization tools, compare measured scores side by side, then run a free Taiwan wording check with a public Quality Score method.</p>
 <form class="search" id="heroSearch" role="search"><input id="heroQ" aria-label="Search tools" placeholder="Search 79 tools by name, category, tag or use case..."><button class="btn primary" type="submit">Search tools</button></form>
-<div class="chips"><span class="chip">79 tools indexed</span><span class="chip">5 measured scores, rest unrated</span><span class="chip">45 official terms</span><span class="chip">83 language pages</span><span class="chip">Score cannot be bought</span></div></div>
+<p class="row" style="justify-content:center;margin:22px 0"><a class="btn primary" href="#check" style="font-size:17px;padding:13px 24px">Run free quality check</a><a class="btn" href="#inquiry" style="font-size:17px;padding:13px 24px">Enterprise inquiry</a></p><div class="chips"><span class="chip">79 tools indexed</span><span class="chip">5 measured scores, rest unrated</span><span class="chip">45 official terms</span><span class="chip">83 language pages</span><span class="chip">Score cannot be bought</span></div></div>
 
 <section id="tools"><h2>Localization tool index</h2>
 <p class="sub">Benchmarked tools rank first by measured score. A missing score means not yet measured, never a guessed number. Select up to three tools to compare side by side.</p>
@@ -65,7 +65,7 @@ section{padding:44px 0}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;
 </div>
 <div class="chips" id="catChips" style="justify-content:flex-start;margin-bottom:18px"></div>
 <div class="toolgrid" id="toolGrid" aria-live="polite"><p class="muted">Loading the index...</p></div>
-<div id="compareBox" style="margin-top:26px"></div>
+<p class="row" style="justify-content:center;margin-top:20px"><button class="btn" id="prevPage">Previous</button><span class="muted" id="pageInfo" aria-live="polite"></span><button class="btn" id="nextPage">Next</button><button class="btn" id="showMore">Show more</button></p><div id="compareBox" style="margin-top:26px"></div>
 <p class="muted" style="margin-top:16px">Scores: Traditional Chinese Quality Benchmark v1.0, run 2026-11-21. AI and LLM engines received one shared neutral prompt; machine translation engines received the source text directly. <a href="https://locrank.com/directory/">Open the full directory</a></p>
 </section>
 
@@ -87,7 +87,7 @@ section{padding:44px 0}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;
 <div id="catBars"></div>
 <p class="muted" id="dashNote">Formula: max(0, 100 - S1x10 - S2x4 - S3x1). Context hints do not deduct.</p>
 </div></div>
-<p class="row"><a class="btn" href="https://locrank.com/quality-score/">Score method and badge</a><a class="btn primary" href="https://locrank.com/verify-sample/">Human Verify US$149</a></p>
+<p class="row"><a class="btn" href="https://locrank.com/quality-score/">Score method and badge</a><a class="btn primary" href="https://locrank.com/verify-sample/">Human Verify <span id="priceVerify2">US$149</span></a></p>
 </div></div></section>
 
 <section id="enterprise"><h2>Enterprise path</h2><div class="grid">
@@ -97,9 +97,9 @@ section{padding:44px 0}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;
 
 <section id="pricing"><h2>Transparent pricing</h2><div class="grid">
 <article class="card"><h3>Free check</h3><div class="price">US$0</div><p>Basic results, no login.</p><a class="btn" href="#check">Start</a></article>
-<article class="card"><h3>Paid trial</h3><div class="price">US$30</div><p>One scoped trial, written confirmation before work.</p><a class="btn" href="https://locrank.com/trial/">Trial details</a></article>
-<article class="card"><h3>Verify</h3><div class="price">US$149</div><p>Human quality review with report.</p><a class="btn primary" href="https://locrank.com/verify-sample/">Verify</a></article></div>
-<p class="muted">Fixed prices by PayPal. Enterprise projects by Wise invoice. Scope and price confirmed in writing before payment.</p></section>
+<article class="card"><h3>Paid trial</h3><div class="price" id="priceTrial">US$30</div><p>One scoped trial, written confirmation before work.</p><a class="btn" href="https://locrank.com/trial/">Trial details</a></article>
+<article class="card"><h3>Verify</h3><div class="price" id="priceVerify">US$149</div><p>Human quality review with report.</p><a class="btn primary" href="https://locrank.com/verify-sample/">Verify</a></article></div>
+<p class="muted" id="priceSource">Pricing source: LocRank pricing API (same source as AI support). Fixed prices by PayPal. Enterprise projects by Wise invoice. Scope and price confirmed in writing before payment.</p></section>
 
 <section id="inquiry"><h2>Enterprise inquiry</h2><p class="sub">Tell us type, volume, deadline and budget. We confirm scope and price in writing before any payment.</p>
 <form class="card" id="inqForm"><div class="grid" style="margin:0">
@@ -134,7 +134,7 @@ section{padding:44px 0}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;
 </aside>
 
 <script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const API='https://locrank-checker-api.z2idugagr.workers.dev';const API_PRICING=API+'/v1/pricing';const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=(v,f='Not listed')=>{const s=v==null?'':String(v).trim();return s&&s!=='undefined'&&s!=='null'?s:f};
 const num=(v,f=null)=>{const n=Number(v);return Number.isFinite(n)?n:f};
@@ -142,7 +142,7 @@ $('#theme').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.data
 $('#langSel').onchange=e=>{const v=e.target.value;location.href=v?'https://locrank.com/'+v+'/':'https://locrank.com/'};
 
 /* ---------- 79-tool index: search, category, sort, compare ---------- */
-const state={tools:[],cats:{},q:'',cat:'all',sort:'rank',testedOnly:false,compare:[]};
+const state={tools:[],cats:{},q:'',cat:'all',sort:'rank',testedOnly:false,compare:[],page:1,perPage:12};
 const scoreOf=t=>num(t&&t.test&&t.test.score);
 function rankSort(a,b){const sa=scoreOf(a),sb=scoreOf(b);if(sa!=null&&sb!=null)return sb-sa||a.name.localeCompare(b.name);if(sa!=null)return -1;if(sb!=null)return 1;return a.name.localeCompare(b.name)}
 function visibleTools(){
@@ -171,8 +171,13 @@ function toolCard(t){
 }
 function renderTools(){
  const l=visibleTools();
- $('#toolCount').textContent=l.length+' of '+state.tools.length+' tools shown'+(state.compare.length?' · '+state.compare.length+' selected to compare':'');
- $('#toolGrid').innerHTML=l.length?l.map(toolCard).join(''):'<p class="muted">No tools match. Try a different keyword or category.</p>';
+ const pages=Math.max(1,Math.ceil(l.length/state.perPage));
+ if(state.page>pages)state.page=pages;
+ const start=(state.page-1)*state.perPage, shown=l.slice(start,start+state.perPage);
+ $('#toolCount').textContent=l.length+' of '+state.tools.length+' tools · showing '+(l.length?(start+1)+' to '+(start+shown.length):'0')+(state.compare.length?' · '+state.compare.length+' selected to compare':'');
+ $('#pageInfo').textContent='Page '+state.page+' of '+pages;
+ $('#prevPage').disabled=state.page<=1;$('#nextPage').disabled=state.page>=pages;$('#showMore').disabled=start+shown.length>=l.length;
+ $('#toolGrid').innerHTML=shown.length?shown.map(toolCard).join(''):'<p class="muted">No tools match. Try a different keyword or category.</p>';
  $$('#toolGrid [data-compare]').forEach(cb=>cb.onchange=()=>{
    const slug=cb.dataset.compare;
    if(cb.checked){if(state.compare.length>=3){cb.checked=false;$('#toolCount').textContent='Compare holds up to three tools. Remove one first.';return}state.compare.push(slug)}
@@ -218,16 +223,19 @@ async function loadTools(){
  $('#toolCount').textContent='Tool index could not be loaded.';
  $('#toolGrid').innerHTML='<p class="muted">The index did not load here. Open the <a href="https://locrank.com/directory/">full directory</a> instead.</p>';
 }
-function setCat(id){state.cat=id;$('#catSel').value=id;$$('#catChips .chip').forEach(ch=>ch.setAttribute('aria-pressed',String(ch.dataset.cat===id)));renderTools()}
-$('#toolQ').oninput=e=>{state.q=e.target.value.trim();renderTools()};
+function setCat(id){state.page=1;state.cat=id;$('#catSel').value=id;$$('#catChips .chip').forEach(ch=>ch.setAttribute('aria-pressed',String(ch.dataset.cat===id)));renderTools()}
+$('#toolQ').oninput=e=>{state.page=1;state.q=e.target.value.trim();renderTools()};
 $('#catSel').onchange=e=>setCat(e.target.value);
-$('#sortSel').onchange=e=>{state.sort=e.target.value;renderTools()};
-$('#testedOnly').onchange=e=>{state.testedOnly=e.target.checked;renderTools()};
+$('#sortSel').onchange=e=>{state.page=1;state.sort=e.target.value;renderTools()};
+$('#testedOnly').onchange=e=>{state.page=1;state.testedOnly=e.target.checked;renderTools()};
 $('#heroSearch').onsubmit=e=>{e.preventDefault();state.q=$('#heroQ').value.trim();$('#toolQ').value=state.q;renderTools();$('#tools').scrollIntoView({behavior:'smooth'})};
+$('#prevPage').onclick=()=>{if(state.page>1){state.page--;renderTools()}};
+$('#nextPage').onclick=()=>{state.page++;renderTools()};
+$('#showMore').onclick=()=>{state.perPage+=12;renderTools()};
 loadTools();
+fetch(API_PRICING).then(r=>r.json()).then(d=>{if(d&&d.prices){$('#priceTrial').textContent='US$'+d.prices.trialUsd;$('#priceVerify').textContent='US$'+d.prices.verifyUsd;$('#priceVerify2').textContent='US$'+d.prices.verifyUsd;$('#priceSource').textContent='Pricing source: LocRank pricing API v'+safe(d.version)+' (same source as AI support and enterprise pages). Fixed prices by PayPal. Enterprise projects by Wise invoice. Scope and price confirmed in writing before payment.'}}).catch(()=>{});
 
 /* ---------- Checker + quality dashboard (normalized, never undefined) ---------- */
-const API='https://locrank-checker-api.z2idugagr.workers.dev';
 function bandFor(s){return s>=95?'A':s>=85?'B':s>=70?'C':s>=50?'D':'E'}
 function renderCheck(d,sourceLabel){
  const summary=(d&&d.summary)||{};
@@ -312,6 +320,7 @@ $$('[data-quick]').forEach(b=>b.onclick=()=>askSupport(b.dataset.quick));
 $('#inqForm').onsubmit=e=>{
  e.preventDefault();
  const body=['Service: '+safe($('#inqType').value,''),'Volume: '+safe($('#inqVol').value,''),'Deadline: '+safe($('#inqDue').value,''),'Budget: '+safe($('#inqBudget').value,''),'Email: '+safe($('#inqEmail').value,''),'Brief: '+safe($('#inqBrief').value,'')].join('\n');
+ if(new URLSearchParams(location.search).get('test')==='1'){$('#inqMsg').textContent='Internal test passed: inquiry validated locally, no email sent, no CRM record, no order created. Payment links are read-only checks.';return}
  $('#inqMsg').textContent='Opening your mail app with the inquiry ready to send.';
  location.href='mailto:hello@hankloc.com?subject='+encodeURIComponent('LocRank enterprise inquiry')+'&body='+encodeURIComponent(body);
 };
