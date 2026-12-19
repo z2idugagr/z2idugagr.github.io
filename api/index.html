@@ -51,7 +51,7 @@
 <div class="wrap">
   <a class="back" href="/">&larr; LocRank</a>
   <h1>Taiwan wording checker <span class="accent">API</span></h1>
-  <p class="lead">Send Chinese text, get back the Mainland terms and simplified glyphs that read wrong in Taiwan, each with the Taiwan correction, a severity grade, the evidence source, a health score, and the corrected text. The same engine powers the free <a class="inline" href="/checker/">web checker</a> and the <a class="inline" href="/embed/checker/">embed widget</a>. No sign-up and no API key are needed for the free tier.</p>
+  <p class="lead">Send Chinese text, get back the Mainland terms and simplified glyphs that read wrong in Taiwan, each with the Taiwan correction, a severity grade, the evidence source, a health score, and the corrected text. The same engine powers the free <a class="inline" href="/en/checker/?utm_source=api&utm_medium=internal&utm_campaign=checker">web checker</a> and the <a class="inline" href="/embed/checker/">embed widget</a>. No sign-up and no API key are needed for the free tier.</p>
 
   <div class="card">
     <h3>Base URL and status</h3>
@@ -144,7 +144,7 @@ console.log(data.summary.score, data.corrected_text);</code></pre>
   <p>Every free check is logged with a client tag so usage can be split by surface. Only the matched term strings and the character count are logged, never your raw text. Tags in use:</p>
   <table>
     <tr><th>Tag</th><th>Surface</th></tr>
-    <tr><td><code>web-free</code> (and <code>web-free-sample</code>)</td><td>The <a class="inline" href="/checker/">web checker</a> page.</td></tr>
+    <tr><td><code>web-free</code> (and <code>web-free-sample</code>)</td><td>The <a class="inline" href="/en/checker/?utm_source=api&utm_medium=internal&utm_campaign=checker">web checker</a> page.</td></tr>
     <tr><td><code>web-embed</code> (and <code>web-embed-sample</code>)</td><td>The <a class="inline" href="/embed/checker/">embed widget</a>.</td></tr>
     <tr><td><code>web-srt</code>, <code>web-gameui</code></td><td>Subtitle and game UI checker variants.</td></tr>
     <tr><td><code>health-check-entry</code></td><td>Steam URL health check.</td></tr>
