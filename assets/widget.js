@@ -10,10 +10,7 @@
   "use strict";
 
   var scriptTag = document.currentScript;
-  var API =
-    (scriptTag && scriptTag.getAttribute("data-api")) ||
-    window.HANKLOC_CHAT_API ||
-    "";
+  var API = "https://locrank-checker-api.z2idugagr.workers.dev";
   if (!API) {
     if (window.console) console.warn("[LocRank chat] API base URL not configured.");
     return;
@@ -157,7 +154,7 @@
     if (open && !greeted) {
       greeted = true;
       addMsg(
-        "Hi! I'm the LocRank assistant. Ask me to find or compare localization tools, explain our test-based scores (e.g. the Traditional Chinese Quality Benchmark), or about translation / localization services — EN ↔ Traditional Chinese, with a free one-page trial. I reply in your language.\n你好！也可以用繁體中文問我：工具推薦、實測分數，或翻譯／在地化服務都可以。",
+        "Hi! I'm the LocRank assistant. Ask me to run the free Taiwan wording checker (paste: check: your text), explain the Quality Score, quote official prices, or route an enterprise inquiry. I reply in your language.\n你好！也可以用繁體中文問我：工具推薦、實測分數，或翻譯／在地化服務都可以。",
         "hls-bot"
       );
     }
@@ -171,7 +168,7 @@
     addMsg(text, "hls-user");
     sendBtn.disabled = true;
     var pending = addMsg("…", "hls-bot");
-    fetch(API + "/chat", {
+    fetch(API + "/v1/support", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ message: text, history: history }),
@@ -211,10 +208,10 @@
     }
     leadSend.disabled = true;
     leadSend.textContent = "Sending… 送出中";
-    fetch(API + "/lead", {
+    fetch(API + "/v1/support", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: name, email: email, need: need }),
+      body: JSON.stringify({ message: email + " " + name + " " + need }),
     })
       .then(function (r) {
         if (!r.ok) throw new Error("http " + r.status);
