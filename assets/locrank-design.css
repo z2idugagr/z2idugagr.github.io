@@ -1,23 +1,40 @@
-/* LocRank central design system v1 - single source for all pages.
-   Update this file to restyle the whole site. Page content/SEO untouched. */
-:root{--lr-teal:#0fb5a8;--lr-indigo:#5b6cff;--lr-navy:#0d2b52;--lr-accent:#ffc61a;--lr-radius:14px;--lr-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;--lr-focus:#0fb5a8}
+/* LocRank central design system v2 - unified nav/footer/readability. Single source. */
+:root{--lr-teal:#0b7a70;--lr-indigo:#4f46e5;--lr-navy:#0d2b52;--lr-accent:#ffc61a;--lr-radius:14px;--lr-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;--lr-focus:#0b7a70;--lr-bg:#f6f8fc;--lr-surface:#ffffff;--lr-text:#0b1220;--lr-muted:#3f4f66;--lr-line:#c9d6e8}
+html[data-theme="dark"]{--lr-bg:#081426;--lr-surface:#0e2138;--lr-text:#f2f6fc;--lr-muted:#c3d2e6;--lr-line:#2a4566;--lr-teal:#2dd4bf;--lr-focus:#2dd4bf}
 html{scroll-behavior:smooth}
-body{font-family:var(--lr-font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:var(--lr-font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.55}
+html[data-theme="dark"] body{background:var(--lr-bg);color:var(--lr-text)}
+html[data-theme="dark"] a{color:#7dd3fc}
 img,video,iframe{max-width:100%}
-a{transition:color .15s ease,opacity .15s ease}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--lr-focus);outline-offset:2px;border-radius:6px}
-::selection{background:rgba(15,181,168,.28)}
-button,.btn,a.btn,input[type=submit]{border-radius:10px;font-family:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .15s ease,opacity .15s ease}
-button:hover,.btn:hover{transform:translateY(-1px)}
-input,select,textarea{font-family:inherit;border-radius:10px}
-input:focus,select:focus,textarea:focus{border-color:var(--lr-teal)!important;box-shadow:0 0 0 3px rgba(15,181,168,.18)}
-table{border-collapse:collapse}
-th,td{padding:.55em .7em}
+::selection{background:rgba(45,212,191,.35)}
+button,.btn,a.btn,input[type=submit]{border-radius:10px;font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;border-radius:10px;color:var(--lr-text);background:var(--lr-surface)}
+input:focus,select:focus,textarea:focus{border-color:var(--lr-teal)!important;box-shadow:0 0 0 3px rgba(45,212,191,.25)}
+table{border-collapse:collapse}th,td{padding:.55em .7em}
 .card,.panel,.box{border-radius:var(--lr-radius)}
-header,nav{backdrop-filter:saturate(1.2) blur(6px)}
 .lr-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.lr-theme-toggle{position:fixed;inset-inline-start:16px;bottom:16px;z-index:99980;width:44px;height:44px;border-radius:50%;border:1px solid rgba(127,127,127,.35);background:rgba(255,255,255,.9);color:#0d2b52;font-size:18px;box-shadow:0 6px 20px rgba(8,30,58,.25)}
-html[data-theme="dark"] .lr-theme-toggle{background:rgba(13,27,48,.92);color:#ffc61a}
-@media (max-width:860px){body{overflow-x:hidden}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}h1{line-height:1.15}}
+/* Category / filter / chip readability fix (was muted-on-panel, near invisible) */
+.chip,.chips button,.chip button,button.chip,[class*="categor"] button,button[class*="categor"],.filter-btn,.filters button,[data-category],[data-filter]{color:var(--lr-text)!important;background:var(--lr-surface)!important;border:1.5px solid var(--lr-line)!important;font-weight:600!important;opacity:1!important}
+.chip[aria-pressed="true"],.chip.active,.filter-btn.active,[data-category].active,[data-filter].active,[aria-pressed="true"].chip{color:#ffffff!important;background:var(--lr-navy)!important;border-color:var(--lr-navy)!important}
+html[data-theme="dark"] .chip[aria-pressed="true"],html[data-theme="dark"] .chip.active{background:var(--lr-teal)!important;color:#04211d!important;border-color:var(--lr-teal)!important}
+.muted,.muted *{opacity:1}
+/* Unified nav + footer injected by locrank-design.js on every page */
+.lr-nav{position:sticky;top:0;z-index:99970;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:9px 18px;background:var(--lr-navy);color:#fff;font-family:var(--lr-font);box-shadow:0 4px 18px rgba(8,30,58,.25)}
+.lr-nav a{color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.lr-nav a:hover{text-decoration:underline}
+.lr-nav .lr-brand{font-size:19px;font-weight:900;letter-spacing:.2px}
+.lr-nav .lr-brand b{color:var(--lr-accent)}
+.lr-nav .lr-links{display:flex;gap:13px;flex-wrap:wrap;align-items:center}
+.lr-nav .lr-spacer{flex:1}
+.lr-nav .lr-cta{background:var(--lr-accent);color:#1a1400!important;padding:7px 14px;border-radius:999px;font-weight:800}
+.lr-nav button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45);padding:7px 13px;border-radius:999px;font-weight:700;font-size:14px}
+.lr-footer{margin-top:48px;padding:28px 18px;background:var(--lr-navy);color:#dbe7f5;font-family:var(--lr-font);font-size:14px}
+.lr-footer a{color:#fff;font-weight:600}
+.lr-footer .lr-fwrap{max-width:1100px;margin:0 auto;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.lr-footer nav{display:flex;gap:13px;flex-wrap:wrap}
+/* Dedupe: old floating toggle + duplicate support FAB hidden; nav holds the one entry */
+.lr-theme-toggle{display:none!important}
+@media (max-width:860px){body{overflow-x:hidden}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}h1{line-height:1.15}.lr-nav{gap:9px;padding:8px 12px}.lr-nav .lr-links{gap:9px}.lr-nav a{font-size:13px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 [dir="rtl"] body{text-align:right}

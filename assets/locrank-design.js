@@ -1,28 +1,65 @@
-/* LocRank central design system runtime v1: theme toggle + AI support everywhere. */
+/* LocRank central design system runtime v2: unified nav/footer, theme persist, single AI support. */
 (function(){"use strict";
-try{var saved=localStorage.getItem("lr-theme");if(saved)document.documentElement.setAttribute("data-theme",saved);}catch(e){}
+var KEY="lr-theme";
+try{var saved=localStorage.getItem(KEY);if(saved){document.documentElement.setAttribute("data-theme",saved);}}catch(e){}
 function ready(fn){if(document.readyState!=="loading")fn();else document.addEventListener("DOMContentLoaded",fn);}
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem(KEY,t);}catch(e){}}
 ready(function(){
-  if(!document.querySelector(".lr-theme-toggle")){
-    var b=document.createElement("button");b.className="lr-theme-toggle";b.type="button";
-    b.setAttribute("aria-label","Toggle dark or light theme");b.textContent="◐";
-    b.addEventListener("click",function(){
-      var cur=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
-      document.documentElement.setAttribute("data-theme",cur);
-      try{localStorage.setItem("lr-theme",cur);}catch(e){}
-    });
-    document.body.appendChild(b);
+  if(!document.documentElement.getAttribute("data-theme")){
+    var prefersDark=false;try{prefersDark=window.matchMedia("(prefers-color-scheme: dark)").matches;}catch(e){}
+    document.documentElement.setAttribute("data-theme",prefersDark?"dark":"light");
   }
+  /* Unified nav (one per page) */
+  if(!document.querySelector(".lr-nav")){
+    var nav=document.createElement("div");nav.className="lr-nav";nav.setAttribute("role","navigation");nav.setAttribute("aria-label","LocRank");
+    nav.innerHTML='<a class="lr-brand" href="/">Loc<b>Rank</b></a>'
+      +'<span class="lr-links"><a href="/checker/">Free check</a><a href="/directory/">Tools</a><a href="/quality-score/">Quality Score</a><a href="/pricing/">Pricing</a><a href="/b2b/">Enterprise</a><a href="/api/">API</a><a href="https://hankloc.com/">HankLoc</a></span>'
+      +'<span class="lr-spacer"></span>'
+      +'<button type="button" class="lr-theme-btn" aria-label="Toggle dark or light theme">Theme</button>'
+      +'<button type="button" class="lr-support-btn">AI support</button>'
+      +'<a class="lr-cta" href="/trial/">Trial US$30</a>';
+    document.body.insertBefore(nav,document.body.firstChild);
+    nav.querySelector(".lr-theme-btn").addEventListener("click",function(){
+      setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+    });
+    nav.querySelector(".lr-support-btn").addEventListener("click",openSupport);
+  }
+  /* Sync page-local theme buttons to persisted setting; remove floating dupes */
+  document.querySelectorAll(".lr-theme-toggle").forEach(function(el){el.remove();});
+  var localTheme=document.getElementById("theme");
+  if(localTheme){localTheme.addEventListener("click",function(){
+    setTimeout(function(){try{localStorage.setItem(KEY,document.documentElement.getAttribute("data-theme"));}catch(e){}},0);
+  });}
+  /* Unified footer (one per page) */
+  if(!document.querySelector(".lr-footer")){
+    var f=document.createElement("footer");f.className="lr-footer";
+    f.innerHTML='<div class="lr-fwrap"><div><strong>LocRank</strong> - Localization QA for brands entering Asia.<br>Fixed prices by PayPal. Enterprise by Wise invoice. Scope confirmed in writing before payment.</div>'
+      +'<nav><a href="/checker/">Free check</a><a href="/trial/">Paid trial</a><a href="/verify-sample/">Verify US$149</a><a href="/pricing/">Pricing</a><a href="/b2b/">Enterprise inquiry</a><a href="/white-label/">White-label</a><a href="/api/">API</a><a href="mailto:hello@hankloc.com">hello@hankloc.com</a></nav></div>';
+    document.body.appendChild(f);
+  }
+  /* Tables scroll on mobile */
   document.querySelectorAll("table").forEach(function(t){
     if(t.parentElement&&!t.parentElement.classList.contains("lr-table-wrap")){
       var w=document.createElement("div");w.className="lr-table-wrap";
       t.parentElement.insertBefore(w,t);w.appendChild(t);
     }
   });
-  // AI support on every page: load shared widget unless already present.
-  if(!document.querySelector(".hls-root")&&!document.querySelector('script[src*="widget.js"]')){
-    var s=document.createElement("script");s.src="/assets/widget.js";s.defer=true;
-    document.body.appendChild(s);
+  /* Single AI support: page drawer wins; otherwise load widget once; drop duplicates */
+  var hasDrawer=!!document.getElementById("supportDrawer");
+  if(hasDrawer){
+    document.querySelectorAll(".hls-root").forEach(function(el){el.remove();});
+    document.querySelectorAll('script[src*="widget.js"]').forEach(function(el){el.remove();});
+  }else if(!document.querySelector('script[src*="widget.js"]')){
+    var s=document.createElement("script");s.src="/assets/widget.js";s.defer=true;document.body.appendChild(s);
+  }
+  function openSupport(){
+    var opener=document.querySelector("[data-open-support]");
+    if(document.getElementById("supportDrawer")&&opener){opener.click();return;}
+    var roots=document.querySelectorAll(".hls-root");
+    roots.forEach(function(r,i){if(i>0)r.remove();});
+    var btn=document.querySelector(".hls-root button");
+    if(btn){btn.click();return;}
+    window.location.href="mailto:hello@hankloc.com?subject=LocRank%20support";
   }
 });
 })();
