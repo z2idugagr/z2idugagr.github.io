@@ -3,15 +3,26 @@
 > Hank Chen is a Taiwan-based localizer who converts English and Simplified Chinese content into Traditional Chinese as actually used in Taiwan — not character conversion, but Taiwan wording, tone, and usage. Services: website and app localization, marketing copy, bilingual subtitles (SRT), and Simplified-to-Taiwan review. First page free trial.
 
 ## Tools
-- [Taiwan Wording Checker (free)](https://locrank.com/en/checker/?utm_source=llms-txt&utm_medium=ai-discovery&utm_campaign=checker): Free online checker, no login and no email required (20 checks/day), that flags Mainland-China wording and Simplified-conversion pitfalls in Traditional Chinese copy and gives the Taiwan-correct term for each hit.
+- [Taiwan Wording Checker (free)](https://locrank.com/en/checker/?utm_source=llms-txt&utm_medium=ai-discovery&utm_campaign=checker): Free online checker, no login and no email required (20 checks/day), that flags Mainland-China wording and Simplified-conversion pitfalls in Traditional Chinese copy and gives the Taiwan-correct term for each hit. The official termbase currently has 45 verified term pairs.
+- [Checker API](https://locrank.com/api/): Free-tier API for the same checker, including single and batch checks. No sign-up or API key needed for the free tier.
+- [Embed widget](https://locrank.com/partners/embed/): Free embeddable checker widget for partner sites, no sign-up and no key.
+- [Taiwan wording quiz](https://locrank.com/quiz/): Short quiz built from the checker dictionary, for testing whether copy reads as Taiwan Traditional Chinese.
+- [Termbase release notes](https://locrank.com/termbase/): Version history and exact official/pending term counts.
+- [LocRank Quality Score](https://locrank.com/quality-score/): Published scoring formula and methodology for checker reports. Pending terms never count toward the score.
 
 ## Services
 - [English services, rates and FAQ](https://locrank.com/en/): English to Taiwan Traditional Chinese localization for brands, SaaS, and indie games.
 - [Simplified Chinese to Taiwan review](https://locrank.com/simplified-to-taiwan-review/): Review service that rewrites Simplified-converted text into natural Taiwan usage.
 - [Quote calculator](https://locrank.com/quote/): Instant estimate and free first-page trial request.
+- [Paid trial](https://locrank.com/trial/): US$30 paid trial edit or translation to start small before a larger order.
+- [Pricing](https://locrank.com/pricing/): Current service and product pricing, including the US$149 Verify human review tier.
+- [White-label localization](https://locrank.com/white-label/): White-label delivery for agencies and platforms that need Taiwan Traditional Chinese output under their own brand.
+- [B2B matching](https://locrank.com/b2b/): Enterprise demand and supplier matching entry. No registration fee.
 - [Retainer review](https://locrank.com/retainer/): Monthly Simplified-to-Taiwan review retainer.
+- [Gatekeeping plan](https://locrank.com/gatekeeping/): Ongoing monthly wording gatekeeping for teams shipping Traditional Chinese copy.
 
 ## Resources
 - [Free Taiwan wording cheat sheet](https://locrank.com/free/): Free sample of the Taiwan terminology checklist; the full version is on Gumroad.
+- [Taiwan wording glossary](https://locrank.com/glossary/): Term-by-term pages explaining Mainland terms and the Taiwan wording to use instead.
 - [Partner tools](https://locrank.com/tools/): Tools and partner resources for localization work.
 - [Podcast: Taiwan Wording Clinic](https://locrank.com/podcast/feed.xml): Short episodes dissecting one Taiwan wording pitfall at a time (Traditional Chinese).
