@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>台灣用詞挑戰｜10 題測你的台灣用詞程度，免費不用登入｜LocRank</title>
-<meta name="description" content="大陸用詞換成台灣說法，你答得出來嗎？10 題選擇題立即開始，不用登入、不用留 email，答完看分數與 S 到 D 等級，還能產生挑戰連結邀朋友比一比。" />
+<meta name="description" content="大陸用詞換成台灣說法，你答得出來嗎？10 題選擇題立即開始，不用登入、不用留 email，答完看分數與 S 到 D 等級，還能產生挑戰連結邀朋友比一比，填暱稱登上排行榜。" />
 <script type="text/javascript">
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zju3bk7mj0");
 </script>
@@ -159,8 +159,27 @@
         <button type="button" data-share="copy">複製連結</button>
       </div>
       <p class="fine" id="shareMsg" aria-live="polite"></p>
+      <div id="boardSubmit" style="margin-top:18px;border-top:1px solid #1F403A;padding-top:16px;">
+        <p><strong>登上排行榜</strong>（只填暱稱，不用 email；同暱稱保留最高分）</p>
+        <div class="challenge-link-row" style="margin-top:10px;">
+          <input type="text" id="boardName" maxlength="24" placeholder="你的暱稱（最多 24 字）" autocomplete="nickname" />
+          <button class="primary" type="button" id="boardSubmitBtn">送出成績上榜</button>
+        </div>
+        <p class="fine" id="boardMsg" aria-live="polite"></p>
+      </div>
       <div class="replay-row"><button class="primary" id="replayBtn" type="button">再玩一次（重新抽題）</button></div>
     </div>
+  </section>
+  <section id="leaderboardBox" aria-live="polite" style="margin-top:22px;border:1px solid #1F403A;border-radius:16px;padding:20px;">
+    <h2>台灣用詞挑戰排行榜</h2>
+    <p style="color:#B9CADA;margin-top:6px;">免費挑戰、暱稱上榜。分數為玩家自報成績，排行榜只顯示暱稱與分數，不含 email。</p>
+    <div class="share-row" style="margin-top:12px;">
+      <button type="button" id="boardWeekBtn">本週排行</button>
+      <button type="button" id="boardAllBtn">歷史排行</button>
+    </div>
+    <p class="fine" id="boardStats" style="margin-top:10px;">排行榜載入中…</p>
+    <ol id="boardList" style="margin:12px 0 0 22px;line-height:2;"></ol>
+    <p class="fine" style="margin-top:10px;">想贏過榜上的人？答完 10 題，填暱稱送出，再把挑戰連結分享給朋友。</p>
   </section>
   <div data-locrank-reco="quiz" data-lang="zh"></div>
   <script src="/assets/reco.js" defer></script>
@@ -640,6 +659,54 @@ if (state.challenge){
     challenge_score: state.challenge.score, challenge_grade: state.challenge.grade });
 }
 startQuiz(false);
+
+// Leaderboard: nickname-only, self-reported scores, no email/PII.
+function renderBoard(data){
+  var list = el("boardList"); list.innerHTML = "";
+  var rows = (data && data.board) || [];
+  if (!rows.length){
+    var li = document.createElement("li");
+    li.textContent = "還沒有人上榜，第一名等你來拿。";
+    list.appendChild(li);
+  }
+  rows.forEach(function(r, i){
+    var li = document.createElement("li");
+    var medal = i === 0 ? "🥇 " : i === 1 ? "🥈 " : i === 2 ? "🥉 " : "";
+    li.textContent = medal + r.name + " — " + r.score + " 分（" + r.grade + " 級，答對 " + r.correct + "/10）";
+    list.appendChild(li);
+  });
+  el("boardStats").textContent = (data.period === "week" ? "本週" : "歷史") + "排行 · 已有 "
+    + (data.players || 0) + " 位玩家上榜 · 累計送出 " + (data.plays || 0) + " 次成績";
+}
+function loadBoard(period){
+  fetch(API_BASE + "/v1/challenge/leaderboard?period=" + period)
+    .then(function(r){ if (!r.ok) throw new Error("board_" + r.status); return r.json(); })
+    .then(renderBoard)
+    .catch(function(){ el("boardStats").textContent = "排行榜暫時載入失敗，挑戰與分享不受影響。"; });
+}
+el("boardWeekBtn").addEventListener("click", function(){ loadBoard("week"); });
+el("boardAllBtn").addEventListener("click", function(){ loadBoard("all"); });
+el("boardSubmitBtn").addEventListener("click", function(){
+  var name = (el("boardName").value || "").trim();
+  var msg = el("boardMsg");
+  if (!state.finished){ msg.textContent = "先答完 10 題再上榜。"; return; }
+  if (!name){ msg.textContent = "填一個暱稱就能上榜，不用 email。"; return; }
+  var btn = el("boardSubmitBtn"); btn.disabled = true; msg.textContent = "送出中…";
+  fetch(API_BASE + "/v1/challenge/score", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ name: name, score: state.score, correct: state.correct, total: QUIZ_LENGTH })
+  }).then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error || r.status); return d; }); })
+    .then(function(d){
+      msg.textContent = "上榜成功！你目前歷史第 " + d.rank_all + " 名、本週第 " + d.rank_week
+        + " 名。把挑戰連結分享給朋友，看誰贏你。";
+      track("leaderboard_submit", { product: "quiz", score: state.score, rank: d.rank_all });
+      renderBoard({ period: "all", board: d.board, players: d.players, plays: d.plays });
+      el("leaderboardBox").scrollIntoView({ behavior: "smooth", block: "start" });
+    })
+    .catch(function(){ msg.textContent = "送出失敗，成績與分享不受影響，請稍後再試。暱稱不能含連結或 email。"; })
+    .then(function(){ btn.disabled = false; });
+});
+loadBoard("week");
 </script>
 <script src="/assets/widget.js" data-api="https://hankloc-ai-support.z2idugagr.workers.dev" defer></script>
 <script src="/assets/lang-switch.js" defer></script>
