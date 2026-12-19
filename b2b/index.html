@@ -49,7 +49,7 @@ a.inline{color:#2DD4BF;font-weight:700}
 <label>Work email</label><input id="d-email" type="email" placeholder="you@company.com" />
 <button onclick="runMatch()">Match and estimate</button>
 <div id="d-result"></div>
-<p class="fine">Estimates use standard lane pricing where published (video from US$55 per video, subtitles US$3 to 5 per minute). Other categories are priced after brief review. An estimate is not a binding quote.</p>
+<p class="fine">Estimates use standard lane pricing where published (video from US$55 per video, English-to-Taiwan Traditional subtitle translation including timing US$6 per minute, US$30 minimum). Other categories are priced after brief review. An estimate is not a binding quote.</p>
 </div>
 
 <h2>2. Join as a supplier</h2>
@@ -85,9 +85,9 @@ a.inline{color:#2DD4BF;font-weight:700}
 // LocRank B2B matching + quote logic. Pure functions, no network.
 // Capability pools are generic delivery lanes, not named third parties.
 var POOLS = [
-  { id: "locrank-inhouse", name: "LocRank in-house desk", cats: ["short-video","subtitles","localization-tw","game-loc"], capacityPerWeek: 15, minLeadDays: 1, unit: { "short-video": [55, 90], "subtitles": [3, 5], "localization-tw": null, "game-loc": null } },
-  { id: "roster-video", name: "Vetted video roster", cats: ["short-video","subtitles"], capacityPerWeek: 40, minLeadDays: 2, unit: { "short-video": [55, 110], "subtitles": [3, 6] } },
-  { id: "roster-language", name: "Native language roster", cats: ["localization-tw","game-loc","subtitles"], capacityPerWeek: 30, minLeadDays: 2, unit: { "localization-tw": null, "game-loc": null, "subtitles": [3, 6] } },
+  { id: "locrank-inhouse", name: "LocRank in-house desk", cats: ["short-video","subtitles","localization-tw","game-loc"], capacityPerWeek: 15, minLeadDays: 1, unit: { "short-video": [55, 90], "subtitles": [6, 6], "localization-tw": null, "game-loc": null } },
+  { id: "roster-video", name: "Vetted video roster", cats: ["short-video","subtitles"], capacityPerWeek: 40, minLeadDays: 2, unit: { "short-video": [55, 110], "subtitles": [6, 6] } },
+  { id: "roster-language", name: "Native language roster", cats: ["localization-tw","game-loc","subtitles"], capacityPerWeek: 30, minLeadDays: 2, unit: { "localization-tw": null, "game-loc": null, "subtitles": [6, 6] } },
   { id: "partner-automation", name: "Automation partner lane", cats: ["ai-automation"], capacityPerWeek: 5, minLeadDays: 5, unit: { "ai-automation": null } },
   { id: "partner-design", name: "Design partner lane", cats: ["design"], capacityPerWeek: 10, minLeadDays: 3, unit: { "design": null } }
 ];
@@ -111,7 +111,7 @@ function quoteFor(pool, demand) {
   var u = pool.unit[demand.category];
   if (!u) return null; // priced after brief, no invented number
   var rush = demand.deadlineDays < pool.minLeadDays + 1 ? 1.3 : 1;
-  return { low: Math.round(u[0] * demand.volume * rush), high: Math.round(u[1] * demand.volume * rush), currency: "USD", rush: rush > 1 };
+  var low = Math.round(u[0] * demand.volume * rush), high = Math.round(u[1] * demand.volume * rush); if (demand.category === "subtitles") { low = Math.max(30, low); high = Math.max(30, high); } return { low: low, high: high, currency: "USD", rush: rush > 1 };
 }
 if (typeof module !== "undefined") module.exports = { POOLS: POOLS, matchPools: matchPools, quoteFor: quoteFor };
 
