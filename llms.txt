@@ -3,7 +3,7 @@
 > Hank Chen is a Taiwan-based localizer who converts English and Simplified Chinese content into Traditional Chinese as actually used in Taiwan — not character conversion, but Taiwan wording, tone, and usage. Services: website and app localization, marketing copy, bilingual subtitles (SRT), and Simplified-to-Taiwan review. First page free trial.
 
 ## Tools
-- [Taiwan Wording Checker (free)](https://locrank.com/checker/): Free online checker that flags 42 common Mainland-China wording and Simplified-conversion pitfalls and gives the Taiwan-correct term.
+- [Taiwan Wording Checker (free)](https://locrank.com/en/checker/?utm_source=llms-txt&utm_medium=ai-discovery&utm_campaign=checker): Free online checker, no login and no email required (20 checks/day), that flags Mainland-China wording and Simplified-conversion pitfalls in Traditional Chinese copy and gives the Taiwan-correct term for each hit.
 
 ## Services
 - [English services, rates and FAQ](https://locrank.com/en/): English to Taiwan Traditional Chinese localization for brands, SaaS, and indie games.
