@@ -1,99 +1,320 @@
 <!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LocRank Preview | Localization QA for brands entering Asia</title><meta name="description" content="Preview design system. Free Taiwan wording check, Quality Score, Verify and white-label production.">
+<title>LocRank Preview | Localization tools, quality checks and enterprise QA</title>
+<meta name="description" content="Preview: search 79 localization tools, compare measured scores, run a free Taiwan wording check, and start an enterprise inquiry.">
 <meta name="robots" content="noindex,nofollow">
 <style>
-:root{--bg:#07090d;--panel:#0e1219;--panel2:#121926;--line:#1f2a3d;--text:#eef2f8;--muted:#9aa8bd;--accent:#5eead4;--accent2:#818cf8;--warn:#fbbf24;--bad:#fb7185;--ok:#34d399;--radius:18px;--max:1180px;--shadow:0 24px 70px rgba(0,0,0,.45)}
-html[data-theme=light]{--bg:#f6f8fc;--panel:#fff;--panel2:#eef2f9;--line:#dbe3ef;--text:#0b1220;--muted:#52637a;--accent:#0f766e;--accent2:#4f46e5;--shadow:0 24px 60px rgba(15,35,70,.14)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;background:radial-gradient(900px 500px at 80% -10%,rgba(94,234,212,.16),transparent 60%),radial-gradient(800px 500px at 0 0,rgba(129,140,248,.16),transparent 55%),var(--bg);color:var(--text)}
+:root{--bg:#07090d;--panel:#0e1219;--panel2:#121926;--line:#22304a;--text:#eef2f8;--muted:#9aa8bd;--accent:#5eead4;--accent2:#818cf8;--warn:#fbbf24;--bad:#fb7185;--ok:#34d399;--radius:18px;--max:1220px;--shadow:0 24px 70px rgba(0,0,0,.45)}
+html[data-theme=light]{--bg:#f6f8fc;--panel:#fff;--panel2:#eef2f9;--line:#d7e0ee;--text:#0b1220;--muted:#52637a;--accent:#0f766e;--accent2:#4f46e5;--shadow:0 24px 60px rgba(15,35,70,.14)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;background:radial-gradient(900px 500px at 80% -10%,rgba(94,234,212,.15),transparent 60%),radial-gradient(800px 500px at 0 0,rgba(129,140,248,.15),transparent 55%),var(--bg);color:var(--text)}
 a{color:inherit}.wrap{max-width:var(--max);margin:auto;padding:0 20px}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;gap:22px;height:64px}.logo{font-weight:900;letter-spacing:-.03em;font-size:22px}.logo b{color:var(--accent)}nav .links{display:flex;gap:18px;margin-inline-start:auto;color:var(--muted);font-size:14px}nav a{text-decoration:none}nav a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none;cursor:pointer;transition:.18s}.btn:hover{transform:translateY(-1px);border-color:var(--accent)}.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06121a;border:0}html[data-theme=light] .btn.primary{color:#fff}
-.hero{padding:84px 0 44px;text-align:center}.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
-h1{font-size:clamp(40px,7vw,76px);line-height:.98;letter-spacing:-.05em;margin:16px auto;max-width:920px}h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{color:var(--muted);font-size:clamp(17px,2.4vw,21px);max-width:760px;margin:auto}
-.search{max-width:760px;margin:34px auto 12px;display:flex;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px;box-shadow:var(--shadow)}.search input{flex:1;background:transparent;border:0;color:var(--text);font-size:17px;padding:0 16px;outline:0;min-width:0}
-.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted);font-size:13px;background:var(--panel)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}.card h3{margin:8px 0}.card p{color:var(--muted)}.icon{font-size:26px}
-section{padding:46px 0}h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.035em;margin:0 0 10px}.sub{color:var(--muted);max-width:760px}
-.checker{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}textarea{width:100%;min-height:150px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:16px;font:inherit;resize:vertical}
-.score{font-size:72px;font-weight:900;letter-spacing:-.05em;line-height:1}.band{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(52,211,153,.16);color:var(--ok);font-weight:800}
-.bar{height:10px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:8px 0 16px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .5s}
-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}th,td{padding:14px 16px;text-align:start;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}tr:last-child td{border:0}
-.price{font-size:34px;font-weight:900}.muted{color:var(--muted)}footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted)}
-.support{position:fixed;inset-inline-end:20px;bottom:20px;z-index:30}.tokens{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.sw{height:56px;border-radius:14px;border:1px solid var(--line)}
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding:8px 0}.logo{font-weight:900;letter-spacing:-.03em;font-size:22px;text-decoration:none}.logo b{color:var(--accent)}
+nav .links{display:flex;gap:16px;margin-inline-start:auto;color:var(--muted);font-size:14px;flex-wrap:wrap}nav a{text-decoration:none}nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 15px;border-radius:999px;font-weight:700;text-decoration:none;cursor:pointer;font:inherit;font-size:14px}.btn:hover{border-color:var(--accent)}.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06121a;border:0}html[data-theme=light] .btn.primary{color:#fff}
+select,input,textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px}select:focus,input:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+.hero{padding:70px 0 30px;text-align:center}.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(38px,6.5vw,72px);line-height:1;letter-spacing:-.05em;margin:16px auto;max-width:940px}h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:clamp(17px,2.4vw,21px);max-width:800px;margin:auto}
+.search{max-width:780px;margin:32px auto 12px;display:flex;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px;box-shadow:var(--shadow)}.search input{flex:1;background:transparent;border:0;font-size:17px;padding:0 16px;min-width:0}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted);font-size:13px;background:var(--panel);cursor:pointer;font:inherit}.chip[aria-pressed=true]{color:#06121a;background:var(--accent);border-color:transparent;font-weight:800}html[data-theme=light] .chip[aria-pressed=true]{color:#fff}
+section{padding:44px 0}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;margin:0 0 10px}.sub{color:var(--muted);max-width:820px}.muted{color:var(--muted)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0}.controls input[type=search]{flex:1;min-width:220px}.controls label{display:flex;gap:8px;align-items:center;color:var(--muted)}
+.toolgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}.card h3{margin:6px 0}.card p{color:var(--muted)}
+.toolcard{display:flex;flex-direction:column;gap:8px}.toolcard .grow{flex:1}.meta{font-size:13px;color:var(--muted)}.scorepill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:13px;background:rgba(52,211,153,.16);color:var(--ok)}.scorepill.none{background:var(--panel2);color:var(--muted)}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row .spacer{flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}table{width:100%;border-collapse:collapse;min-width:640px}th,td{padding:13px 15px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.07em}tr:last-child td{border:0}
+.checker{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}textarea{width:100%;min-height:150px;resize:vertical}
+.dash{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:center}.gauge{position:relative;width:170px;height:170px;margin:auto}.gauge svg{transform:rotate(-90deg)}.gauge .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.gauge .num b{font-size:52px;line-height:1;letter-spacing:-.04em}
+.bar{height:10px;background:var(--panel2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .5s}.bar.warn i{background:var(--warn)}.bar.bad i{background:var(--bad)}
+.metric{display:grid;grid-template-columns:130px 1fr 44px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.price{font-size:34px;font-weight:900}footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted)}
+.supportFab{position:fixed;inset-inline-end:20px;bottom:20px;z-index:60;box-shadow:var(--shadow)}
+.drawer{position:fixed;top:0;inset-inline-end:0;height:100dvh;width:min(430px,100vw);z-index:70;background:var(--panel);border-inline-start:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}html[dir=rtl] .drawer{transform:translateX(-105%)}.drawer.open{transform:none}
+.drawer header{position:static;padding:16px 18px;display:flex;align-items:center;gap:10px}.drawer .body{flex:1;overflow:auto;padding:16px 18px}.drawer .foot{padding:14px 18px;border-top:1px solid var(--line)}
+.msg{margin:0 0 12px;padding:11px 13px;border-radius:14px;background:var(--panel2)}.msg.me{background:color-mix(in srgb,var(--accent) 20%,var(--panel))}.quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media(max-width:860px){.grid,.checker,.tokens{grid-template-columns:1fr}nav .links{display:none}.hero{padding-top:52px}.search{border-radius:22px;flex-direction:column}.search .btn{justify-content:center}}
+@media(max-width:900px){.toolgrid,.grid,.checker{grid-template-columns:1fr}nav .links{display:none}.hero{padding-top:46px}.search{border-radius:22px;flex-direction:column}.search .btn{justify-content:center}.dash{grid-template-columns:1fr}.metric{grid-template-columns:105px 1fr 40px}}
 </style></head><body>
-<header><div class="wrap"><nav aria-label="Main"><a class="logo" href="#">Loc<b>Rank</b></a><div class="links"><a href="#check">Free check</a><a href="#compare">Compare</a><a href="#enterprise">Enterprise</a><a href="#pricing">Pricing</a><a href="https://locrank.com/api/">API</a></div><button class="btn" id="theme" aria-label="Toggle theme">◐ Theme</button><a class="btn primary" href="#check">Check free</a></nav></div></header>
-<main class="wrap">
+<header><div class="wrap"><nav aria-label="Main">
+<a class="logo" href="#top">Loc<b>Rank</b></a>
+<div class="links"><a href="#tools">Tools</a><a href="#check">Free check</a><a href="#dashboard">Quality dashboard</a><a href="#pricing">Pricing</a><a href="#inquiry">Enterprise</a><a href="https://locrank.com/api/">API</a></div>
+<label class="muted" style="font-size:13px">Language <select id="langSel" aria-label="Language pages">
+<option value="">English</option><option value="zh-tw">繁體中文</option><option value="zh-cn">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option>
+</select></label>
+<button class="btn" id="theme" aria-label="Toggle theme">Theme</button>
+<button class="btn" data-open-support>AI support</button>
+<a class="btn primary" href="#check">Check free</a>
+</nav></div></header>
+
+<main class="wrap" id="top">
 <div class="hero"><div class="eyebrow">Localization QA · Asia market entry</div>
-<h1>Check content before it ships. <span class="grad">Enter Asia with confidence.</span></h1>
-<p class="lede">Free Taiwan wording check in 30 seconds. Public Quality Score method, human Verify, API, embed and white-label production for games and brands.</p>
-<form class="search" id="searchForm" role="search"><input id="q" aria-label="Search tools" placeholder="Search tools, checks, API, pricing..."><button class="btn primary" type="submit">Search</button></form>
-<div class="chips"><span class="chip">No login for free check</span><span class="chip">45 official terms</span><span class="chip">83 language pages</span><span class="chip">Score cannot be bought</span></div></div>
+<h1>Find the right tool. <span class="grad">Check content before it ships.</span></h1>
+<p class="lede">Search the full LocRank index of 79 localization tools, compare measured scores side by side, then run a free Taiwan wording check with a public Quality Score method.</p>
+<form class="search" id="heroSearch" role="search"><input id="heroQ" aria-label="Search tools" placeholder="Search 79 tools by name, category, tag or use case..."><button class="btn primary" type="submit">Search tools</button></form>
+<div class="chips"><span class="chip">79 tools indexed</span><span class="chip">5 measured scores, rest unrated</span><span class="chip">45 official terms</span><span class="chip">83 language pages</span><span class="chip">Score cannot be bought</span></div></div>
 
-<div class="grid" id="results">
-<article class="card" data-k="checker taiwan wording free"><div class="icon">✓</div><h3>Taiwan Wording Checker</h3><p>Catch mainland wording and Simplified residue. Context guards protect correct usage such as restaurant menus.</p><a class="btn" href="https://locrank.com/checker/">Open checker</a></article>
-<article class="card" data-k="quality score badge verify"><div class="icon">◎</div><h3>Quality Score</h3><p>Reproducible lqs-v1 formula, public history, expiring badge tied to the exact checked text hash.</p><a class="btn" href="https://locrank.com/quality-score/">View method</a></article>
-<article class="card" data-k="enterprise b2b white label api"><div class="icon">⬡</div><h3>Enterprise and API</h3><p>Batch checks, embed widget, GitHub Action, B2B matching and white-label production.</p><a class="btn" href="https://locrank.com/b2b/">Start inquiry</a></article>
+<section id="tools"><h2>Localization tool index</h2>
+<p class="sub">Benchmarked tools rank first by measured score. A missing score means not yet measured, never a guessed number. Select up to three tools to compare side by side.</p>
+<div class="controls">
+<input type="search" id="toolQ" aria-label="Search tools" placeholder="Search name, vendor, tag, best for...">
+<select id="catSel" aria-label="Category"><option value="all">All categories</option></select>
+<select id="sortSel" aria-label="Sort"><option value="rank">Sort: rank</option><option value="score">Sort: measured score</option><option value="name">Sort: name A to Z</option></select>
+<label><input type="checkbox" id="testedOnly"> Benchmarked only</label>
+<span class="muted" id="toolCount" aria-live="polite">Loading the index...</span>
 </div>
+<div class="chips" id="catChips" style="justify-content:flex-start;margin-bottom:18px"></div>
+<div class="toolgrid" id="toolGrid" aria-live="polite"><p class="muted">Loading the index...</p></div>
+<div id="compareBox" style="margin-top:26px"></div>
+<p class="muted" style="margin-top:16px">Scores: Traditional Chinese Quality Benchmark v1.0, run 2026-11-21. AI and LLM engines received one shared neutral prompt; machine translation engines received the source text directly. <a href="https://locrank.com/directory/">Open the full directory</a></p>
+</section>
 
-<section id="check"><h2>Try the check</h2><p class="sub">Live check via LocRank API, full official termbase (45 terms) with context guards. Falls back to local sample if API unreachable.</p>
-<div class="checker"><div class="card"><label for="txt"><strong>Your copy</strong></label><textarea id="txt">餐廳的菜單很好，搜索用戶的短信默認開啟。</textarea><p><button class="btn primary" id="run">Run check</button> <span class="muted" id="hits"></span></p><p id="fixed" aria-live="polite"></p></div>
-<div class="card"><div class="muted">LocRank Quality Score</div><div class="score" id="score">–</div><span class="band" id="band">Ready</span><div class="bar"><i id="bar" style="width:0%"></i></div><p class="muted">Formula: max(0, 100 − S1×10 − S2×4 − S3×1). Context hints do not deduct.</p><a class="btn" href="https://locrank.com/verify-sample/">Human Verify US$149</a></div></div></section>
-
-<section id="compare"><h2>Compare honestly</h2><p class="sub">Only measured scores are published. Unmeasured tools stay unrated, never invented.</p>
-<table><thead><tr><th>Capability</th><th>LocRank</th><th>Generic translator</th><th>Human review</th></tr></thead><tbody>
-<tr><td>Taiwan wording context guards</td><td>Yes</td><td>Usually no</td><td>Yes</td></tr>
-<tr><td>Public score method</td><td>lqs-v1</td><td>Not published</td><td>Report based</td></tr>
-<tr><td>API, embed, GitHub Action</td><td>Yes</td><td>Varies</td><td>No</td></tr>
-<tr><td>Semantic and cultural judgment</td><td>Verify add-on</td><td>Limited</td><td>Yes</td></tr></tbody></table></section>
+<section id="check"><h2>Try the check</h2><p class="sub">Live check via the LocRank API, full official termbase (45 terms) with context guards. Correct usage such as a restaurant menu or the mass of an object is protected, not flagged.</p>
+<div class="checker">
+<div class="card"><label for="txt"><strong>Your copy</strong></label>
+<textarea id="txt">餐廳的菜單和物體的質量很好，搜索用戶的短信默認開啟。</textarea>
+<p class="row"><button class="btn primary" id="run">Run check</button><span class="muted" id="checkStatus" aria-live="polite"></span></p>
+<p><strong>Corrected:</strong> <span id="fixed" aria-live="polite">Not run yet.</span></p>
+<div id="hitList"></div></div>
+<div class="card" id="dashboard"><h3 style="margin-top:0">Quality analysis dashboard</h3>
+<div class="dash">
+<div class="gauge" role="img" aria-label="Quality Score gauge"><svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="74" fill="none" stroke="var(--panel2)" stroke-width="14"/><circle id="gaugeArc" cx="85" cy="85" r="74" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465"/></svg>
+<div class="num"><b id="score">-</b><span class="muted">Quality Score</span><span class="scorepill" id="band">Ready</span></div></div>
+<div>
+<div class="metric"><span>S1 critical</span><div class="bar bad"><i id="barS1" style="width:0%"></i></div><b id="nS1">0</b></div>
+<div class="metric"><span>S2 wording</span><div class="bar warn"><i id="barS2" style="width:0%"></i></div><b id="nS2">0</b></div>
+<div class="metric"><span>S3 context</span><div class="bar"><i id="barS3" style="width:0%"></i></div><b id="nS3">0</b></div>
+<div id="catBars"></div>
+<p class="muted" id="dashNote">Formula: max(0, 100 - S1x10 - S2x4 - S3x1). Context hints do not deduct.</p>
+</div></div>
+<p class="row"><a class="btn" href="https://locrank.com/quality-score/">Score method and badge</a><a class="btn primary" href="https://locrank.com/verify-sample/">Human Verify US$149</a></p>
+</div></div></section>
 
 <section id="enterprise"><h2>Enterprise path</h2><div class="grid">
-<article class="card"><h3>1. Free check</h3><p>Find wording risk before launch, no account needed.</p></article>
-<article class="card"><h3>2. Verify</h3><p>Human review for semantic accuracy, omissions, tone and culture.</p></article>
-<article class="card"><h3>3. Scale</h3><p>API, embed, batch checks, white-label production and repeat orders.</p></article></div></section>
+<article class="card"><h3>1. Free check</h3><p>Find wording risk before launch, no account needed.</p><a class="btn" href="#check">Run a check</a></article>
+<article class="card"><h3>2. Verify</h3><p>Human review for semantic accuracy, omissions, tone and culture.</p><a class="btn" href="https://locrank.com/verify-sample/">Verify details</a></article>
+<article class="card"><h3>3. Scale</h3><p>API, embed, batch checks, GitHub Action, white-label production and repeat orders.</p><a class="btn" href="https://locrank.com/b2b/">B2B matching</a></article></div></section>
 
 <section id="pricing"><h2>Transparent pricing</h2><div class="grid">
-<article class="card"><h3>Free check</h3><div class="price">US$0</div><p>Basic results, no login.</p><a class="btn" href="https://locrank.com/checker/">Start</a></article>
+<article class="card"><h3>Free check</h3><div class="price">US$0</div><p>Basic results, no login.</p><a class="btn" href="#check">Start</a></article>
 <article class="card"><h3>Paid trial</h3><div class="price">US$30</div><p>One scoped trial, written confirmation before work.</p><a class="btn" href="https://locrank.com/trial/">Trial details</a></article>
 <article class="card"><h3>Verify</h3><div class="price">US$149</div><p>Human quality review with report.</p><a class="btn primary" href="https://locrank.com/verify-sample/">Verify</a></article></div>
 <p class="muted">Fixed prices by PayPal. Enterprise projects by Wise invoice. Scope and price confirmed in writing before payment.</p></section>
 
 <section id="inquiry"><h2>Enterprise inquiry</h2><p class="sub">Tell us type, volume, deadline and budget. We confirm scope and price in writing before any payment.</p>
 <form class="card" id="inqForm"><div class="grid" style="margin:0">
-<label>Service<select id="inqType" style="width:100%;padding:12px;border-radius:10px"><option>Localization QA / Verify</option><option>Short video editing</option><option>Subtitles</option><option>API / embed</option><option>White-label production</option></select></label>
-<label>Volume<input id="inqVol" placeholder="e.g. 20 videos / 50k words" style="width:100%;padding:12px;border-radius:10px"></label>
-<label>Deadline<input id="inqDue" type="date" style="width:100%;padding:12px;border-radius:10px"></label>
-<label>Budget<input id="inqBudget" placeholder="e.g. US$500" style="width:100%;padding:12px;border-radius:10px"></label>
-<label>Email<input id="inqEmail" type="email" required placeholder="you@company.com" style="width:100%;padding:12px;border-radius:10px"></label>
-<label>Brief<input id="inqBrief" placeholder="Goal, languages, links" style="width:100%;padding:12px;border-radius:10px"></label></div>
-<p><button class="btn primary" type="submit">Send inquiry</button> <span class="muted" id="inqMsg" aria-live="polite"></span></p></form></section>
-<section id="support"><h2>AI support</h2><p class="sub">Multilingual verified-knowledge support. Ask price, check text, or start an inquiry. Complex cases hand off to a human.</p>
-<div class="card"><div id="chatLog" aria-live="polite" style="min-height:80px"><p class="muted">Try: 價格多少 / How much for 10 videos? / 檢查：搜索用戶</p></div>
-<form id="chatForm" class="search" style="margin:16px 0 0;box-shadow:none"><input id="chatInput" aria-label="Ask support" placeholder="Ask in your language..."><button class="btn primary" type="submit">Ask</button></form></div></section>
-<section><h2>Design system</h2><p class="sub">Tokens for dark and light themes, RTL-safe logical properties, focus rings, reduced motion, responsive grid.</p>
-<div class="tokens"><div><div class="sw" style="background:var(--accent)"></div><p class="muted">Accent / success</p></div><div><div class="sw" style="background:var(--accent2)"></div><p class="muted">Accent 2 / focus</p></div><div><div class="sw" style="background:var(--panel2)"></div><p class="muted">Surface</p></div><div><div class="sw" style="background:var(--warn)"></div><p class="muted">Warning</p></div></div>
-<p dir="rtl" lang="ar" class="card">فحص جودة المحتوى قبل الإطلاق، مع دعم كامل للكتابة من اليمين إلى اليسار.</p></section>
+<label>Service<select id="inqType" style="width:100%"><option>Localization QA / Verify</option><option>Short video editing</option><option>Subtitles</option><option>API / embed</option><option>White-label production</option></select></label>
+<label>Volume<input id="inqVol" placeholder="e.g. 20 videos / 50k words" style="width:100%"></label>
+<label>Deadline<input id="inqDue" type="date" style="width:100%"></label>
+<label>Budget<input id="inqBudget" placeholder="e.g. US$500" style="width:100%"></label>
+<label>Email<input id="inqEmail" type="email" required placeholder="you@company.com" style="width:100%"></label>
+<label>Brief<input id="inqBrief" placeholder="Goal, languages, links" style="width:100%"></label></div>
+<p class="row"><button class="btn primary" type="submit">Send inquiry</button><span class="muted" id="inqMsg" aria-live="polite"></span></p></form></section>
 </main>
-<footer><div class="wrap">LocRank preview for independent review. Production homepage unchanged. <a href="https://locrank.com/">Current site</a> · <a href="https://hankloc.com/">HankLoc tools</a> · hello@hankloc.com</div></footer>
-<a class="btn primary support" href="#support">AI support</a>
+
+<footer><div class="wrap"><p>LocRank preview for independent review. Production homepage unchanged.</p>
+<p><a href="https://locrank.com/">Current site</a> · <a href="https://locrank.com/directory/">Tool directory</a> · <a href="https://hankloc.com/">HankLoc tools</a> · hello@hankloc.com</p>
+<p dir="rtl" lang="ar">فحص جودة المحتوى قبل الإطلاق، مع دعم كامل للكتابة من اليمين إلى اليسار.</p></div></footer>
+
+<button class="btn primary supportFab" data-open-support aria-haspopup="dialog">AI support</button>
+<aside class="drawer" id="supportDrawer" role="dialog" aria-modal="false" aria-label="AI support workbench" aria-hidden="true">
+<header><strong>LocRank AI support</strong><span class="muted" style="font-size:13px">Verified knowledge, multilingual</span><span style="flex:1"></span><button class="btn" id="closeSupport" aria-label="Close support">Close</button></header>
+<div class="body">
+<div class="quick">
+<button class="chip" data-quick="How much does it cost?">Pricing</button>
+<button class="chip" data-quick="檢查：搜索用戶的短信">Check text</button>
+<button class="chip" data-quick="I need an enterprise quote for 20 videos">Enterprise quote</button>
+<button class="chip" data-quick="API and embed integration">API / embed</button>
+<button class="chip" data-quick="I need a human">Human handoff</button>
+</div>
+<div id="chatLog" aria-live="polite"><p class="msg">Ask in your language. I answer from verified LocRank prices and tools, run checks, and hand complex cases to a human. Try: 價格多少 / How much for 10 videos?</p></div>
+</div>
+<div class="foot"><form id="chatForm" class="row"><input id="chatInput" aria-label="Ask support" placeholder="Ask in your language..." style="flex:1;min-width:0"><button class="btn primary" type="submit">Ask</button></form>
+<p class="muted" style="font-size:13px;margin:8px 0 0">No discount, deadline, refund or contract is promised here. Those go to a human in writing.</p></div>
+</aside>
+
 <script>
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=(v,f='Not listed')=>{const s=v==null?'':String(v).trim();return s&&s!=='undefined'&&s!=='null'?s:f};
+const num=(v,f=null)=>{const n=Number(v);return Number.isFinite(n)?n:f};
 $('#theme').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark'};
-$('#searchForm').onsubmit=e=>{e.preventDefault();const q=$('#q').value.toLowerCase();document.querySelectorAll('#results .card').forEach(c=>c.style.display=!q||c.dataset.k.includes(q)||c.textContent.toLowerCase().includes(q)?'':'none');$('#results').scrollIntoView({behavior:'smooth'})};
-const terms=[['搜索','搜尋',4],['用戶','使用者',4],['短信','簡訊',4],['默認','預設',4],['軟件','軟體',4],['視頻','影片',4],['服務器','伺服器',4],['質量','品質',4]];
-$('#run').onclick=()=>{let t=$('#txt').value,deduct=0,found=[];for(const[a,b,w]of terms){if(a==='質量'&&/物體的質量/.test(t))continue;if(t.includes(a)){found.push(a+' → '+b);deduct+=w;t=t.split(a).join(b)}}const s=Math.max(0,100-deduct);$('#score').textContent=s;$('#bar').style.width=s+'%';$('#band').textContent=s>=95?'A':s>=85?'B':s>=70?'C':'D';$('#hits').textContent=found.length?found.join(' · '):'No sample hits';$('#fixed').textContent='Fixed: '+t};
+$('#langSel').onchange=e=>{const v=e.target.value;location.href=v?'https://locrank.com/'+v+'/':'https://locrank.com/'};
 
+/* ---------- 79-tool index: search, category, sort, compare ---------- */
+const state={tools:[],cats:{},q:'',cat:'all',sort:'rank',testedOnly:false,compare:[]};
+const scoreOf=t=>num(t&&t.test&&t.test.score);
+function rankSort(a,b){const sa=scoreOf(a),sb=scoreOf(b);if(sa!=null&&sb!=null)return sb-sa||a.name.localeCompare(b.name);if(sa!=null)return -1;if(sb!=null)return 1;return a.name.localeCompare(b.name)}
+function visibleTools(){
+ let l=state.tools.filter(t=>{
+  if(state.cat!=='all'&&t.category!==state.cat)return false;
+  if(state.testedOnly&&scoreOf(t)==null)return false;
+  if(!state.q)return true;
+  const hay=[t.name,t.vendor,state.cats[t.category],t.tagline,t.best_for,(t.tags||[]).join(' ')].join(' ').toLowerCase();
+  return state.q.toLowerCase().split(/\s+/).every(w=>hay.includes(w));
+ });
+ if(state.sort==='name')l.sort((a,b)=>safe(a.name,'').localeCompare(safe(b.name,'')));
+ else if(state.sort==='score')l.sort(rankSort);
+ else l.sort(rankSort);
+ return l;
+}
+function toolCard(t){
+ const sc=scoreOf(t),inCmp=state.compare.includes(t.slug);
+ const pill=sc!=null?'<span class="scorepill">'+sc+' / 100 · Grade '+esc(safe(t.test.grade,'-'))+'</span>':'<span class="scorepill none">Not measured yet</span>';
+ return '<article class="card toolcard"><div class="row">'+pill+'<span class="spacer"></span><span class="meta">'+esc(safe(state.cats[t.category],safe(t.category))) +'</span></div>'
+ +'<h3>'+esc(safe(t.name))+'</h3><p class="meta">'+esc(safe(t.vendor))+'</p><p class="grow">'+esc(safe(t.tagline))+'</p>'
+ +'<p class="meta"><strong>Starting:</strong> '+esc(safe(t.starting_price))+'<br><strong>Free / trial:</strong> '+esc(safe(t.free_tier,safe(t.trial))) +'</p>'
+ +'<div class="tags">'+(Array.isArray(t.tags)?t.tags.slice(0,5):[]).map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div>'
+ +'<div class="row"><label class="meta"><input type="checkbox" data-compare="'+esc(t.slug)+'" '+(inCmp?'checked':'')+'> Compare</label><span class="spacer"></span>'
+ +(t.page?'<a class="btn" href="https://locrank.com'+esc(t.page)+'">View</a>':'')
+ +(t.url?'<a class="btn" href="'+esc(t.url)+'" rel="noopener">Vendor</a>':'')+'</div></article>';
+}
+function renderTools(){
+ const l=visibleTools();
+ $('#toolCount').textContent=l.length+' of '+state.tools.length+' tools shown'+(state.compare.length?' · '+state.compare.length+' selected to compare':'');
+ $('#toolGrid').innerHTML=l.length?l.map(toolCard).join(''):'<p class="muted">No tools match. Try a different keyword or category.</p>';
+ $$('#toolGrid [data-compare]').forEach(cb=>cb.onchange=()=>{
+   const slug=cb.dataset.compare;
+   if(cb.checked){if(state.compare.length>=3){cb.checked=false;$('#toolCount').textContent='Compare holds up to three tools. Remove one first.';return}state.compare.push(slug)}
+   else state.compare=state.compare.filter(s=>s!==slug);
+   renderTools();
+ });
+ renderCompare();
+}
+function renderCompare(){
+ const box=$('#compareBox'),sel=state.compare.map(s=>state.tools.find(t=>t.slug===s)).filter(Boolean);
+ if(!sel.length){box.innerHTML='';return}
+ if(sel.length===1){box.innerHTML='<div class="card"><strong>Comparing:</strong> '+esc(sel[0].name)+'. Select one or two more tools to compare side by side. <button class="btn" id="clearCmp">Clear</button></div>';$('#clearCmp').onclick=()=>{state.compare=[];renderTools()};return}
+ const rows=[
+  ['Category',t=>safe(state.cats[t.category],safe(t.category))],
+  ['Measured score',t=>scoreOf(t)!=null?scoreOf(t)+' / 100 (Grade '+safe(t.test.grade,'-')+', '+safe(t.test.run_date,'date not listed')+')':'Not measured yet'],
+  ['Purity / wording / terminology',t=>scoreOf(t)!=null?[t.test.purity,t.test.wording,t.test.terminology].map(v=>num(v)==null?'not listed':v).join(' / '):'Not measured yet'],
+  ['Starting price',t=>safe(t.starting_price)],
+  ['Free tier',t=>safe(t.free_tier)],
+  ['Trial',t=>safe(t.trial)],
+  ['Best for',t=>safe(t.best_for)],
+  ['Tags',t=>(Array.isArray(t.tags)?t.tags.join(', '):'Not listed')]
+ ];
+ box.innerHTML='<h3>Side by side comparison</h3><div class="tablewrap"><table><thead><tr><th>Field</th>'+sel.map(t=>'<th>'+esc(safe(t.name))+'</th>').join('')+'</tr></thead><tbody>'
+  +rows.map(r=>'<tr><th>'+esc(r[0])+'</th>'+sel.map(t=>'<td>'+esc(r[1](t))+'</td>').join('')+'</tr>').join('')
+  +'<tr><th>Links</th>'+sel.map(t=>'<td>'+(t.page?'<a href="https://locrank.com'+esc(t.page)+'">LocRank page</a> ':'')+(t.pricing_url?'<a href="'+esc(t.pricing_url)+'" rel="noopener">Vendor pricing</a>':'')+'</td>').join('')+'</tr>'
+  +'</tbody></table></div><p><button class="btn" id="clearCmp">Clear comparison</button></p>';
+ $('#clearCmp').onclick=()=>{state.compare=[];renderTools()};
+}
+async function loadTools(){
+ const urls=['/directory/index.json','https://locrank.com/directory/index.json'];
+ for(const u of urls){
+  try{const r=await fetch(u);if(!r.ok)continue;const d=await r.json();
+   state.tools=Array.isArray(d.tools)?d.tools:[];
+   (Array.isArray(d.categories)?d.categories:[]).forEach(c=>state.cats[c.id]=c.label);
+   const sel=$('#catSel');
+   Object.keys(state.cats).forEach(id=>{const n=state.tools.filter(t=>t.category===id).length;sel.innerHTML+='<option value="'+esc(id)+'">'+esc(state.cats[id])+' ('+n+')</option>'});
+   $('#catChips').innerHTML='<button class="chip" data-cat="all" aria-pressed="true">All ('+state.tools.length+')</button>'
+     +Object.keys(state.cats).map(id=>'<button class="chip" data-cat="'+esc(id)+'" aria-pressed="false">'+esc(state.cats[id])+' ('+state.tools.filter(t=>t.category===id).length+')</button>').join('');
+   $$('#catChips .chip').forEach(ch=>ch.onclick=()=>setCat(ch.dataset.cat));
+   renderTools();return;
+  }catch(e){/* try next source */}
+ }
+ $('#toolCount').textContent='Tool index could not be loaded.';
+ $('#toolGrid').innerHTML='<p class="muted">The index did not load here. Open the <a href="https://locrank.com/directory/">full directory</a> instead.</p>';
+}
+function setCat(id){state.cat=id;$('#catSel').value=id;$$('#catChips .chip').forEach(ch=>ch.setAttribute('aria-pressed',String(ch.dataset.cat===id)));renderTools()}
+$('#toolQ').oninput=e=>{state.q=e.target.value.trim();renderTools()};
+$('#catSel').onchange=e=>setCat(e.target.value);
+$('#sortSel').onchange=e=>{state.sort=e.target.value;renderTools()};
+$('#testedOnly').onchange=e=>{state.testedOnly=e.target.checked;renderTools()};
+$('#heroSearch').onsubmit=e=>{e.preventDefault();state.q=$('#heroQ').value.trim();$('#toolQ').value=state.q;renderTools();$('#tools').scrollIntoView({behavior:'smooth'})};
+loadTools();
+
+/* ---------- Checker + quality dashboard (normalized, never undefined) ---------- */
 const API='https://locrank-checker-api.z2idugagr.workers.dev';
-$('#run').onclick=async()=>{const t=$('#txt').value;$('#hits').textContent='Checking...';
-try{const r=await fetch(API+'/v1/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});const d=await r.json();const sc=d.summary.score;$('#score').textContent=sc;$('#bar').style.width=sc+'%';$('#band').textContent=sc>=95?'A':sc>=85?'B':sc>=70?'C':'D';$('#hits').textContent=d.hits.length?d.hits.map(h=>h.found+' → '+(h.suggest||'check context')).join(' · '):'No hits';$('#fixed').textContent='Fixed: '+d.corrected_text}
-catch(e){$('#hits').textContent='API unreachable, local sample only'}};
-$('#run').click();
-$('#chatForm').onsubmit=async e=>{e.preventDefault();const m=$('#chatInput').value.trim();if(!m)return;$('#chatLog').innerHTML+='<p><strong>You:</strong> '+m.replace(/</g,'&lt;')+'</p><p class="muted">...</p>';
-try{const r=await fetch(API+'/v1/support',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m})});const d=await r.json();$('#chatLog').lastChild.outerHTML='<p><strong>LocRank:</strong> '+String(d.reply||'').replace(/</g,'&lt;')+(d.links?' '+d.links.map(l=>'<a href="'+l+'">'+l+'</a>').join(' '):'')+'</p>'}
-catch(err){$('#chatLog').lastChild.textContent='Support API unreachable. Email hello@hankloc.com'}};
-$('#inqForm').onsubmit=e=>{e.preventDefault();const body=['Service: '+$('#inqType').value,'Volume: '+$('#inqVol').value,'Deadline: '+$('#inqDue').value,'Budget: '+$('#inqBudget').value,'Email: '+$('#inqEmail').value,'Brief: '+$('#inqBrief').value].join('\n');$('#inqMsg').textContent='Opening your mail app with the inquiry ready to send.';location.href='mailto:hello@hankloc.com?subject='+encodeURIComponent('LocRank enterprise inquiry')+'&body='+encodeURIComponent(body)};
+function bandFor(s){return s>=95?'A':s>=85?'B':s>=70?'C':s>=50?'D':'E'}
+function renderCheck(d,sourceLabel){
+ const summary=(d&&d.summary)||{};
+ const hits=Array.isArray(d&&d.hits)?d.hits:[];
+ const sev=summary.severity_counts||(d&&d.severity_counts)||{};
+ const s1=num(sev.S1,0),s2=num(sev.S2,0),s3=num(sev.S3,0);
+ let score=num(summary.score);
+ if(score==null)score=Math.max(0,100-s1*10-s2*4-s3);
+ score=Math.min(100,Math.max(0,Math.round(score)));
+ $('#score').textContent=score;
+ $('#band').textContent='Band '+bandFor(score);
+ $('#gaugeArc').style.strokeDashoffset=String(465-(465*score/100));
+ const total=Math.max(1,s1+s2+s3);
+ $('#nS1').textContent=s1;$('#nS2').textContent=s2;$('#nS3').textContent=s3;
+ $('#barS1').style.width=(s1/total*100)+'%';$('#barS2').style.width=(s2/total*100)+'%';$('#barS3').style.width=(s3/total*100)+'%';
+ const cats=summary.category_counts&&typeof summary.category_counts==='object'?summary.category_counts:{};
+ const entries=Object.entries(cats).filter(([,v])=>num(v)!=null);
+ const maxCat=Math.max(1,...entries.map(([,v])=>Number(v)));
+ $('#catBars').innerHTML=entries.length?entries.map(([k,v])=>'<div class="metric"><span>'+esc(safe(k,'Uncategorized'))+'</span><div class="bar"><i style="width:'+(Number(v)/maxCat*100)+'%"></i></div><b>'+Number(v)+'</b></div>').join('')
+   :'<p class="muted">No category findings in this run.</p>';
+ $('#fixed').textContent=safe(d&&d.corrected_text,'No corrected text returned. Your original text is unchanged above.');
+ $('#checkStatus').textContent=sourceLabel+' · '+hits.length+' finding'+(hits.length===1?'':'s')
+   +(d&&d.termbase_version?' · termbase '+safe(d.termbase_version):'')
+   +(d&&d.degraded?' · rules layer only, semantic review is Verify':'');
+ $('#hitList').innerHTML=hits.length
+  ?'<div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Found</th><th>Taiwan wording</th><th>Level</th><th>Category</th><th>Note</th></tr></thead><tbody>'
+   +hits.map(h=>'<tr><td>'+esc(safe(h&&h.found,'-'))+'</td><td>'+esc(safe(h&&h.suggest,'Check context'))+'</td><td>'+esc(safe(h&&h.severity,'-'))+'</td><td>'+esc(safe(h&&h.category,'Uncategorized'))+'</td><td>'+esc(safe(h&&h.note,''))+'</td></tr>').join('')
+   +'</tbody></table></div>'
+  :'<p class="muted">No known wording issues found. That is not a guarantee of full correctness.</p>';
+}
+function localCheck(text){
+ const terms=[['搜索','搜尋'],['用戶','使用者'],['短信','簡訊'],['默認','預設'],['軟件','軟體'],['視頻','影片'],['服務器','伺服器']];
+ let fixed=text;const hits=[];
+ for(const[a,b]of terms){let i=fixed.indexOf(a);while(i!==-1){hits.push({found:a,suggest:b,severity:'S2',category:'Local sample',note:'API unreachable, local sample only'});fixed=fixed.slice(0,i)+b+fixed.slice(i+a.length);i=fixed.indexOf(a,i+b.length)}}
+ if(/點擊主菜單|主菜單/.test(text))hits.push({found:'菜單',suggest:'選單',severity:'S2',category:'Local sample',note:'UI menu context'});
+ if(/產品質量|質量很好/.test(text))hits.push({found:'質量',suggest:'品質',severity:'S2',category:'Local sample',note:'Product quality context'});
+ return {hits,corrected_text:fixed,summary:{score:Math.max(0,100-hits.length*4),severity_counts:{S1:0,S2:hits.length,S3:0},category_counts:hits.length?{'Local sample':hits.length}:{}},degraded:true};
+}
+$('#run').onclick=async()=>{
+ const t=$('#txt').value;$('#checkStatus').textContent='Checking...';
+ try{
+  const r=await fetch(API+'/v1/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});
+  const d=await r.json().catch(()=>null);
+  if(!r.ok||!d||typeof d!=='object'||(!d.summary&&!Array.isArray(d.hits)))throw new Error('bad response');
+  renderCheck(d,'Live API');
+ }catch(e){renderCheck(localCheck(t),'Local sample fallback')}
+};
 
-</script></body></html>
+/* ---------- AI support workbench ---------- */
+const drawer=$('#supportDrawer');
+function openSupport(){drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');$('#chatInput').focus()}
+function closeSupport(){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true')}
+$$('[data-open-support]').forEach(b=>b.onclick=openSupport);
+$('#closeSupport').onclick=closeSupport;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSupport()});
+function addMsg(text,me){
+ const p=document.createElement('p');p.className='msg'+(me?' me':'');p.textContent=safe(text,'No reply text returned.');
+ $('#chatLog').appendChild(p);p.scrollIntoView({behavior:'smooth',block:'nearest'});return p;
+}
+function linkList(links){
+ if(!Array.isArray(links))return [];
+ return links.map(l=>{
+  if(typeof l==='string')return {href:l,label:l};
+  if(l&&typeof l==='object'){const href=safe(l.url||l.href,'');return href?{href,label:safe(l.label||l.title,href)}:null}
+  return null;
+ }).filter(x=>x&&/^https?:\/\//.test(x.href));
+}
+async function askSupport(m){
+ addMsg(m,true);const pending=addMsg('...',false);
+ try{
+  const r=await fetch(API+'/v1/support',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m})});
+  const d=await r.json().catch(()=>null);
+  if(!r.ok||!d)throw new Error('bad response');
+  pending.textContent=safe(d.reply||d.answer||d.message,'Support returned no text. Email hello@hankloc.com and a human will reply.');
+  linkList(d.links).forEach(l=>{const a=document.createElement('a');a.href=l.href;a.textContent=' '+l.label;a.rel='noopener';pending.appendChild(a)});
+ }catch(e){pending.textContent='Support API unreachable right now. Email hello@hankloc.com and a human will reply.'}
+}
+$('#chatForm').onsubmit=e=>{e.preventDefault();const m=$('#chatInput').value.trim();if(!m)return;$('#chatInput').value='';askSupport(m)};
+$$('[data-quick]').forEach(b=>b.onclick=()=>askSupport(b.dataset.quick));
+
+/* ---------- Enterprise inquiry ---------- */
+$('#inqForm').onsubmit=e=>{
+ e.preventDefault();
+ const body=['Service: '+safe($('#inqType').value,''),'Volume: '+safe($('#inqVol').value,''),'Deadline: '+safe($('#inqDue').value,''),'Budget: '+safe($('#inqBudget').value,''),'Email: '+safe($('#inqEmail').value,''),'Brief: '+safe($('#inqBrief').value,'')].join('\n');
+ $('#inqMsg').textContent='Opening your mail app with the inquiry ready to send.';
+ location.href='mailto:hello@hankloc.com?subject='+encodeURIComponent('LocRank enterprise inquiry')+'&body='+encodeURIComponent(body);
+};
+$('#run').click();
+</script>
+</body></html>
