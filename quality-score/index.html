@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LocRank Quality Score: methodology, history and badge rules | LocRank</title>
+<meta name="description" content="How the LocRank Quality Score (lqs-v1) is computed, its public version history, and the rules for displaying a verifiable quality badge. Scores cannot be bought." />
+<link rel="canonical" href="https://locrank.com/quality-score/" />
+<meta property="og:title" content="LocRank Quality Score: methodology, history and badge rules" />
+<meta property="og:description" content="Reproducible Taiwan wording quality score. Same text, same termbase version, same score. Badge rules and public history." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://locrank.com/quality-score/" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"LocRank Quality Score methodology","url":"https://locrank.com/quality-score/","author":{"@type":"Organization","name":"LocRank"}}</script>
+<style>
+body{font-family:Inter,"Noto Sans TC",system-ui,sans-serif;background:#0b1715;color:#e7eef5;margin:0;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:40px 20px 64px}
+a{color:#2dd4bf} h1{font-size:34px;line-height:1.3} h2{margin-top:36px;font-size:23px}
+.card{background:#10201e;border:1px solid #1f403a;border-radius:14px;padding:18px 20px;margin:14px 0}
+code,pre{background:#081210;border-radius:8px} code{padding:1px 6px} pre{padding:14px;overflow:auto;font-size:13px}
+textarea{width:100%;min-height:100px;background:#081210;color:#e7eef5;border:1px solid #1f403a;border-radius:10px;padding:12px;font-size:16px;box-sizing:border-box}
+button{background:#2dd4bf;color:#06231e;border:0;border-radius:10px;padding:12px 22px;font-weight:900;cursor:pointer;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14px} td,th{border-bottom:1px solid #1f403a;padding:8px;text-align:left;vertical-align:top}
+.muted{color:#9fb3c8;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a href="/">LocRank</a> · <a href="/en/checker/">Free checker</a> · <a href="/api/">API</a> · <a href="/b2b/">Enterprise inquiry</a> · <a href="/verify-sample/">Verify</a></p>
+<h1>LocRank Quality Score</h1>
+<p>A reproducible score for Taiwan Traditional Chinese wording quality. Same text, same termbase version, same score, in the free checker, the API, the open-source package and CI. <strong>Scores cannot be bought.</strong> Paid services buy human review time and capacity, never points.</p>
+<div class="card">
+<h2 style="margin-top:0">Formula (lqs-v1)</h2>
+<p><code>score = max(0, 100 - 10*S1 - 4*S2 - 1*S3)</code></p>
+<ul>
+<li><strong>S1 (-10):</strong> money, account, legal or security wording whose misuse misleads.</li>
+<li><strong>S2 (-4):</strong> non-Taiwan term, simplified residue or glyph variant confirmed in context.</li>
+<li><strong>S3 (-1):</strong> style or format signal. Context hints never deduct: a restaurant menu and physical mass are correct usage and are not penalized.</li>
+</ul>
+<p>Bands: <strong>A</strong> 95-100 · <strong>B</strong> 85-94 · <strong>C</strong> 70-84 · <strong>D</strong> 50-69 · <strong>E</strong> 0-49. Current termbase: <strong>1.2-draft</strong>, 45 official terms, 18 pending (pending terms never count and are never published).</p>
+<p class="muted">Limits, stated plainly: this is the rules layer. Semantic accuracy, omission and cultural fit need human review. A score of 100 means no known issue was found in the checked text; it is not a guarantee of correctness, and this mark is not a government, ISO or other official certification.</p>
+</div>
+
+<h2>Issue a verifiable badge</h2>
+<p>Paste the exact copy the badge will cover. The badge is issued from a real check and shows score, band, termbase version and date. Your text is never stored; only its SHA-256, the score and counts are kept for the badge lifetime (90 days).</p>
+<textarea id="badge-text" maxlength="2000" placeholder="Paste Taiwan Chinese copy to check and badge"></textarea>
+<p><button id="badge-btn" type="button">Check and issue badge</button></p>
+<div id="badge-out" class="card" hidden></div>
+
+<h2>Badge rules</h2>
+<ol>
+<li>A badge is issued only from a check actually run by the LocRank API. Self-declared scores must not be displayed as LocRank badges.</li>
+<li>The badge covers only the exact text checked, identified by its SHA-256. It does not certify a whole site, product or company.</li>
+<li>Badges expire 90 days after issue and then render as expired. Re-issue from a fresh check.</li>
+<li>Scores cannot be bought. Verify, pilots and API quota buy review time and capacity, never points, bands or issuance.</li>
+<li>This is a LocRank methodology mark, not an official certification, and must not be presented as one.</li>
+<li>Display must link to this page and must not alter the badge image, score or dates.</li>
+<li>LocRank may revoke a badge displayed on materially different content or in a misleading context. Revoked badges render as revoked.</li>
+</ol>
+
+<h2>Public history</h2>
+<table>
+<tr><th>Date</th><th>Versions</th><th>Change</th></tr>
+<tr><td>2026-12-05</td><td>lqs-v1</td><td>Score formula published in verification reports. Pending terms never count.</td></tr>
+<tr><td>2026-12-19</td><td>termbase 1.1-draft, 41 official / 22 pending</td><td>Open-source checker, embed widget and API share the same official term list.</td></tr>
+<tr><td>2026-12-20</td><td>termbase 1.2-draft, 45 official / 18 pending</td><td>Context guards so correct usage is not penalized; four missing common terms added. Regression set of 562 template-generated cases: TP 430, FP 0, FN 0. That is a template-set result, not a claim about arbitrary real copy.</td></tr>
+<tr><td>2026-12-20</td><td>lqs-v1</td><td>Badge issuance, this public history, and GitHub Action launched. Open-source checker aligned to the same deductions.</td></tr>
+</table>
+<p class="muted">Machine-readable: <a href="https://locrank-checker-api.z2idugagr.workers.dev/v1/quality-score">/v1/quality-score</a> and <a href="https://locrank-checker-api.z2idugagr.workers.dev/v1/quality-score/history">/v1/quality-score/history</a>.</p>
+
+<h2>Embed the free checker</h2>
+<pre>&lt;iframe src="https://locrank.com/embed/checker/" width="100%" height="420" style="border:0" title="LocRank Taiwan wording checker" loading="lazy"&gt;&lt;/iframe&gt;</pre>
+<p>Partner terms: <a href="/partners/embed/">locrank.com/partners/embed</a></p>
+
+<h2>GitHub Action</h2>
+<p>Gate pull requests on wording quality. Runs on your runner; no text leaves it.</p>
+<pre>- uses: actions/checkout@v4
+- uses: z2idugagr/taiwan-wording-checker@main
+  with:
+    files: "README.md docs/zh-tw.md"
+    min-score: "85"</pre>
+
+<h2>Need human review?</h2>
+<p>The score finds known wording issues. For semantic accuracy, cultural fit and release sign-off, use <a href="/verify-sample/">LocRank Verify</a> or send an <a href="/b2b/">enterprise inquiry</a>. Budget and scope are confirmed in writing before any payment.</p>
+</div>
+<script>
+document.getElementById("badge-btn").addEventListener("click", async () => {
+  const out = document.getElementById("badge-out");
+  const text = document.getElementById("badge-text").value.trim();
+  out.hidden = false;
+  if (!text) { out.textContent = "Paste some copy first."; return; }
+  out.textContent = "Checking...";
+  try {
+    const res = await fetch("https://locrank-checker-api.z2idugagr.workers.dev/v1/badge", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text })
+    });
+    const d = await res.json();
+    if (!res.ok) { out.textContent = "Could not issue badge: " + (d.error || res.status); return; }
+    out.textContent = "";
+    const p = document.createElement("p");
+    p.textContent = "Score " + d.score + "/100 (" + d.band + "), termbase " + d.termbase_version + ", expires " + d.expires_at.slice(0, 10) + ".";
+    const img = document.createElement("img"); img.src = d.badge_url; img.alt = "LocRank Quality Score " + d.score + "/100";
+    const pre = document.createElement("pre"); pre.textContent = d.display_html;
+    const a = document.createElement("a"); a.href = d.verify_url; a.textContent = "Verify record (JSON)";
+    out.append(p, img, pre, a);
+  } catch (e) { out.textContent = "Network error. Try the free checker instead."; }
+});
+</script>
+</body>
+</html>
