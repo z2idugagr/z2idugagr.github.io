@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share your Taiwan wording score | LocRank</title>
+<meta name="description" content="Run a free Taiwan Traditional Chinese wording check, download the report, issue a verifiable Quality Score badge, invite a challenge, or embed the checker.">
+<link rel="canonical" href="https://locrank.com/share/">
+<meta property="og:title" content="Share your Taiwan wording score | LocRank">
+<meta property="og:description" content="Free check, downloadable report, verifiable badge, challenge invite, and embed snippet in one place.">
+<meta property="og:url" content="https://locrank.com/share/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/locrank-design.css?v=3">
+<style>
+:root{color-scheme:light dark;--bg:#0b1220;--card:#111c30;--ink:#eef4ff;--mut:#a9bad3;--acc:#2dd4bf;--acc2:#818cf8;--line:#263650}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 500px at 80% -10%,#1d2b52,transparent),var(--bg);color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:40px 20px 72px}
+.eyebrow{color:var(--acc);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.05;margin:10px 0 14px}
+.lede{color:var(--mut);font-size:18px;max-width:720px;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:22px 0}
+textarea,input{width:100%;background:#0a1426;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit}
+textarea{min-height:130px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button,.btn{background:var(--acc);color:#04201b;border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.btn.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.55;cursor:wait}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:16px;background:#0d1830}
+.tile h3{margin:0 0 8px}.tile p{color:var(--mut);line-height:1.55}
+.score{font-size:64px;font-weight:800;line-height:1}.band{color:var(--acc);font-weight:800}
+pre{white-space:pre-wrap;word-break:break-word;background:#0a1426;border:1px solid var(--line);border-radius:12px;padding:14px;color:#cfe0f7;max-height:320px;overflow:auto}
+.hidden{display:none}.note{color:var(--mut);font-size:14px;line-height:1.6}
+a{color:var(--acc)}:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+@media(max-width:640px){main{padding-top:26px}.score{font-size:48px}}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">LocRank PLG loop</p>
+<h1>Check it. Share the score. Invite the next team.</h1>
+<p class="lede">Run a free Taiwan Traditional Chinese wording check, then download the report, issue a verifiable badge, challenge a teammate, or embed the checker on your own site. No login. Your text is sent only to the LocRank checker API for this check.</p>
+<p id="incoming" class="card hidden" role="status"></p>
+
+<section class="card" aria-labelledby="check-h">
+<h2 id="check-h">1. Run the free check</h2>
+<label for="text">Copy to check (up to 2,000 characters on the free tier)</label>
+<textarea id="text" maxlength="4000">餐廳的菜單，搜索用戶的短信默認開啟</textarea>
+<div class="row">
+<button id="run" type="button">Run free check</button>
+<a class="btn secondary" href="/checker/?utm_source=share&amp;utm_medium=plg">Open full checker</a>
+<a class="btn secondary" href="/taiwan-wording-challenge/?utm_source=share&amp;utm_medium=plg">Take the challenge</a>
+</div>
+<p id="status" class="note" role="status" aria-live="polite"></p>
+<div id="result" class="hidden">
+<p><span class="score" id="score">-</span> <span class="band" id="band"></span></p>
+<p id="summary" class="note"></p>
+<h3>Corrected text</h3>
+<pre id="corrected"></pre>
+<h3>Report</h3>
+<pre id="report"></pre>
+</div>
+</section>
+
+<section class="card" aria-labelledby="share-h">
+<h2 id="share-h">2. Share, badge, challenge, embed</h2>
+<div class="grid">
+<div class="tile"><h3>Share report</h3><p>Share the score link or download the full Markdown report. The shared link carries the score only, never your text.</p>
+<div class="row"><button id="shareBtn" type="button">Share score</button><button id="copyLink" class="secondary" type="button">Copy link</button><button id="download" class="secondary" type="button">Download report</button></div></div>
+<div class="tile"><h3>Quality badge</h3><p>Issue a badge from a check the API actually ran. It covers only the exact text checked and expires after 90 days. Scores cannot be bought.</p>
+<div class="row"><button id="badgeBtn" type="button">Issue badge</button></div><p id="badgeOut"></p><pre id="badgeCode" class="hidden"></pre>
+<div class="row"><button id="copyBadge" class="secondary hidden" type="button">Copy badge HTML</button></div></div>
+<div class="tile"><h3>Challenge invite</h3><p>Send a teammate the Taiwan wording challenge with your score as the mark to beat.</p>
+<div class="row"><button id="challengeBtn" type="button">Copy challenge invite</button><a class="btn secondary" id="challengeLink" href="/taiwan-wording-challenge/?utm_source=share&amp;utm_medium=challenge">Open challenge</a></div></div>
+<div class="tile"><h3>Embed checker</h3><p>Add the free checker to your site and bring the check into your own workflow.</p>
+<label for="ref">Referral code (optional)</label><input id="ref" maxlength="40" placeholder="your-team">
+<pre id="embedCode"></pre>
+<div class="row"><button id="copyEmbed" class="secondary" type="button">Copy embed code</button><a class="btn secondary" href="/partners/embed/?utm_source=share&amp;utm_medium=embed">Partner details</a></div></div>
+</div>
+<p class="note">Methodology: <a href="/quality-score/">LocRank Quality Score</a>. A score of 100 means no known issue was found in the checked text. It is not a guarantee of correctness and not an official certification. Need human review? <a href="/verify-sample/?utm_source=share&amp;utm_medium=plg">Verify US$149</a> or <a href="/pricing/?utm_source=share&amp;utm_medium=plg">see pricing</a>.</p>
+</section>
+</main>
+<script>
+const API="https://locrank-checker-api.z2idugagr.workers.dev";
+const $=id=>document.getElementById(id);
+let last=null,lastBadge=null;
+const params=new URLSearchParams(location.search);
+const inScore=params.get("score");
+if(inScore&&/^\d{1,3}$/.test(inScore)){$("incoming").classList.remove("hidden");$("incoming").textContent="Someone shared a LocRank Quality Score of "+inScore+"/100. Run your own copy below and try to beat it.";}
+function bandOf(s){return s>=95?"A":s>=85?"B":s>=70?"C":s>=50?"D":"E";}
+function shareUrl(){const u=new URL("https://locrank.com/share/");u.searchParams.set("utm_source","share");u.searchParams.set("utm_medium","plg");if(last){u.searchParams.set("score",String(last.summary.score));u.searchParams.set("band",bandOf(last.summary.score));}return u.toString();}
+function embedCode(){const ref=$("ref").value.trim().replace(/[^a-zA-Z0-9_-]/g,"").slice(0,40);const src="https://locrank.com/embed/checker/"+(ref?"?ref="+encodeURIComponent(ref):"");return '<iframe src="'+src+'" width="100%" height="420" style="border:0" title="LocRank Taiwan wording checker" loading="lazy"></iframe>';}
+function refreshEmbed(){$("embedCode").textContent=embedCode();}
+$("ref").addEventListener("input",refreshEmbed);refreshEmbed();
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t);$("status").textContent=msg;}catch(e){$("status").textContent="Copy failed. Select and copy manually: "+t;}}
+async function runCheck(){
+ const text=$("text").value.trim();
+ if(!text){$("status").textContent="Paste some copy first.";return null;}
+ $("run").disabled=true;$("status").textContent="Checking...";
+ try{
+  const r=await fetch(API+"/v1/check",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text})});
+  if(!r.ok)throw new Error("API "+r.status);
+  last=await r.json();
+  $("result").classList.remove("hidden");
+  $("score").textContent=last.summary.score+"/100";
+  $("band").textContent="Band "+bandOf(last.summary.score);
+  $("summary").textContent=last.hit_count+" finding(s), termbase "+last.termbase_version+(last.degraded?", rules layer only (semantic layer not included)":"")+".";
+  $("corrected").textContent=last.corrected_text||"";
+  $("report").textContent=last.report_md||"";
+  $("challengeLink").href="/taiwan-wording-challenge/?utm_source=share&utm_medium=challenge&score="+last.summary.score;
+  $("status").textContent="Check complete. Share, badge, challenge, or embed below.";
+  return last;
+ }catch(e){$("status").textContent="Check failed ("+e.message+"). Try the full checker instead.";return null;}
+ finally{$("run").disabled=false;}
+}
+$("run").addEventListener("click",runCheck);
+$("shareBtn").addEventListener("click",async()=>{
+ if(!last)await runCheck(); if(!last)return;
+ const data={title:"LocRank Quality Score "+last.summary.score+"/100",text:"My Taiwan wording check scored "+last.summary.score+"/100 (Band "+bandOf(last.summary.score)+"). Try yours:",url:shareUrl()};
+ if(navigator.share){try{await navigator.share(data);$("status").textContent="Shared.";}catch(e){}}
+ else copyText(data.text+" "+data.url,"Share text copied.");
+});
+$("copyLink").addEventListener("click",async()=>{if(!last)await runCheck();copyText(shareUrl(),"Share link copied.");});
+$("download").addEventListener("click",async()=>{
+ if(!last)await runCheck(); if(!last)return;
+ const blob=new Blob([last.report_md||""],{type:"text/markdown"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="locrank-wording-report.md";a.click();URL.revokeObjectURL(a.href);
+ $("status").textContent="Report downloaded.";
+});
+$("badgeBtn").addEventListener("click",async()=>{
+ const text=$("text").value.trim(); if(!text){$("status").textContent="Paste some copy first.";return;}
+ $("badgeBtn").disabled=true;$("status").textContent="Issuing badge...";
+ try{
+  const r=await fetch(API+"/v1/badge",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text})});
+  if(!r.ok)throw new Error("API "+r.status);
+  lastBadge=await r.json();
+  $("badgeOut").innerHTML='<a href="https://locrank.com/quality-score/"><img src="'+lastBadge.badge_url+'" alt="LocRank Quality Score '+lastBadge.score+'/100"></a><br><a href="'+lastBadge.verify_url+'">Verify this badge</a>';
+  $("badgeCode").textContent=lastBadge.display_html;$("badgeCode").classList.remove("hidden");$("copyBadge").classList.remove("hidden");
+  $("status").textContent="Badge issued: "+lastBadge.score+"/100, expires "+String(lastBadge.expires_at).slice(0,10)+".";
+ }catch(e){$("status").textContent="Badge failed ("+e.message+").";}
+ finally{$("badgeBtn").disabled=false;}
+});
+$("copyBadge").addEventListener("click",()=>{if(lastBadge)copyText(lastBadge.display_html,"Badge HTML copied.");});
+$("challengeBtn").addEventListener("click",async()=>{
+ if(!last)await runCheck();
+ const s=last?last.summary.score:null;
+ const url="https://locrank.com/taiwan-wording-challenge/?utm_source=share&utm_medium=challenge"+(s!==null?"&score="+s:"");
+ copyText("Taiwan wording challenge"+(s!==null?": beat my LocRank score of "+s+"/100":"")+": "+url,"Challenge invite copied.");
+});
+$("copyEmbed").addEventListener("click",()=>copyText(embedCode(),"Embed code copied."));
+</script>
+<script src="/assets/locrank-design.js?v=3" defer></script>
+</body>
+</html>
