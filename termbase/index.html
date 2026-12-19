@@ -108,6 +108,35 @@
   <p>Try the <a class="inline" href="/checker/">free web checker</a>, read the <a class="inline" href="/api/">API documentation</a>, or drop in the <a class="inline" href="/embed/checker/">embed widget</a>. For commercial licensing, start with your budget range.</p>
   <a class="cta-btn" href="/gatekeeping/">Licensing and enterprise entry</a>
   <p class="fine">External proven usage of the API and termbase is zero so far, and sales are zero. This page documents the asset as it is, so early adopters can judge it on the data.</p>
+  <!-- voluntary subscribe box, deployed 2026-12-19 founder approval -->
+  <section class="card" id="subscribeBox" aria-live="polite" style="border-color:#2DD4BF">
+    <h2 style="margin-top:0">Optional termbase release notes</h2>
+    <p>One short email when a new termbase version ships, plus weekly Taiwan wording tips. Fully optional. Reading this page and using the free checker never require an email.</p>
+    <form id="subscribeForm">
+      <input type="email" id="subEmail" placeholder="you@example.com" autocomplete="email" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid #1F403A;background:#10201E;color:#E7EEF5;font-size:16px;font-family:inherit;margin:10px 0 8px" />
+      <label style="display:block;font-size:14px;line-height:1.6;margin-bottom:10px"><input type="checkbox" id="subConsent" /> I agree to receive termbase release notes and Taiwan wording tips. I can unsubscribe at any time.</label>
+      <button type="submit" id="subBtn" style="background:#2DD4BF;color:#132E2A;font-weight:900;font-size:16px;padding:12px 24px;border:none;border-radius:10px;cursor:pointer">Subscribe (optional)</button>
+      <p class="fine" id="subMsg" aria-live="polite"></p>
+    </form>
+  </section>
+  <script>
+  document.getElementById("subscribeForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var email=(document.getElementById("subEmail").value||"").trim().toLowerCase();
+    var msg=document.getElementById("subMsg"); var btn=document.getElementById("subBtn");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){msg.textContent="Please enter a valid email. 請填有效的 email。";return;}
+    if(!document.getElementById("subConsent").checked){msg.textContent="Please tick the consent box first. 請先勾選同意接收。";return;}
+    btn.disabled=true; msg.textContent="Sending... 送出中…";
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+    fetch("https://locrank-checker-api.z2idugagr.workers.dev/v1/lead",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:email,consent:true,source:"voluntary-subscribe-termbase"}),signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){if(timer)clearTimeout(timer); if(!r.ok)throw new Error("lead_"+r.status);
+      msg.textContent="Subscribed, thank you. Release notes will go to this inbox. Unsubscribe any time.";
+      if(typeof gtag==="function")gtag("event","subscribe_submit",{source:"voluntary-subscribe-termbase"});
+    }).catch(function(){if(timer)clearTimeout(timer); msg.textContent="Sending failed. Please try again later, or email hello@hankloc.com.";})
+    .then(function(){btn.disabled=false;});
+  });
+  </script>
 </div>
 <p style="font-size:.85rem;opacity:.75;text-align:center;padding:14px 10px;line-height:1.7">Privacy: this site uses Google Analytics and Microsoft Clarity for anonymous traffic analysis. Contact: <a href="mailto:hello@hankloc.com" style="color:#2DD4BF">hello@hankloc.com</a></p>
 <script src="/assets/lang-switch.js" defer></script>

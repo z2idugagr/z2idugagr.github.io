@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Taiwan Chinese Wording Checker | Free Mainland Term Check | LocRank</title>
+<meta name="description" content="No login, no email required. Paste Simplified or mainland wording text and get a health score, full item by item findings, corrected text and a downloadable report, all free. 20 free checks per device per day." />
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zju3bk7mj0");
+</script>
+<link rel="canonical" href="https://locrank.com/en/checker/" />
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://locrank.com/checker/" />
+<link rel="alternate" hreflang="en" href="https://locrank.com/en/checker/" />
+<!-- DRAFT 2026-12-19: English landing for checker. Not deployed. Awaiting HQ approval before commit/push. -->
+<meta property="og:url" content="https://locrank.com/en/checker/" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Noto Sans TC", sans-serif; background: #10201E; color: #E7EEF5; min-height: 100vh; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 60px; }
+  /* 手機浮動元件（語言鈕／AI 助理鈕，fixed 底部兩角，最高約 78px）不得遮擋頁尾內容：
+     body 頁尾留白讓最後一行能捲到元件上方（2026-12-12 總控台裁示；隱私行在 .wrap 之外，留白須加在 body） */
+  @media (max-width: 640px) { body { padding-bottom: 120px; } }
+  a.back { color: #A9BAC9; text-decoration: none; font-size: 14px; }
+  h1 { font-size: 29px; font-weight: 900; margin: 16px 0 8px; line-height: 1.4; }
+  h1 .accent { color: #2DD4BF; }
+  p.lead { color: #B9CADA; line-height: 1.8; margin-bottom: 22px; }
+  textarea { width: 100%; min-height: 170px; padding: 14px; border-radius: 12px; border: 1px solid #1F403A; background: #132E2A; color: #E7EEF5; font-size: 16px; font-family: inherit; line-height: 1.7; resize: vertical; }
+  .row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  button { cursor: pointer; border: none; border-radius: 10px; padding: 13px 22px; font-size: 16px; font-weight: 900; font-family: inherit; }
+  .primary { background: #2DD4BF; color: #132E2A; }
+  .ghost { background: transparent; color: #B9CADA; border: 1px solid #1F403A; }
+  .summary { margin-top: 20px; font-size: 17px; font-weight: 700; display: none; }
+  .summary .n { color: #2DD4BF; font-size: 22px; }
+  .preview { display: none; margin-top: 14px; background: #132E2A; border: 1px solid #1F403A; border-radius: 12px; padding: 16px 18px; line-height: 1.9; white-space: pre-wrap; word-break: break-all; }
+  .preview mark { background: #2DD4BF; color: #132E2A; border-radius: 3px; padding: 0 2px; }
+  .hits { margin-top: 16px; display: none; }
+  .hit { background: #132E2A; border-left: 4px solid #2DD4BF; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; line-height: 1.7; }
+  .hit .w { color: #FF8A80; font-weight: 900; }
+  .hit .r { color: #2DD4BF; font-weight: 900; }
+  .hit .note { color: #B9CADA; font-size: 14px; }
+  .hit .cnt { color: #A9BAC9; font-size: 13px; }
+  .cta-box { margin-top: 26px; background: #132E2A; border: 1px dashed #2DD4BF; border-radius: 12px; padding: 18px; text-align: center; line-height: 1.8; color: #B9CADA; }
+  .cta-box a { color: #2DD4BF; font-weight: 700; }
+  .report-gate, .upgrade-box { display: none; margin-top: 18px; border-radius: 12px; padding: 18px; line-height: 1.8; }
+  .report-gate { background: #132E2A; border: 1px solid #2DD4BF; }
+  .report-gate h2, .upgrade-box h2 { font-size: 20px; margin-bottom: 6px; }
+  .report-gate p, .upgrade-box p { color: #B9CADA; }
+  .gate-btn, .upgrade-btn { display: inline-block; margin-top: 12px; border-radius: 10px; padding: 12px 18px; font-weight: 900; text-decoration: none; }
+  .gate-btn { background: #2DD4BF; color: #132E2A; } .cta-box a.gate-btn { color: #132E2A; }
+  .systeme-slot { min-height: 0; }
+  .upgrade-box { background: #132E2A; border: 1px dashed #2DD4BF; }
+  .upgrade-box .price { color: #2DD4BF; font-size: 24px; font-weight: 900; }
+  .upgrade-btn { background: transparent; color: #2DD4BF; border: 1px solid #2DD4BF; }
+  .fine { color: #A9BAC9; font-size: 13px; line-height: 1.7; margin-top: 18px; }
+  /* 範例優先（2026-12-16）：首次訪客不用先找文案，一鍵看完整檢查長相 */
+  .sample-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: #132E2A; border: 1px dashed #2DD4BF; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; line-height: 1.7; }
+  .sample-bar .sb-copy { flex: 1 1 240px; color: #B9CADA; font-size: 15px; }
+  .sample-bar .sb-copy strong { color: #E7EEF5; }
+  .sample-bar button { flex: 1 1 220px; background: transparent; color: #2DD4BF; border: 2px solid #2DD4BF; }
+  .sample-bar button:disabled { opacity: .45; cursor: default; }
+
+  .tbl-h { font-size: 21px; font-weight: 900; margin: 34px 0 12px; line-height: 1.5; }
+  table.dict { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.dict th, table.dict td { border: 1px solid #1F403A; padding: 9px 11px; text-align: left; line-height: 1.6; vertical-align: top; }
+  table.dict th { background: #1B3330; color: #E7EEF5; }
+  table.dict td.tw { color: #FF8A80; font-weight: 700; white-space: nowrap; }
+  table.dict td.tw a { color: #FF8A80; }
+  table.dict td.tr2 { color: #2DD4BF; font-weight: 700; white-space: nowrap; }
+  table.dict td.tn { color: #B9CADA; }
+
+  .report { display: none; margin-top: 20px; background: #132E2A; border: 1px solid #1F403A; border-radius: 12px; padding: 18px; line-height: 1.8; }
+  .report h2 { font-size: 20px; margin-bottom: 4px; }
+  .report .meta { color: #A9BAC9; font-size: 13px; }
+  .risk { display: inline-block; border-radius: 8px; padding: 2px 12px; font-weight: 900; margin: 8px 0 4px; }
+  .risk-high { background: #5B2320; color: #FF8A80; }
+  .risk-mid { background: #4A3A14; color: #FFD166; }
+  .risk-low { background: #1B3A2F; color: #2DD4BF; }
+  .risk-none { background: #1B3A2F; color: #2DD4BF; }
+  .sev { display: inline-block; min-width: 30px; text-align: center; border-radius: 5px; font-size: 12px; font-weight: 900; padding: 0 5px; margin-right: 6px; }
+  .sev-S1 { background: #5B2320; color: #FF8A80; }
+  .sev-S2 { background: #4A3A14; color: #FFD166; }
+  .sev-S3 { background: #24443E; color: #B9CADA; }
+  .corrected { background: #10201E; border: 1px solid #1F403A; border-radius: 10px; padding: 14px 16px; white-space: pre-wrap; word-break: break-word; margin-top: 8px; }
+  .mode-badge { display: inline-block; font-size: 12px; border: 1px solid #1F403A; border-radius: 20px; padding: 1px 10px; color: #A9BAC9; margin-left: 8px; }
+  .pro-box { margin-top: 26px; background: #132E2A; border: 1px solid #2DD4BF; border-radius: 12px; padding: 20px; line-height: 1.8; }
+  .pro-box h2 { font-size: 22px; margin-bottom: 6px; }
+  .plans { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+  .plan { flex: 1 1 240px; background: #10201E; border: 1px solid #1F403A; border-radius: 10px; padding: 14px 16px; }
+  .plan h3 { font-size: 17px; margin-bottom: 2px; }
+  .plan .p-price { color: #2DD4BF; font-size: 20px; font-weight: 900; }
+  .plan ul { margin: 8px 0 0 18px; color: #B9CADA; font-size: 14px; }
+  .wl-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .wl-row input { flex: 1 1 220px; padding: 12px 14px; border-radius: 10px; border: 1px solid #1F403A; background: #10201E; color: #E7EEF5; font-size: 15px; font-family: inherit; }
+  .wl-msg { margin-top: 10px; font-size: 14px; color: #B9CADA; }
+  .score-line { font-size: 17px; font-weight: 700; margin-top: 6px; }
+  .score-line .score-n { color: #2DD4BF; font-size: 30px; font-weight: 900; }
+  .summary-box { background: #10201E; border: 1px solid #1F403A; border-radius: 10px; padding: 12px 16px; margin-top: 12px; line-height: 1.9; }
+  .summary-box .sb-t { font-weight: 900; color: #E7EEF5; }
+  .share-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .share-row button, .share-row a { cursor: pointer; border: 1px solid #1F403A; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 700; font-family: inherit; background: transparent; color: #B9CADA; text-decoration: none; }
+  .sub-box input[type="email"] { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid #1F403A; background: #10201E; color: #E7EEF5; font-size: 16px; font-family: inherit; margin: 10px 0 8px; }
+  .sub-box label { display: block; font-size: 14px; line-height: 1.6; margin-bottom: 10px; color: #B9CADA; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Taiwan Chinese Wording Checker","url":"https://locrank.com/en/checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Hank Chen","url":"https://locrank.com/"}},{"@type":"Organization","name":"LocRank","url":"https://locrank.com/","sameAs":["https://www.instagram.com/a2idugagr/","https://www.tiktok.com/@oni.exe7","https://www.youtube.com/@HankChenTW-k8l","https://www.fiverr.com/chenhank372","https://www.linkedin.com/in/hank-chen-063307382","https://bsky.app/profile/hankchentw.bsky.social"],"areaServed":"TW","knowsLanguage":["zh-Hant-TW","en"]}]}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KXDGRZBR4K"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KXDGRZBR4K');
+</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" /><meta property="og:title" content="Taiwan Chinese Wording Checker | Free full check, 20 per day" /><meta property="og:description" content="Paste Simplified or mainland wording text and instantly see a health score, every fix and the corrected full text. No login, no email, 20 free checks per device per day." /><meta property="og:type" content="website" /><meta property="og:url" content="https://locrank.com/en/checker/" /><meta property="og:image" content="https://locrank.com/assets/og-checker.png" /></head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">← Back to home</a>
+  <h1>Taiwan Chinese <span class="accent">Wording Checker</span></h1>
+  <p class="lead">Paste your text and get a health score, total issue count, every finding (original term to Taiwan wording, with severity), the corrected full text and a downloadable report. All free, shown instantly, no login and no email required. Checks run on the cloud API with the latest termbase version shown. If the cloud is unreachable, the browser local word list takes over so you never get stuck.</p>
+
+  <div class="sample-bar">
+    <p class="sb-copy"><strong>First time here, no copy at hand?</strong><br/>Run one full check on sample text with one click and see what the score and findings look like. The sample check counts as 1 of your 20 free checks per device per day.</p>
+    <button id="sampleBtn" type="button">See a sample check</button>
+  </div>
+
+  <textarea id="input" placeholder="Paste the text to check here, for example: 這款軟件的視頻質量很好，支持在線搜索和打印。"></textarea>
+  <div class="row">
+    <button class="primary" id="checkBtn">Check now</button>
+    <button class="ghost" id="fixBtn" style="display:none;">Apply all fixes</button>
+  </div>
+  <p class="fine" id="freeQuotaNote">Free public version: no login, no email required, 20 free checks per device per day.</p>
+
+  <div class="report" id="report" aria-live="polite"></div>
+
+  <section class="upgrade-box" id="quotaGate" style="display:none" aria-live="polite">
+    <h2>Today's 20 cloud checks are used up. They reset tomorrow.</h2>
+    <p>No need to wait. Press Check now to keep going with the browser local word list. Full results, corrected text and downloads stay free.</p>
+    <p style="margin-top:10px">Need a human review for a full batch? Verify Tier 1 covers one document or one set of texts. See the<a href="/verify-sample/" style="color:#2DD4BF;font-weight:700;">watermarked sample report</a>first.</p>
+    <p style="margin-top:10px"><a class="gate-btn" href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','verify_click',{source:'checker-quota'})">Verify professional report · US$149 →</a></p>
+    <p class="fine">Batch checks, API, enterprise plans, commercial licensing and custom needs: <a href="/gatekeeping/" style="color:#2DD4BF;font-weight:700;">Enterprise and licensing contact</a>; start small with a <a href="/trial/" style="color:#2DD4BF;font-weight:700;">paid trial edit or translation US$30</a>。</p>
+  </section>
+  <div data-locrank-reco="checker" data-lang="en"></div>
+  <script src="/assets/reco.js" defer></script>
+
+
+  <section class="report-gate sub-box" id="subscribeBox" aria-live="polite">
+    <h2>Optional subscription: weekly Taiwan wording tips</h2>
+    <p>One weekly Taiwan wording tip plus tool update notices. Fully optional. Subscribing does not affect your check results, and you can see full results and download the corrected file for free without subscribing.</p>
+    <form id="subscribeForm">
+      <input type="email" id="subEmail" placeholder="you@example.com" autocomplete="email" />
+      <label><input type="checkbox" id="subConsent" /> I agree to receive weekly Taiwan wording tips and tool updates. I can unsubscribe at any time.</label>
+      <button class="primary" type="submit" id="subBtn">Subscribe (optional)</button>
+      <p class="fine" id="subMsg" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="upgrade-box" id="paidBox" aria-live="polite">
+    <h2>Need a human review or batch processing?</h2>
+    <p>The basic check and corrected file are free. Verify Tier 1 (US$149) is the paid human layer. Scope, stated plainly:</p>
+    <ul style="margin:8px 0 0 18px;color:#B9CADA">
+      <li>Covers one document or one set of texts, for example one set of product page copy. You get an eight section verification report: header, conclusion summary, item by item findings with source evidence and severity, pending notes, corrected full text, method and basis, limitations, and recheck information, with a risk level and Pass or Fail verdict.</li>
+      <li>Translation from scratch and fact checking are not included. See the <a href="/verify-sample/" style="color:#2DD4BF;font-weight:700;">watermarked SAMPLE report</a> to confirm the format before paying.</li>
+      <li>If your scope fits one document or one set of texts, you can pay directly. After payment, send the document and the PayPal receipt name to <a href="mailto:hello@hankloc.com?subject=LocRank%20Verify%20Tier%201" style="color:#2DD4BF;font-weight:700;">hello@hankloc.com</a>。</li>
+    </ul>
+    <p style="margin-top:10px"><a class="gate-btn" href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','verify_click',{source:'checker-paid'})">Verify professional report · US$149 →</a></p>
+    <p class="fine">If the scope is larger or you are not sure it fits, do not pay yet. Send the scope, volume, deadline and your budget range to hello@hankloc.com first. We confirm in writing whether US$149 applies, plus total price and delivery time, before you pay. For batch, API, enterprise, white label and custom needs, tell us your budget first, then see the <a href="/gatekeeping/" style="color:#2DD4BF;font-weight:700;">Enterprise and licensing contact</a>; start small with a <a href="/trial/" style="color:#2DD4BF;font-weight:700;">paid trial edit or translation US$30</a>。</p>
+  </section>
+
+  <section class="pro-box" id="gumroadNext">
+    <h2>Next step: turn the check into finished work</h2>
+    <p>The check is only the start. Three ready items you can order directly:</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Paid trial edit</h3>
+        <p class="p-price">US$30</p>
+        <ul>
+          <li>One short video trial edit (paid trial, starts on order)</li>
+          <li>Try first, then decide on long term work</li>
+        </ul>
+        <p style="margin-top:10px"><a class="gate-btn" href="https://zidug.gumroad.com/l/cradsb?utm_source=website&utm_medium=checker&utm_campaign=gumroad-loop-1208" target="_blank" rel="noopener">Order on Gumroad →</a></p>
+      </div>
+      <div class="plan">
+        <h3>Taiwan Localization Checklist (indie games)</h3>
+        <p class="p-price">US$15</p>
+        <ul>
+          <li>Taiwan Localization Checklist for Indie Games</li>
+          <li>Self check item by item before launch, avoid wording failures</li>
+        </ul>
+        <p style="margin-top:10px"><a class="gate-btn" href="https://zidug.gumroad.com/l/dvtdyt?utm_source=website&utm_medium=checker&utm_campaign=gumroad-loop-1208" target="_blank" rel="noopener">Order on Gumroad →</a></p>
+      </div>
+      <div class="plan">
+        <h3>Short video script template pack</h3>
+        <p class="p-price">US$9</p>
+        <ul>
+          <li>5 templates for 40 second knowledge Reels</li>
+          <li>Fill in and write, skip starting from zero</li>
+        </ul>
+        <p style="margin-top:10px"><a class="gate-btn" href="https://zidug.gumroad.com/l/zvpsud?utm_source=website&utm_medium=checker&utm_campaign=gumroad-loop-1208" target="_blank" rel="noopener">Order on Gumroad →</a></p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="pro-box" id="proSection">
+    <h2>LocRank Checker Pro <span style="color:#2DD4BF;">coming soon</span></h2>
+    <p>The free version suits quick checks of single passages. Pro opens up character limits, batch checks and custom word lists so a whole batch and a whole team share one Taiwan wording standard. Pro is not launched yet. Join the launch notice list and hear first. No prepayment.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Pro (individual)</h3>
+        <div class="p-price">US$9/month or US$69/year</div>
+        <ul>
+          <li>10,000 characters per check (free version 2,000)</li>
+          <li>50 custom word list entries (brand and product terms)</li>
+          <li>Report export (Markdown/CSV) plus 90 day check history</li>
+          <li>API quota 100K characters/month</li>
+          <li>AI comparison mode 30 times/month</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h3>Team</h3>
+        <div class="p-price">US$29/month or US$290/year</div>
+        <ul>
+          <li>All Pro features, 5 seats included</li>
+          <li>Batch checks (batch endpoint plus string table upload)</li>
+          <li>500 shared team word list entries</li>
+          <li>API quota 1M characters/month</li>
+          <li>Termbase version pinning, reproducible reports</li>
+        </ul>
+      </div>
+    </div>
+    <form class="wl-row" id="waitlistForm">
+      <input type="email" id="wlEmail" placeholder="Your email" required autocomplete="email" />
+      <button class="primary" type="submit" id="wlBtn">Join the launch notice list</button>
+    </form>
+    <p class="wl-msg" id="wlMsg"></p>
+  </section>
+
+  <section class="upgrade-box" id="siteAuditUpgrade">
+    <h2>Not just this passage. Check the whole site.</h2>
+    <p><span class="price">NT$3,600</span>｜Simplified to Taiwan Traditional full site health check pack (up to 10 pages)</p>
+    <p>You get a mainland wording marked report, clean copy fully converted to Taiwan wording, and a brand word list. Delivered in 3 days.</p>
+    <a class="upgrade-btn" href="/quote/">Get a quote / apply for a free first page review →</a>
+  </section>
+
+  <div class="cta-box">
+    Checking is only step one. The full Taiwan Wording Self Check Checklist includes the item by item process and rewrite examples: <a href="https://zidug.gumroad.com/l/tortsw" target="_blank" rel="noopener">full version on Gumroad US$7</a><br/>
+    Start free: <a href="/free/?utm_source=en-checker&utm_medium=tool&utm_campaign=checker-cta">Taiwan wording comparison essentials, free download</a> | Want a human review? <a href="/quote/">Quote calculator</a> (first page free review)<br/>Subtitle files to check line by line? <a href="/srt-checker/">SRT subtitle wording checker</a><br/>Game UI string tables to check key by key? <a href="/game-ui-checker/">Game UI String Table Checker</a> (paste CSV, JSON or key=value tables)<br/>Test your own level first: <a href="/quiz/">10 question Taiwan Traditional quiz</a> (about 2 minutes)<br/>A whole batch of Simplified content to convert to Taiwan wording? <a href="/simplified-to-taiwan-review/">Simplified to Taiwan Traditional localization review</a><br/>Try one first? <a href="/trial/">Paid trial edit or translation US$30</a> (2 business day delivery)<br/>
+  </div>
+
+  
+  <h2 class="tbl-h">Selected comparison table (static version, readable by search and AI)</h2>
+  <p class="fine" id="dictCountNote" style="margin:0 0 10px;"></p>
+  <table class="dict">
+    <thead><tr><th>Common mainland / converted term</th><th>Correct Taiwan wording</th><th>Note</th></tr></thead>
+    <tbody>
+<tr><td class="tw"><a href="/glossary/watch-video/">觀看視頻</a></td><td class="tr2">看影片</td><td class="tn">「視頻」在台灣說「影片」</td></tr>
+<tr><td class="tw"><a href="/glossary/network-marketing/">網絡行銷</a></td><td class="tr2">網路行銷</td><td class="tn">「網絡」在台灣說「網路」</td></tr>
+<tr><td class="tw"><a href="/glossary/message-notification/">信息通知</a></td><td class="tr2">訊息通知</td><td class="tn">「信息」在台灣說「訊息／資訊」</td></tr>
+<tr><td class="tw"><a href="/glossary/online-support/">在線客服</a></td><td class="tr2">線上客服</td><td class="tn">台灣說「線上」</td></tr>
+<tr><td class="tw"><a href="/glossary/new-years-eve/">大年三十</a></td><td class="tr2">除夕</td><td class="tn">台灣說「除夕」</td></tr>
+<tr><td class="tw"><a href="/glossary/high-quality/">高質量</a></td><td class="tr2">高品質</td><td class="tn">「質量」在台灣指物理的 mass，品質才用「高品質」</td></tr>
+<tr><td class="tw"><a href="/glossary/cp-value/">性價比</a></td><td class="tr2">CP 值</td><td class="tn">台灣行銷與口語都說 CP 值</td></tr>
+<tr><td class="tw"><a href="/glossary/instant-noodles/">方便面</a></td><td class="tr2">泡麵</td><td class="tn">instant noodles 台灣叫泡麵</td></tr>
+<tr><td class="tw"><a href="/glossary/taxi/">出租車</a></td><td class="tr2">計程車</td><td class="tn">taxi 台灣叫計程車</td></tr>
+<tr><td class="tw"><a href="/glossary/bus/">公交車</a></td><td class="tr2">公車</td><td class="tn">bus 台灣叫公車</td></tr>
+<tr><td class="tw"><a href="/glossary/countdown/">倒計時</a></td><td class="tr2">倒數</td><td class="tn">countdown 台灣說「倒數」</td></tr>
+<tr><td class="tw"><a href="/glossary/down-to-earth/">接地氣</a></td><td class="tr2">親民</td><td class="tn">品牌文案說「親民／貼近在地」</td></tr>
+<tr><td class="tw"><a href="/glossary/software/">軟件</a></td><td class="tr2">軟體</td><td class="tn">software 台灣一律說「軟體」</td></tr>
+<tr><td class="tw"><a href="/glossary/video/">視頻</a></td><td class="tr2">影片</td><td class="tn">video 台灣說「影片」</td></tr>
+<tr><td class="tw"><a href="/glossary/network/">網絡</a></td><td class="tr2">網路</td><td class="tn">network 台灣說「網路」</td></tr>
+<tr><td class="tw"><a href="/glossary/message/">信息</a></td><td class="tr2">訊息</td><td class="tn">message 台灣說「訊息」；正式文件用「資訊」</td></tr>
+<tr><td class="tw"><a href="/glossary/search/">搜索</a></td><td class="tr2">搜尋</td><td class="tn">search 台灣說「搜尋」</td></tr>
+<tr><td class="tw"><a href="/glossary/print/">打印</a></td><td class="tr2">列印</td><td class="tn">print 台灣說「列印」，機器叫印表機</td></tr>
+<tr><td class="tw"><a href="/glossary/default/">默認</a></td><td class="tr2">預設</td><td class="tn">default 台灣說「預設」</td></tr>
+<tr><td class="tw"><a href="/glossary/settings/">設置</a></td><td class="tr2">設定</td><td class="tn">settings 台灣說「設定」</td></tr>
+<tr><td class="tw"><a href="/glossary/login/">登錄</a></td><td class="tr2">登入</td><td class="tn">log in 台灣說「登入」</td></tr>
+<tr><td class="tw"><a href="/glossary/account/">賬戶</a></td><td class="tr2">帳戶</td><td class="tn">account 用「帳」不「賬」</td></tr>
+<tr><td class="tw"><a href="/glossary/bill/">賬單</a></td><td class="tr2">帳單</td><td class="tn">bill 用「帳」不「賬」</td></tr>
+<tr><td class="tw"><a href="/glossary/user/">用戶</a></td><td class="tr2">使用者</td><td class="tn">user 消費端說「使用者」</td></tr>
+<tr><td class="tw"><a href="/glossary/sms/">短信</a></td><td class="tr2">簡訊</td><td class="tn">SMS 台灣說「簡訊」</td></tr>
+<tr><td class="tw"><a href="/glossary/screen/">屏幕</a></td><td class="tr2">螢幕</td><td class="tn">screen 台灣說「螢幕」</td></tr>
+<tr><td class="tw"><a href="/glossary/mouse/">鼠標</a></td><td class="tr2">滑鼠</td><td class="tn">mouse 台灣說「滑鼠」</td></tr>
+<tr><td class="tw"><a href="/glossary/menu/">菜單</a></td><td class="tr2">選單</td><td class="tn">軟體介面的 menu 是「選單」；餐廳的才是菜單</td></tr>
+<tr><td class="tw"><a href="/glossary/program/">程序</a></td><td class="tr2">程式</td><td class="tn">program 台灣說「程式」；「程序」指行政流程</td></tr>
+<tr><td class="tw"><a href="/glossary/activate/">激活</a></td><td class="tr2">啟用</td><td class="tn">activate 台灣說「啟用／啟動」</td></tr>
+<tr><td class="tw"><a href="/glossary/quality/">質量</a></td><td class="tr2">品質</td><td class="tn">quality 台灣說「品質」</td></tr>
+<tr><td class="tw"><a href="/glossary/potato/">土豆</a></td><td class="tr2">馬鈴薯</td><td class="tn">potato 是「馬鈴薯」；台語的土豆指花生</td></tr>
+<tr><td class="tw"><a href="/glossary/bento/">盒飯</a></td><td class="tr2">便當</td><td class="tn">boxed meal 台灣叫便當</td></tr>
+<tr><td class="tw"><a href="/glossary/metro/">地鐵</a></td><td class="tr2">捷運</td><td class="tn">台北、高雄的系統叫捷運</td></tr>
+<tr><td class="tw"><a href="/glossary/community/">小區</a></td><td class="tr2">社區</td><td class="tn">residential community 台灣說「社區」</td></tr>
+<tr><td class="tw"><a href="/glossary/air-conditioner/">空調</a></td><td class="tr2">冷氣</td><td class="tn">日常說「冷氣」；「空調」偏工程用語</td></tr>
+<tr><td class="tw"><a href="/glossary/yogurt-drink/">酸奶</a></td><td class="tr2">優酪乳</td><td class="tn">yogurt drink 台灣叫優酪乳</td></tr>
+<tr><td class="tw"><a href="/glossary/level/">水平</a></td><td class="tr2">水準</td><td class="tn">指程度時用「水準」，如服務水準</td></tr>
+<tr><td class="tw"><a href="/glossary/free-shipping/">包郵</a></td><td class="tr2">免運</td><td class="tn">free shipping 台灣說「免運」</td></tr>
+<tr><td class="tw"><a href="/glossary/bestseller/">爆款</a></td><td class="tr2">熱銷商品</td><td class="tn">台灣說「熱銷／人氣商品」</td></tr>
+<tr><td class="tw"><a href="/glossary/promotion/">大促</a></td><td class="tr2">促銷</td><td class="tn">台灣說「促銷／優惠活動」</td></tr>
+<tr><td class="tw"><a href="/glossary/souvenir/">手信</a></td><td class="tr2">伴手禮</td><td class="tn">souvenir 台灣說「伴手禮」</td></tr>
+    </tbody>
+  </table>
+
+  <p class="fine">How it works: this tool matches vocabulary to find common wording problems. Context judgment still needs a human, for example a menu term can be correct in a restaurant setting. The tool marks places worth checking. Checks go to the cloud API first. Your checked text itself is not stored on the server. Cloud checks record only matched terms and character counts, never the original text, to grow the termbase. 20 free checks per device per day, sample check included. After the quota, checks continue free with the browser local word list and cloud checks reset the next day. If the cloud is unreachable, checks run locally and nothing flows back to the termbase.</p>
+
+  <div class="cta-box">
+    <strong>Done with the table? Cover the whole copy at once.</strong><br/>
+    The full essentials sheet has the item by item process and rewrite examples on the free download page. For a human item by item review, the first page is free.<br/>
+    <a class="gate-btn" href="/free/?utm_source=en-checker&utm_medium=tool&utm_campaign=checker-footer">Get the free comparison essentials →</a><br/>
+    <a class="upgrade-btn" href="/quote/?utm_source=en-checker&utm_medium=tool&utm_campaign=checker-footer">Apply for a free first page review →</a>
+  </div>
+</div>
+
+<script>
+// === S1 改版（2026-12-05）：免費檢查接 API、結果改迷你驗證報告格式 ===
+// API base 由 Cloudflare 帳號 workers subdomain 推得（locrank-checker-api worker）。
+var API_BASE = "https://locrank-checker-api.z2idugagr.workers.dev";
+var FREE_MAX_CHARS = 2000; // 與 API 免費路徑 MAX_CHARS 一致
+// 2026-12-16 創辦人令：基本結果全免費，全部逐項明細、修正後全文與報告下載不設門檻。
+var DICT = [{"wrong": "觀看視頻", "right": "看影片", "note": "「視頻」在台灣說「影片」"}, {"wrong": "網絡行銷", "right": "網路行銷", "note": "「網絡」在台灣說「網路」"}, {"wrong": "信息通知", "right": "訊息通知", "note": "「信息」在台灣說「訊息／資訊」"}, {"wrong": "在線客服", "right": "線上客服", "note": "台灣說「線上」"}, {"wrong": "大年三十", "right": "除夕", "note": "台灣說「除夕」"}, {"wrong": "高質量", "right": "高品質", "note": "「質量」在台灣指物理的 mass，品質才用「高品質」"}, {"wrong": "性價比", "right": "CP 值", "note": "台灣行銷與口語都說 CP 值"}, {"wrong": "方便面", "right": "泡麵", "note": "instant noodles 台灣叫泡麵"}, {"wrong": "出租車", "right": "計程車", "note": "taxi 台灣叫計程車"}, {"wrong": "公交車", "right": "公車", "note": "bus 台灣叫公車"}, {"wrong": "倒計時", "right": "倒數", "note": "countdown 台灣說「倒數」"}, {"wrong": "接地氣", "right": "親民", "note": "品牌文案說「親民／貼近在地」"}, {"wrong": "軟件", "right": "軟體", "note": "software 台灣一律說「軟體」"}, {"wrong": "視頻", "right": "影片", "note": "video 台灣說「影片」"}, {"wrong": "網絡", "right": "網路", "note": "network 台灣說「網路」"}, {"wrong": "信息", "right": "訊息", "note": "message 台灣說「訊息」；正式文件用「資訊」"}, {"wrong": "搜索", "right": "搜尋", "note": "search 台灣說「搜尋」"}, {"wrong": "打印", "right": "列印", "note": "print 台灣說「列印」，機器叫印表機"}, {"wrong": "默認", "right": "預設", "note": "default 台灣說「預設」"}, {"wrong": "設置", "right": "設定", "note": "settings 台灣說「設定」"}, {"wrong": "登錄", "right": "登入", "note": "log in 台灣說「登入」"}, {"wrong": "賬戶", "right": "帳戶", "note": "account 用「帳」不「賬」"}, {"wrong": "賬單", "right": "帳單", "note": "bill 用「帳」不「賬」"}, {"wrong": "用戶", "right": "使用者", "note": "user 消費端說「使用者」"}, {"wrong": "短信", "right": "簡訊", "note": "SMS 台灣說「簡訊」"}, {"wrong": "屏幕", "right": "螢幕", "note": "screen 台灣說「螢幕」"}, {"wrong": "鼠標", "right": "滑鼠", "note": "mouse 台灣說「滑鼠」"}, {"wrong": "菜單", "right": "選單", "note": "軟體介面的 menu 是「選單」；餐廳的才是菜單"}, {"wrong": "程序", "right": "程式", "note": "program 台灣說「程式」；「程序」指行政流程"}, {"wrong": "激活", "right": "啟用", "note": "activate 台灣說「啟用／啟動」"}, {"wrong": "質量", "right": "品質", "note": "quality 台灣說「品質」"}, {"wrong": "土豆", "right": "馬鈴薯", "note": "potato 是「馬鈴薯」；台語的土豆指花生"}, {"wrong": "盒飯", "right": "便當", "note": "boxed meal 台灣叫便當"}, {"wrong": "地鐵", "right": "捷運", "note": "台北、高雄的系統叫捷運"}, {"wrong": "小區", "right": "社區", "note": "residential community 台灣說「社區」"}, {"wrong": "空調", "right": "冷氣", "note": "日常說「冷氣」；「空調」偏工程用語"}, {"wrong": "酸奶", "right": "優酪乳", "note": "yogurt drink 台灣叫優酪乳"}, {"wrong": "水平", "right": "水準", "note": "指程度時用「水準」，如服務水準"}, {"wrong": "包郵", "right": "免運", "note": "free shipping 台灣說「免運」"}, {"wrong": "爆款", "right": "熱銷商品", "note": "台灣說「熱銷／人氣商品」"}, {"wrong": "大促", "right": "促銷", "note": "台灣說「促銷／優惠活動」"}, {"wrong": "手信", "right": "伴手禮", "note": "souvenir 台灣說「伴手禮」"}, {"wrong": "菠蘿", "right": "鳳梨", "note": "pineapple 台灣說「鳳梨」；「菠蘿」為中國大陸用語（出處：教育部重編國語辭典「鳳梨」；2026-12-02 品管核對後補入）"}];
+var S1_WORDS = {"賬戶": 1, "賬單": 1, "激活碼": 1}; // 與 API check.js 的 S1 判準對齊（金融／帳號類）
+var lastCorrected = "";
+
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+// ---- 本地降級引擎：與舊版本機比對邏輯一致，輸出正規化為 API 報告形狀 ----
+function findHits(text){
+  var hits = []; var occupied = [];
+  DICT.forEach(function(d){
+    var idx = 0;
+    while (true){
+      var i = text.indexOf(d.wrong, idx);
+      if (i < 0) break;
+      var overlap = occupied.some(function(o){ return i < o.end && i + d.wrong.length > o.start; });
+      if (!overlap){ hits.push({start: i, end: i + d.wrong.length, d: d}); occupied.push({start: i, end: i + d.wrong.length}); }
+      idx = i + 1;
+    }
+  });
+  hits.sort(function(a, b){ return a.start - b.start; });
+  return hits;
+}
+function localCheck(text){
+  var truncated = text.length > FREE_MAX_CHARS;
+  var body = truncated ? text.slice(0, FREE_MAX_CHARS) : text;
+  var raw = findHits(body);
+  var counts = {S1: 0, S2: 0, S3: 0};
+  var all = raw.map(function(h){
+    var sev = S1_WORDS[h.d.wrong] ? "S1" : "S2";
+    counts[sev]++;
+    return { start: h.start, end: h.end, found: h.d.wrong, suggest: h.d.right, severity: sev, note: h.d.note, layer: "L1", provenance_grade: "verified" };
+  });
+  var corrected = "", last = 0;
+  raw.forEach(function(h){ corrected += body.slice(last, h.start) + h.d.right; last = h.end; });
+  corrected += body.slice(last);
+  var score = Math.max(0, 100 - 10 * counts.S1 - 4 * counts.S2 - 1 * counts.S3);
+  return { termbase_version: "local", char_count: body.length, truncated: truncated,
+           severity_counts: counts, pending_count: 0, hits: all, corrected_text: corrected,
+           corrected_scope: "full",
+           summary: { total: all.length, severity_counts: counts, category_counts: null, worst_category: null, score: score },
+           preview: { shown: all.length, total: all.length, locked: 0 } };
+}
+
+// ---- Risk level: 驗證報告規格 v1 §2（密度以 S2 處／千字計）----
+function riskOf(counts, chars){
+  var s1 = counts.S1 || 0, s2 = counts.S2 || 0, s3 = counts.S3 || 0;
+  if (s1 === 0 && s2 === 0 && s3 === 0) return { level: "No known issues found", cls: "risk-none", advice: "Safe to publish. This only means no known issues were found. It is not a guarantee of full correctness." };
+  var density = chars > 0 ? (s2 / chars) * 1000 : 0;
+  if (s1 > 0 || density >= 5) return { level: "High", cls: "risk-high", advice: "Do not publish as is. Fix item by item, then recheck." };
+  if (s2 > 0 || s3 >= 10) return { level: "Medium", cls: "risk-mid", advice: "Publish after fixing S2 items. Fixing S3 too is recommended." };
+  return { level: "Low", cls: "risk-low", advice: "Safe to publish. Spot checks are enough." };
+}
+
+function renderReport(r, mode){
+  var report = document.getElementById("report");
+  var counts = r.severity_counts || {S1: 0, S2: 0, S3: 0};
+  var risk = riskOf(counts, r.char_count || 0);
+  var official = (r.hits || []).filter(function(h){ return h.provenance_grade !== "pending"; });
+  var pending = (r.hits || []).filter(function(h){ return h.provenance_grade === "pending"; });
+  var summary = r.summary || { total: (counts.S1 || 0) + (counts.S2 || 0) + (counts.S3 || 0), severity_counts: counts, category_counts: null, worst_category: null, score: Math.max(0, 100 - 10 * (counts.S1 || 0) - 4 * (counts.S2 || 0) - 1 * (counts.S3 || 0)) };
+  lastCorrected = r.corrected_text || "";
+  var modeBadge = mode === "api"
+    ? '<span class="mode-badge">Cloud API · termbase ' + esc(r.termbase_version || "") + '</span>'
+    : '<span class="mode-badge">Local mode · browser word list ' + DICT.length + ' entries</span>';
+  var html = '<h2>Full check result (free)</h2>';
+  html += '<p class="meta">Checked text: ' + (r.char_count || 0) + ' characters' + (r.truncated ? ' (free version limit ' + FREE_MAX_CHARS + ' characters，本次僅檢查前 ' + FREE_MAX_CHARS + ' characters）' : '') + modeBadge + '</p>';
+  html += '<p class="score-line">Health score <span class="score-n">' + summary.score + '</span> / 100 · Total issues: ' + summary.total + '</p>';
+  html += '<div><span class="risk ' + risk.cls + '">Risk level: ' + risk.level + '</span></div>';
+  html += '<p>Recommendation: ' + risk.advice + '</p>';
+  var sb = '<div class="summary-box"><span class="sb-t">Overall summary</span><br/>Risk distribution: S1 critical ' + (counts.S1 || 0) + ' · S2 major ' + (counts.S2 || 0) + ' · S3 minor ' + (counts.S3 || 0) + ' 項' + (pending.length ? '; pending notes: ' + pending.length + ' (not counted in score or risk level)' : '');
+  if (summary.category_counts){
+    var cats = Object.keys(summary.category_counts).map(function(k){ return esc(k) + ' ' + summary.category_counts[k] + ''; }).join("・");
+    sb += '<br/>Category counts: ' + cats;
+    if (summary.worst_category) sb += '<br/>Most concentrated category: ' + esc(summary.worst_category);
+  } else {
+    sb += '<br/>Category counts: 本地模式不提供，雲端檢查時即時顯示。';
+  }
+  sb += '</div>';
+  html += sb;
+  if (official.length){
+    html += '<p style="margin-top:12px;"><strong>Item by item findings (all ' + official.length + ' items)</strong></p>';
+    html += official.map(function(h){
+      return '<div class="hit"><span class="sev sev-' + esc(h.severity || "S2") + '">' + esc(h.severity || "S2") + '</span><span class="w">' + esc(h.found) + '</span> → <span class="r">' + esc(h.suggest) + '</span>' + (h.note ? '<br/><span class="note">' + esc(h.note) + '</span>' : '') + '</div>';
+    }).join("");
+  } else if (!pending.length && summary.total === 0){
+    html += '<p>No known issues found in this text. Well done.</p>';
+  }
+  if (pending.length){
+    html += '<p style="margin-top:10px;"><strong>Pending notes</strong> (source check not finished yet, not counted in risk level):</p>' + pending.map(function(h){
+      return '<div class="hit"><span class="w">' + esc(h.found) + '</span> → <span class="r">' + esc(h.suggest) + '</span><br/><span class="note">Pending</span></div>';
+    }).join("");
+  }
+  if (lastCorrected){
+    html += '<p style="margin-top:12px;"><strong>Corrected full text</strong> (all confirmed fixes above applied. Terms not in the termbase or still pending may remain in original form. Scan once by eye before publishing):</p><div class="corrected">' + esc(lastCorrected) + '</div>';
+  }
+  html += '<p style="margin-top:12px;"><button class="ghost" id="dlReportBtn" type="button">Download basic report (.md)</button>'
+    + (lastCorrected ? ' <button class="ghost" id="dlCorrectedBtn" type="button">Download corrected text (.txt)</button>' : '') + '</p>';
+  html += '<p style="margin-top:16px;"><strong>Share your score</strong> (score and link only, never your pasted text)</p><div class="share-row" id="shareRow">'
+    + '<button type="button" data-share="copy">Copy link</button>'
+    + '<a href="#" target="_blank" rel="noopener" data-share="x">Share on X</a>'
+    + '<a href="#" target="_blank" rel="noopener" data-share="threads">Share on Threads</a>'
+    + '<a href="#" target="_blank" rel="noopener" data-share="line">Share on LINE</a>'
+    + '<a href="#" target="_blank" rel="noopener" data-share="whatsapp">Share on WhatsApp</a></div>'
+    + '<p class="fine" id="shareMsg" aria-live="polite"></p>'
+    + '<div id="shareCardSlot"></div>';
+  html += '<p style="margin-top:16px;"><strong>Want a challenge?</strong> <a href="/taiwan-wording-challenge/?utm_source=checker&utm_medium=cta&utm_campaign=challenge-funnel" style="color:#2DD4BF;font-weight:700;" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'challenge_cta_click\',{source:\'checker-result\'})">Taiwan wording challenge: see your score →</a> (free, no login, no email)</p>';
+  html += '<p class="fine">Limitations: this report does not verify facts and does not claim whether text was made by AI or a human. Judgments use the termbase version shown in the report.</p>';
+  report.innerHTML = html;
+  report.style.display = "block";
+  document.getElementById("fixBtn").style.display = official.length ? "inline-block" : "none";
+  document.getElementById("dlReportBtn").addEventListener("click", function(){
+    downloadText("locrank-checker-report.md", basicReportMd(r, summary, "Taiwan wording check basic report"), "text/markdown;charset=utf-8");
+  });
+  var dlCorr = document.getElementById("dlCorrectedBtn");
+  if (dlCorr) dlCorr.addEventListener("click", function(){ downloadText("corrected-text.txt", lastCorrected); });
+  wireShare(summary.score, summary.total, "https://locrank.com/en/checker/", "checker");
+  if (window.LocRankShareCard) LocRankShareCard.attach(document.getElementById("shareCardSlot"), { product: "checker", productName: "Taiwan Wording Checker", score: summary.score, total: summary.total, categoryCounts: summary.category_counts, severityCounts: counts, url: "https://locrank.com/en/checker/", displayUrl: "locrank.com/en/checker", lang: "en" });
+  document.getElementById("subscribeBox").style.display = "block";
+  document.getElementById("paidBox").style.display = "block";
+  document.getElementById("siteAuditUpgrade").style.display = "block";
+  try { report.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { report.scrollIntoView(); }
+}
+
+// 分享：只帶分數、問題總數與頁面連結，絕不帶使用者貼上的文字。
+function wireShare(score, total, pageUrl, sourceTag){
+  var text = "My Taiwan wording health score is " + score + "/100 with " + total + " issues found. Try the free check, no login and no email:";
+  var enc = encodeURIComponent(text + " " + pageUrl);
+  var urls = {
+    x: "https://twitter.com/intent/tweet?text=" + enc,
+    threads: "https://www.threads.net/intent/post?text=" + enc,
+    line: "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(pageUrl) + "&text=" + encodeURIComponent(text),
+    whatsapp: "https://wa.me/?text=" + enc
+  };
+  document.querySelectorAll("#shareRow [data-share]").forEach(function(el){
+    var m = el.getAttribute("data-share");
+    if (urls[m]) el.setAttribute("href", urls[m]);
+    el.addEventListener("click", function(ev){
+      if (typeof gtag === "function") gtag("event", "share_click", { method: m, source: sourceTag });
+      if (m === "copy"){
+        ev.preventDefault();
+        var msg = document.getElementById("shareMsg");
+        var done = function(){ if (msg) msg.textContent = "Link copied."; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pageUrl).then(done, function(){ if (msg) msg.textContent = pageUrl; });
+        else if (msg) msg.textContent = pageUrl;
+      }
+    });
+  });
+}
+function basicReportMd(r, summary, title){
+  if (r.report_md) return r.report_md;
+  var lines = ["# " + title, "", "Health score: " + summary.score + " / 100", "Total issues: " + summary.total, "", "## Item by item findings", ""];
+  (r.hits || []).forEach(function(h, i){ lines.push((i + 1) + ". " + h.found + " -> " + h.suggest + (h.note ? "（" + h.note + "）" : "")); });
+  if (r.corrected_text) lines.push("", "## Corrected full text", "", r.corrected_text);
+  return lines.join("\n") + "\n";
+}
+function downloadText(filename, content, type){
+  var blob = new Blob([content], { type: type || "text/plain;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function fetchWithTimeout(url, opts, ms){
+  var ctl = new AbortController();
+  var t = setTimeout(function(){ ctl.abort(); }, ms);
+  opts = opts || {}; opts.signal = ctl.signal;
+  return fetch(url, opts).then(function(r){ clearTimeout(t); return r; }, function(e){ clearTimeout(t); throw e; });
+}
+
+
+// === 免費額度（2026-12-16 創辦人令）：每台裝置每天 20 次軟性額度 ===
+// localStorage 以日期為鍵，跨日自動重置。達額度後不擋結果：改走瀏覽器
+// 本地詞表檢查（完整結果照常顯示），雲端檢查隔天恢復。
+var FREE_CHECK_LIMIT = 20;
+function quotaKey(){ var d = new Date(); return "lrk_free_checks_v2_" + d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function freeUsed(){ try { return parseInt(localStorage.getItem(quotaKey()) || "0", 10) || 0; } catch (e) { return 0; } }
+function freeLeft(){ return Math.max(0, FREE_CHECK_LIMIT - freeUsed()); }
+function refreshQuota(){
+  var note = document.getElementById("freeQuotaNote");
+  var left = freeLeft();
+  if (note) note.textContent = left > 0
+    ? "Free public version: no login, no email required, 20 free checks per device per day. " + left + " left today."
+    : "Today's 20 cloud checks are used up and reset tomorrow. You can keep checking with the browser local word list. Full results still show.";
+  var gate = document.getElementById("quotaGate");
+  if (gate && left <= 0) gate.style.display = "block";
+}
+refreshQuota();
+
+var lastText = "";
+// clientTag 區分量測來源：手動貼文 web-free、範例一鍵 web-free-sample。
+// 基本結果全免費：直接呼叫 /v1/check 取完整結果，不用 email。
+// 達當日軟性額度或雲端連不上時，改用本地詞表，完整結果照常。
+function run(clientTag){
+  var text = document.getElementById("input").value;
+  var report = document.getElementById("report");
+  if (!text.trim()){
+    report.style.display = "block";
+    report.innerHTML = '<p>Paste some text first.</p>';
+    return;
+  }
+  lastText = text;
+  var btn = document.getElementById("checkBtn");
+  btn.disabled = true; btn.textContent = "Checking...";
+  var overQuota = freeLeft() <= 0;
+  var work = overQuota
+    ? Promise.resolve().then(function(){ renderReport(localCheck(text), "local"); })
+    : fetchWithTimeout(API_BASE + "/v1/check", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text: text, client: clientTag || "web-free-en" })
+      }, 12000).then(function(resp){
+        if (!resp.ok) throw new Error("api_" + resp.status);
+        return resp.json();
+      }).then(function(data){
+        renderReport(data, "api");
+      }).catch(function(){
+        renderReport(localCheck(text), "local");
+      });
+  work.then(function(){
+    try { localStorage.setItem(quotaKey(), String(freeUsed() + 1)); } catch (e) {}
+    refreshQuota();
+    btn.disabled = false; btn.textContent = "Check now";
+  });
+}
+document.getElementById("checkBtn").addEventListener("click", run);
+document.getElementById("fixBtn").addEventListener("click", function(){
+  if (!lastCorrected) return;
+  document.getElementById("input").value = lastCorrected;
+  run();
+});
+document.getElementById("sampleBtn").addEventListener("click", function(){
+  document.getElementById("input").value = "這款軟件的視頻質量很好，支持在線搜索、打印文件，還有默認的短信通知。用戶登錄賬戶後，可以觀看視頻，網絡速度也很快。";
+  if (typeof gtag === "function") gtag("event", "checker_sample_click", { source: "checker-sample-bar" });
+  run("web-free-en-sample");
+});
+
+// ---- 詞庫版號／條數動態標示：API 通則顯示雲端版號與正式條數，不通顯示本地詞表數 ----
+(function(){
+  var note = document.getElementById("dictCountNote");
+  if (!note) return;
+  note.textContent = "Selected comparisons below. The browser local word list used for online checks has " + DICT.length + " entries. The cloud termbase keeps growing.";
+  fetchWithTimeout(API_BASE + "/v1/termbase/version", {}, 4000).then(function(r){
+    if (!r.ok) throw new Error("ver");
+    return r.json();
+  }).then(function(v){
+    if (v && v.counts && typeof v.counts.official === "number"){
+      note.textContent = "Online check termbase version " + (v.version || "") + ", " + v.counts.official + " official entries and growing. Selected static comparisons below.";
+    }
+  }).catch(function(){ /* 保持本地標示 */ });
+})();
+
+
+// 自願訂閱：結果顯示後才出現，永遠不擋結果；POST 既有 /v1/lead。
+document.getElementById("subscribeForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var email = (document.getElementById("subEmail").value || "").trim().toLowerCase();
+  var msg = document.getElementById("subMsg");
+  var btn = document.getElementById("subBtn");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ msg.textContent = "Please enter a valid email."; return; }
+  if (!document.getElementById("subConsent").checked){ msg.textContent = "Please tick the consent box first."; return; }
+  btn.disabled = true; msg.textContent = "Sending...";
+  fetchWithTimeout(API_BASE + "/v1/lead", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email: email, consent: true, source: "voluntary-subscribe-checker-en" })
+  }, 8000).then(function(resp){
+    if (!resp.ok) throw new Error("lead_" + resp.status);
+    msg.textContent = "Subscribed, thank you. Weekly Taiwan wording tips will go to this inbox. Unsubscribe any time.";
+    if (typeof gtag === "function") gtag("event", "subscribe_submit", { source: "voluntary-subscribe-checker-en" });
+  }).catch(function(){
+    msg.textContent = "Sending failed. Your check result is not affected. Please try again later.";
+  }).then(function(){ btn.disabled = false; });
+});
+
+// ---- Pro 上市通知名單：POST /v1/waitlist；API 未通時導向既有 /free/ 領取流程 ----
+document.getElementById("waitlistForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var email = document.getElementById("wlEmail").value.trim();
+  var msg = document.getElementById("wlMsg");
+  var btn = document.getElementById("wlBtn");
+  if (!email) return;
+  btn.disabled = true; msg.textContent = "Sending...";
+  fetchWithTimeout(API_BASE + "/v1/waitlist", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email: email, source: "en-checker-page" })
+  }, 6000).then(function(resp){
+    if (!resp.ok) throw new Error("wl_" + resp.status);
+    msg.innerHTML = "You are on the launch notice list. We will email you first when Pro launches.";
+  }).catch(function(){
+    msg.innerHTML = 'The notice list system opens soon. Leave your email on the <a href="/free/?utm_source=en-checker&utm_medium=tool&utm_campaign=checker-pro" style="color:#2DD4BF;font-weight:700;">free download page</a> and the Pro launch notice will reach you too.';
+  }).then(function(){ btn.disabled = false; });
+});
+</script>
+<script src="/assets/share-card.js" defer></script>
+<script src="/assets/widget.js" data-api="https://hankloc-ai-support.z2idugagr.workers.dev" defer></script>
+<script src="/assets/lang-switch.js" defer></script><div style="background:#10201E;border:1px solid #2DD4BF;border-radius:12px;padding:20px 22px;margin:26px 0"><div style="color:#2DD4BF;font-weight:800;font-size:1.05rem;margin-bottom:6px">Steam Health Check Pro + 337 term master table</div><p style="color:#E6F2EF;margin:0 0 12px;line-height:1.65">Full basic check results on this page are free, no login and no email required. For a full Steam store page check, Steam TC Health Check Pro (US$29, one time) unlocks the complete issue list. The 337 term master table (US$9) is the full comparison table behind this checker, handy offline and before writing.</p><a href="https://zidug.gumroad.com/l/owcuj?utm_source=website&utm_medium=site&utm_campaign=product-push-1205" target="_blank" rel="noopener" style="display:inline-block;background:#2DD4BF;color:#10201E;font-weight:800;padding:10px 18px;border-radius:8px;text-decoration:none">Buy Steam Health Check Pro on Gumroad · US$29</a><p style="margin:12px 0 0"><a href="https://zidug.gumroad.com/l/sjtrr?utm_source=website&utm_medium=site&utm_campaign=product-push-1205" target="_blank" rel="noopener" style="color:#2DD4BF;font-weight:700">337 term master table (US$9) →</a></p></div>
+<p style="font-size:.85rem;opacity:.75;text-align:center;padding:14px 10px;line-height:1.7">Privacy: this site uses Google Analytics and Microsoft Clarity for anonymous traffic analysis. Contact: <a href="mailto:hello@hankloc.com">hello@hankloc.com</a></p>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(!a||typeof gtag!=='function')return;var href=a.getAttribute('href')||'';if(href.indexOf('gumroad.com')>-1){var m=href.match(/gumroad\.com\/l\/([^\/?#]+)/);gtag('event','gumroad_click',{product_slug:m?m[1]:'store',link_url:href});}else if(href.indexOf('docs.google.com/forms')>-1){gtag('event','trial_form_click',{link_url:href});}});
+</script>
+</body>
+</html>

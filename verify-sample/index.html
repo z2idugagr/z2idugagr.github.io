@@ -131,6 +131,35 @@
     <a class="cta-btn" href="https://www.paypal.me/a2idugagr/149USD" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','verify_click',{source:'verify-sample-bottom'})">Verify Tier 1, US$149</a>
     <p class="fine">Batch, API, enterprise, white-label, or custom scope: email your scope, volume, deadline, and budget range to <a class="inline" href="mailto:hello@hankloc.com?subject=LocRank%20Verify%20custom%20scope">hello@hankloc.com</a> before paying. We confirm fit, price, and turnaround in writing first.</p>
   </div>
+  <!-- voluntary subscribe box, deployed 2026-12-19 founder approval -->
+  <section class="card" id="subscribeBox" aria-live="polite" style="border-color:#2DD4BF">
+    <h2 style="margin-top:0">Optional Taiwan wording tips</h2>
+    <p>A weekly Taiwan wording tip and tool update notes, so your next document needs fewer fixes. Fully optional. It does not affect Verify pricing or delivery.</p>
+    <form id="subscribeForm">
+      <input type="email" id="subEmail" placeholder="you@example.com" autocomplete="email" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid #1F403A;background:#10201E;color:#E7EEF5;font-size:16px;font-family:inherit;margin:10px 0 8px" />
+      <label style="display:block;font-size:14px;line-height:1.6;margin-bottom:10px"><input type="checkbox" id="subConsent" /> I agree to receive weekly Taiwan wording tips and tool updates. I can unsubscribe at any time.</label>
+      <button type="submit" id="subBtn" style="background:#2DD4BF;color:#132E2A;font-weight:900;font-size:16px;padding:12px 24px;border:none;border-radius:10px;cursor:pointer">Subscribe (optional)</button>
+      <p class="fine" id="subMsg" aria-live="polite"></p>
+    </form>
+  </section>
+  <script>
+  document.getElementById("subscribeForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var email=(document.getElementById("subEmail").value||"").trim().toLowerCase();
+    var msg=document.getElementById("subMsg"); var btn=document.getElementById("subBtn");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){msg.textContent="Please enter a valid email. 請填有效的 email。";return;}
+    if(!document.getElementById("subConsent").checked){msg.textContent="Please tick the consent box first. 請先勾選同意接收。";return;}
+    btn.disabled=true; msg.textContent="Sending... 送出中…";
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+    fetch("https://locrank-checker-api.z2idugagr.workers.dev/v1/lead",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:email,consent:true,source:"voluntary-subscribe-verify-sample"}),signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){if(timer)clearTimeout(timer); if(!r.ok)throw new Error("lead_"+r.status);
+      msg.textContent="Subscribed, thank you. Weekly tips will go to this inbox. Unsubscribe any time.";
+      if(typeof gtag==="function")gtag("event","subscribe_submit",{source:"voluntary-subscribe-verify-sample"});
+    }).catch(function(){if(timer)clearTimeout(timer); msg.textContent="Sending failed. Please try again later, or email hello@hankloc.com.";})
+    .then(function(){btn.disabled=false;});
+  });
+  </script>
 </div>
 </body>
 </html>
