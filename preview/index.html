@@ -88,7 +88,7 @@ $('#run').onclick=()=>{let t=$('#txt').value,deduct=0,found=[];for(const[a,b,w]o
 
 const API='https://locrank-checker-api.z2idugagr.workers.dev';
 $('#run').onclick=async()=>{const t=$('#txt').value;$('#hits').textContent='Checking...';
-try{const r=await fetch(API+'/v1/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});const d=await r.json();const sc=d.summary.score;$('#score').textContent=sc;$('#bar').style.width=sc+'%';$('#band').textContent=sc>=95?'A':sc>=85?'B':sc>=70?'C':'D';$('#hits').textContent=d.hits.length?d.hits.map(h=>h.term+' → '+(h.suggestion||h.taiwan||'check context')).join(' · '):'No hits';$('#fixed').textContent='Fixed: '+d.corrected_text}
+try{const r=await fetch(API+'/v1/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});const d=await r.json();const sc=d.summary.score;$('#score').textContent=sc;$('#bar').style.width=sc+'%';$('#band').textContent=sc>=95?'A':sc>=85?'B':sc>=70?'C':'D';$('#hits').textContent=d.hits.length?d.hits.map(h=>h.found+' → '+(h.suggest||'check context')).join(' · '):'No hits';$('#fixed').textContent='Fixed: '+d.corrected_text}
 catch(e){$('#hits').textContent='API unreachable, local sample only'}};
 $('#run').click();
 $('#chatForm').onsubmit=async e=>{e.preventDefault();const m=$('#chatInput').value.trim();if(!m)return;$('#chatLog').innerHTML+='<p><strong>You:</strong> '+m.replace(/</g,'&lt;')+'</p><p class="muted">...</p>';
