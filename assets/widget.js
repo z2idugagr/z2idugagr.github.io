@@ -138,6 +138,7 @@
   document.body.appendChild(root);
 
   var history = [];
+  var supportState = null;
   var greeted = false;
 
   function addMsg(text, cls) {
@@ -171,7 +172,7 @@
     fetch(API + "/v1/support", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: text, history: history }),
+      body: JSON.stringify({ message: text, history: history, state: supportState }),
     })
       .then(function (r) {
         return r.json().then(function (data) {
@@ -181,6 +182,7 @@
       })
       .then(function (data) {
         pending.textContent = data.reply || "(No reply content)";
+        if (data.state) supportState = data.state;
         history.push({ role: "user", content: text });
         history.push({ role: "assistant", content: data.reply || "" });
         if (history.length > 20) history = history.slice(-20);

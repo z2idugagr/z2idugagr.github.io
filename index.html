@@ -411,10 +411,10 @@ function linkList(links){
 async function askSupport(m){
  addMsg(m,true);const pending=addMsg('...',false);
  try{
-  const r=await fetch(API+'/v1/support',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m})});
+  const r=await fetch(API+'/v1/support',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m,state:window.__lrSupportState||null})});
   const d=await r.json().catch(()=>null);
   if(!r.ok||!d)throw new Error('bad response');
-  pending.textContent=safe(d.reply||d.answer||d.message,'Support returned no text. Email hello@hankloc.com and a human will reply.');
+  if(d.state)window.__lrSupportState=d.state;pending.textContent=safe(d.reply||d.answer||d.message,'Support returned no text. Email hello@hankloc.com and a human will reply.');
   linkList(d.links).forEach(l=>{const a=document.createElement('a');a.href=l.href;a.textContent=' '+l.label;a.rel='noopener';pending.appendChild(a)});
  }catch(e){pending.textContent='Support API unreachable right now. Email hello@hankloc.com and a human will reply.'}
 }
