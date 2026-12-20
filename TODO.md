@@ -5,3 +5,4 @@
 - P1 Check the IndexNow custom host and verification file. Do not print keys.
 - P2 Review excluded language pages for original content and reciprocal tags. Keep verification and sample files out of the sitemap.
 - P2 Link qualified quote outcomes to confirmed receipts only with appropriate access.
+- Compare the monitored apex and www with a private read-only DNS inventory before expanding coverage.

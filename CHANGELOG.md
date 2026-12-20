@@ -6,3 +6,6 @@
 - Converted four poster images to WebP with original JPEG files retained. Listed the partnership page in the sitemap.
 - Three local mobile runs with external HTTPS blocked. Homepage performance median 84 to 97, LCP 2.286s to 1.683s. No field INP.
 - Added site tests and handoff documentation. Check Actions for actual workflow status.
+
+## Domain monitoring
+- Check the HTTPS www destination and include new commercial pages in metadata and availability checks.

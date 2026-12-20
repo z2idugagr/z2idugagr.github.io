@@ -13,8 +13,8 @@ domain = (root / "CNAME").read_text().strip()
 base = "https://" + domain + "/"
 assert domain in {"locrank.com", "hankloc.com"}
 loc = domain == "locrank.com"
-critical = (["", "en/", "b2b/", "trial/", "pricing/", "en/steam-store-tc-pack/"]
-            if loc else ["", "zh-tw/", "store/", "services/", "try/", "zh-tw/try/"])
+critical = (["", "portfolio/short-video/", "enterprise-pilot/", "resume-en/", "en/", "b2b/", "trial/", "pricing/", "en/steam-store-tc-pack/"]
+            if loc else ["", "store/global-short-video-localizer-pro/", "zh-tw/", "store/", "services/", "try/", "zh-tw/try/"])
 errors, links, pages, scripts = [], [], {}, []
 
 
@@ -124,6 +124,11 @@ print(f"{domain} — {len(pages)} pages, {len(links)} links/assets, {len(scripts
 if errors:
     sys.exit("\n".join(errors[:20]) + f"\n{len(errors)} errors")
 if "--live" in sys.argv:
+    alias = "https://www." + domain + "/"
+    with urlopen(alias, timeout=16) as res:
+        if res.status != 200 or res.geturl() != base or not res.read(200):
+            sys.exit("Unexpected www redirect for " + domain)
+        print(res.status, alias, "->", base)
     product_urls = (["https://zidug.gumroad.com/l/" + name for name in
                     ("srt-bilingual-subtitle-template-pack", "bilingual-resume-template-pack")]
                     if loc else ["https://zidug.gumroad.com/l/" + name for name in
