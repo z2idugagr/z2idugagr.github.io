@@ -1,4 +1,6 @@
 # Changes
+## 2026-12-21 · Buyer navigation
+- Repaired service-specific search and social metadata on 17 portfolio pages. Added direct quote, rates and separate video and translation paths to the missing-page screen.
 ## 2026-12-21 Taiwan time
 - PR 3 removed automatic subscription on estimate and supplier drafts.
 - Fixed two broken Gumroad destinations, direct Steam contact, and three anchor targets used by 90 links. Reused the English payment changes from PR 2 and contact intent from PR 1.
@@ -6,3 +8,9 @@
 - Converted four poster images to WebP with original JPEG files retained. Listed the partnership page in the sitemap.
 - Three local mobile runs with external HTTPS blocked. Homepage performance median 84 to 97, LCP 2.286s to 1.683s. No field INP.
 - Added site tests and handoff documentation. Check Actions for actual workflow status.
+
+## Domain monitoring
+- Check the HTTPS www destination and include new commercial pages in metadata and availability checks.
+
+## Inquiry drafts
+- Pricing and pilot forms display a local draft before visitors choose webmail or an email app. Regression coverage includes tablet widths.

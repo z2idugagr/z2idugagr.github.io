@@ -1,7 +1,10 @@
 # Next session
+- Check missing URL reports for links worth restoring. Compare 28-day search clicks and verified orders after release.
 - P0 Check availability, form behavior and recent releases before expansion.
 - P1 Verify the Actions run and workflow permissions. Confirm no paid runners.
 - P1 Review PRs 1 and 2 against the integrated contact changes. Verify glossary scope before publishing additional deliverables or checklist counts.
 - P1 Check the IndexNow custom host and verification file. Do not print keys.
 - P2 Review excluded language pages for original content and reciprocal tags. Keep verification and sample files out of the sitemap.
 - P2 Link qualified quote outcomes to confirmed receipts only with appropriate access.
+- Compare the monitored apex and www with a private read-only DNS inventory before expanding coverage.
+- Verify email app handoff on physical iOS and Android devices with and without a default mail client.
