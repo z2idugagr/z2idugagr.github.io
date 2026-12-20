@@ -19,12 +19,14 @@
 
 - [Termbase release notes](https://locrank.com/termbase/): Version history and exact official/pending term counts.
 - [LocRank Quality Score](https://locrank.com/quality-score/): Published scoring formula and methodology for checker reports. Pending terms never count toward the score.
+- [AI translation health check](https://locrank.com/ai-check/): Paste AI-translated Traditional Chinese copy for an in-browser Taiwan wording check before publishing; text is not uploaded, and a free first-page human review can follow.
 
 ## Services
 - [Portfolio](https://locrank.com/portfolio/): 13 service lines with work samples, published price anchors and evidence, including translation, localization review, subtitles, video, design, SEO and termbase work. Demo and own-property work is labelled as such.
 - [Inventory ordering demo](https://locrank.com/inventory-demo/): Interactive demo prototype (sample data) of an enterprise ordering and inventory system with product ordering, order management, multi-warehouse stock and shipping calculation.
 - [English services, rates and FAQ](https://locrank.com/en/): English to Taiwan Traditional Chinese localization for brands, SaaS, and indie games.
 - [Simplified Chinese to Taiwan review](https://locrank.com/simplified-to-taiwan-review/): Review service that rewrites Simplified-converted text into natural Taiwan usage.
+- [English to Taiwan localization](https://locrank.com/english-to-taiwan-localization/): Websites, product pages, marketing copy and IT/API/UI strings localized into Taiwan Traditional Chinese, from US$0.08 per English word (minimum US$40), with a free first-page trial.
 - [Quote calculator](https://locrank.com/quote/): Instant estimate and free first-page trial request.
 - [Paid trial](https://locrank.com/trial/): US$30 paid trial edit or translation to start small before a larger order.
 - [Pricing](https://locrank.com/pricing/): Current service and product pricing, including the US$149 Verify human review tier.
@@ -42,6 +44,7 @@
 - [Free Taiwan wording cheat sheet](https://locrank.com/free/): Free sample of the Taiwan terminology checklist; the full version is on Gumroad.
 - [Taiwan wording glossary](https://locrank.com/glossary/): Term-by-term pages explaining Mainland terms and the Taiwan wording to use instead.
 - [Partner tools](https://locrank.com/tools/): Tools and partner resources for localization work.
+- [Localization technology directory](https://locrank.com/directory/): Searchable index of localization tools by category; ranking uses measured benchmark scores, and tools not yet measured are marked test pending instead of estimated.
 - [Podcast: Taiwan Wording Clinic](https://locrank.com/podcast/feed.xml): Short episodes dissecting one Taiwan wording pitfall at a time (Traditional Chinese).
 - [Measured Taiwan Chinese translation tool comparison](https://locrank.com/reports/taiwan-chinese-translation-tools-2026/): Traditional Chinese Quality Benchmark v1.0 results for five measured tools. The other 74 directory tools are not ranked until measured.
 - Share score card and challenge: https://locrank.com/share/
