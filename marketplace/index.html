@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Localization and Video Services Marketplace | LocRank</title>
+<meta name="description" content="Post a localization, subtitle, game or short-video demand, compare standard-priced services, start with a US$30 paid trial or US$149 Verify review, or join as a supplier. Human confirmation before payment.">
+<link rel="canonical" href="https://locrank.com/marketplace/">
+<link rel="alternate" hreflang="en" href="https://locrank.com/marketplace/">
+<link rel="alternate" hreflang="x-default" href="https://locrank.com/marketplace/">
+<meta property="og:url" content="https://locrank.com/marketplace/">
+<meta property="og:title" content="Localization and Video Services Marketplace | LocRank">
+<meta property="og:description" content="Demand posting, matched delivery lanes, transparent standard prices and human confirmation before payment.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LocRank Marketplace","url":"https://locrank.com/marketplace/","description":"Marketplace MVP for localization, subtitles, game localization and short-form video production demands and suppliers."}</script>
+<style>
+*{box-sizing:border-box}body{font-family:Inter,"Noto Sans TC",sans-serif;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}.lead{line-height:1.8;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.card{border:1px solid #8884;border-radius:14px;padding:18px;line-height:1.7}
+.price{font-size:22px;font-weight:900}.tag{font-size:12px;opacity:.75;text-transform:uppercase;letter-spacing:.06em}
+input,select,textarea{width:100%;padding:11px;border-radius:9px;margin:6px 0 12px;font:inherit}
+button,.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:800;cursor:pointer;text-decoration:none}
+.fine{font-size:13px;line-height:1.7;opacity:.85}label{font-weight:700}
+</style>
+<link rel="stylesheet" href="/assets/locrank-design.css?v=3">
+<script defer src="/assets/locrank-design.js?v=3"></script>
+</head>
+<body>
+<main class="wrap">
+<p><a href="/">&larr; LocRank</a></p>
+<h1>Localization and video services marketplace</h1>
+<p class="lead">Post a real production demand, compare standard-priced starting points, and get matched to a delivery lane. This MVP uses manual matching: a human confirms scope, price, deadline and payment terms in writing before any payment. No registration fee for buyers or suppliers, and no invented supplier ratings.</p>
+<p><a class="btn" href="#post">Post a demand</a> <a class="btn" href="#join">Join as a supplier</a> <a class="btn" href="/b2b/">B2B matching</a></p>
+
+<h2>Standard-priced starting points</h2>
+<label for="q">Search services</label>
+<input id="q" type="search" placeholder="translation, subtitles, video, verify">
+<label for="cat">Category</label>
+<select id="cat"><option value="">All categories</option><option>Localization</option><option>Subtitles</option><option>Video</option><option>Quality</option><option>Digital product</option></select>
+<div class="grid" id="listings">
+<article class="card" data-cat="Quality"><p class="tag">Quality</p><h3>Paid trial</h3><p class="price">US$30</p><p>Small paid trial edit or translation before a larger order.</p><a href="/trial/">Start trial</a></article>
+<article class="card" data-cat="Quality"><p class="tag">Quality</p><h3>LocRank Verify</h3><p class="price">US$149</p><p>Human review of localized copy with findings and fixes. Scores cannot be bought.</p><a href="/pricing/">See pricing</a></article>
+<article class="card" data-cat="Localization"><p class="tag">Localization</p><h3>Translation and game localization</h3><p class="price">US$0.08 / word</p><p>English to Taiwan Traditional Chinese and related pairs by written scope.</p><a href="/quote/">Estimate</a></article>
+<article class="card" data-cat="Localization"><p class="tag">Localization</p><h3>Simplified to Taiwan review</h3><p class="price">US$0.04 / word</p><p>Rewrite Simplified-converted text into natural Taiwan usage.</p><a href="/simplified-to-taiwan-review/">Review service</a></article>
+<article class="card" data-cat="Subtitles"><p class="tag">Subtitles</p><h3>Subtitle translation and timing</h3><p class="price">US$6 / minute</p><p>Minimum US$30. Timing production included in written scope.</p><a href="/b2b/">Post demand</a></article>
+<article class="card" data-cat="Video"><p class="tag">Video</p><h3>Short-form video editing</h3><p class="price">US$55-90 / video</p><p>White-label overflow capacity for agencies and creators.</p><a href="/white-label/">White-label</a></article>
+<article class="card" data-cat="Digital product"><p class="tag">Digital product</p><h3>Downloadable toolkits</h3><p class="price">Free to US$14.99</p><p>Self-service products on HankLoc, operated by the same team.</p><a href="https://hankloc.com/store/?utm_source=locrank&amp;utm_medium=marketplace">HankLoc store</a></article>
+</div>
+<p class="fine" id="count" aria-live="polite"></p>
+
+<h2>How matching works</h2>
+<ol>
+<li>Post category, volume, deadline and budget. Ask for a budget first when scope is unclear.</li>
+<li>We check delivery fit and reply with a written scope and quote. Estimates are non-binding until confirmed.</li>
+<li>Start with a paid trial or pilot where it fits. Fixed-price work can use PayPal; enterprise work can use a Wise invoice, with details provided at invoice time.</li>
+<li>Delivery passes quality checks before release. Supplier payment follows client payment and QC.</li>
+</ol>
+<p class="fine">Any referral or marketplace commission is agreed in writing before an introduction. This MVP has no on-platform checkout and does not hold client funds.</p>
+
+<h2 id="post">Post a demand</h2>
+<form id="demand">
+<label>Service <select id="d-service"><option>Localization</option><option>Subtitles</option><option>Video editing</option><option>Game localization</option><option>AI workflow</option><option>Design</option></select></label>
+<label>Volume <input id="d-volume" placeholder="words, minutes, videos or pages"></label>
+<label>Deadline <input id="d-deadline" placeholder="date or number of days"></label>
+<label>Budget (USD) <input id="d-budget" inputmode="decimal" placeholder="your budget"></label>
+<label>Brief <textarea id="d-brief" rows="5" placeholder="source and target language, format, quality needs"></textarea></label>
+<button type="submit">Email this demand</button>
+<p class="fine">Opens your email app addressed to hello@hankloc.com. Nothing is charged and no order is created until a human confirms in writing.</p>
+</form>
+
+<h2 id="join">Join as a supplier</h2>
+<form id="supplier">
+<label>Capability <input id="s-cap" placeholder="language pair, editing, subtitles, automation"></label>
+<label>Weekly capacity <input id="s-capacity" placeholder="words, minutes or videos per week"></label>
+<label>Portfolio link <input id="s-portfolio" placeholder="https://"></label>
+<button type="submit">Email supplier profile</button>
+<p class="fine">No registration or qualification fee. Portfolio and fit are reviewed before any introduction.</p>
+</form>
+
+<p class="fine">LocRank and HankLoc are operated by the same team. Free tools: <a href="/test-center/">test center</a> and <a href="/en/checker/">Taiwan wording checker</a>. Trust: <a href="/privacy/">privacy</a>, <a href="/terms/">terms</a>, <a href="/refund/">refund policy</a>.</p>
+</main>
+<script>
+const q=document.getElementById('q'),cat=document.getElementById('cat'),cards=[...document.querySelectorAll('#listings .card')],count=document.getElementById('count');
+function filter(){let n=0;for(const c of cards){const ok=(!cat.value||c.dataset.cat===cat.value)&&c.textContent.toLowerCase().includes(q.value.toLowerCase());c.style.display=ok?'':'none';if(ok)n++}count.textContent=n+' service starting points shown.'}
+q.addEventListener('input',filter);cat.addEventListener('change',filter);filter();
+function mail(subject,lines){location.href='mailto:hello@hankloc.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'))}
+document.getElementById('demand').addEventListener('submit',e=>{e.preventDefault();mail('Marketplace demand: '+d('d-service'),['Service: '+d('d-service'),'Volume: '+d('d-volume'),'Deadline: '+d('d-deadline'),'Budget USD: '+d('d-budget'),'Brief: '+d('d-brief')])});
+document.getElementById('supplier').addEventListener('submit',e=>{e.preventDefault();mail('Marketplace supplier profile',['Capability: '+d('s-cap'),'Weekly capacity: '+d('s-capacity'),'Portfolio: '+d('s-portfolio')])});
+function d(id){return document.getElementById(id).value.trim()}
+</script>
+</body>
+</html>

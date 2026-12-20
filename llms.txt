@@ -20,6 +20,7 @@
 - [Pricing](https://locrank.com/pricing/): Current service and product pricing, including the US$149 Verify human review tier.
 - [White-label localization](https://locrank.com/white-label/): White-label delivery for agencies and platforms that need Taiwan Traditional Chinese output under their own brand.
 - [B2B matching](https://locrank.com/b2b/): Enterprise demand and supplier matching entry. No registration fee.
+- [Marketplace](https://locrank.com/marketplace/): Localization, subtitle, game and short-video demand posting, standard-priced starting points and supplier joining. Manual matching, human confirmation before payment.
 - [Retainer review](https://locrank.com/retainer/): Monthly Simplified-to-Taiwan review retainer.
 - [Gatekeeping plan](https://locrank.com/gatekeeping/): Ongoing monthly wording gatekeeping for teams shipping Traditional Chinese copy.
 
