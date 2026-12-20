@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>簡轉繁台灣用詞轉換器｜SRT 字幕與 txt 檔案免費轉換｜LocRank</title>
-<meta name="description" content="免費簡轉繁台灣用詞轉換器：貼上文字或批次上傳 SRT、VTT、txt、csv、md 檔案（自動判斷編碼），簡體轉台灣繁體並換成台灣說法，時間軸不動，全部在本機瀏覽器完成，不上傳。" />
+<title>簡轉繁台灣用詞轉換器｜免費線上轉換 SRT 字幕、txt 檔案，大陸用詞換台灣說法｜LocRank</title>
+<meta name="description" content="免費簡轉繁台灣用詞轉換器：貼上文字或批次轉換 SRT、VTT、ASS、txt、csv 檔案，簡體轉台灣繁體並把大陸用詞換成台灣說法（軟件→軟體、視頻→影片），逐項列出替換清單，免登入、本機處理不上傳。" />
 <script type="text/javascript">
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zju3bk7mj0");
 </script>
@@ -13,8 +13,8 @@
 <link rel="alternate" hreflang="x-default" href="https://locrank.com/converter/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="LocRank" />
-<meta property="og:title" content="簡轉繁台灣用詞免費轉換器｜LocRank" />
-<meta property="og:description" content="Free converter: Simplified→Traditional characters plus Mainland→Taiwan wording swaps, every change listed for review. Runs locally in your browser." />
+<meta property="og:title" content="簡轉繁台灣用詞轉換器｜免費線上轉換字幕與文字檔｜LocRank" />
+<meta property="og:description" content="貼上文字或批次上傳字幕檔，簡體轉台灣繁體、大陸用詞換台灣說法，逐項替換清單可逐詞還原。免費免登入，全部在瀏覽器本機完成，不上傳。" />
 <meta property="og:url" content="https://locrank.com/converter/" />
 <meta property="og:image" content="https://locrank.com/assets/og-cover.png" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -54,57 +54,97 @@
   table.dict td.tw { color: #FF8A80; font-weight: 700; white-space: nowrap; }
   table.dict td.tr2 { color: #2DD4BF; font-weight: 700; white-space: nowrap; }
   table.dict td.tn { color: #B9CADA; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 16px; }
+  .chip { border:1px solid #1F403A; background:#132E2A; color:#B9CADA; border-radius:999px; padding:6px 12px; font-size:14px; }
+  .chip strong { color:#2DD4BF; }
+  .demo { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+  @media (max-width:640px){ .demo{grid-template-columns:1fr;} }
+  .demo .box { background:#132E2A; border:1px solid #1F403A; border-radius:12px; padding:16px 18px; line-height:1.9; }
+  .demo .box h3 { font-size:15px; color:#A9BAC9; margin-bottom:8px; }
+  .demo .after { border-color:#2DD4BF; }
+  ol.steps, ul.uses { color:#B9CADA; line-height:1.9; padding-left:22px; margin-top:10px; }
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KXDGRZBR4K"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KXDGRZBR4K');</script>
 <link rel="stylesheet" href="/assets/locrank-design.css?v=3">
 <script defer src="/assets/locrank-design.js?v=3"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does the converter use 141 pairs while the checker uses 45?","acceptedAnswer":{"@type":"Answer","text":"The converter is a broader suggestion dictionary. The checker Quality Score uses only 45 verified official pairs for reproducibility, and pending terms never count."}},{"@type":"Question","name":"Is converted text uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Conversion runs locally in your browser."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"簡轉繁台灣用詞轉換器","url":"https://locrank.com/converter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"zh-Hant-TW","description":"免費簡轉繁台灣用詞轉換器：文字與 SRT、VTT、ASS、txt 檔案批次轉換，大陸用詞換台灣說法，本機處理不上傳。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"簡轉繁跟台灣用詞轉換有什麼不同？","acceptedAnswer":{"@type":"Answer","text":"只轉字會留下大陸用詞，例如軟件、視頻、網絡。本工具先把簡體字轉成繁體，再把大陸用詞換成台灣說法：軟體、影片、網路，並逐項列出替換清單。"}},{"@type":"Question","name":"字幕檔轉換會動到時間軸嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。SRT、VTT、ASS、LRC 只轉換文字，序號、時間軸與樣式保持不變。一次最多 20 個檔案、每個 20 MB 內，可一次下載 ZIP。"}},{"@type":"Question","name":"文字或檔案會上傳嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。轉換全部在你的瀏覽器本機完成，免登入、不留 email，關閉頁面即消失。"}},{"@type":"Question","name":"檔案是亂碼怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"工具會自動判斷 UTF-8、GB18030 與 Big5 編碼。判斷錯時在編碼選單手動改選，檔案會重新轉換一次。"}},{"@type":"Question","name":"為什麼轉換器是 141 組、檢查器是 45 組？","acceptedAnswer":{"@type":"Answer","text":"轉換器是建議型工具，用較廣的 141 組詞庫；檢查器的 Quality Score 只用 45 組已驗證官方詞，讓分數可重現。"}},{"@type":"Question","name":"轉完可以直接發布嗎？","acceptedAnswer":{"@type":"Answer","text":"請先看逐項替換清單。詞彙轉換不理解語境，餐廳菜單等正確用法不該被換掉；正式發布文案仍建議真人台灣在地化審閱。"}}]}</script>
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="/">← LocRank home</a>
-  <h1>簡轉繁台灣用詞免費轉換器</h1>
-  <p class="lead">Paste Chinese copy written with Mainland wording — Simplified or Traditional characters both work — and this free tool converts it in two passes: Simplified characters become Traditional, then Mainland terms are swapped for the words people in Taiwan actually use: <strong>軟件 → 軟體、視頻 → 影片、網絡 → 網路</strong>. Every swap is listed below the result, so you can review each one. Conversion runs locally in your browser; your text is never uploaded.</p>
-  <div class="honest"><strong>Honest limits 先講清楚：</strong> this tool now does two passes — (1) character-level Simplified→Traditional conversion (2,740 standard character mappings) and (2) a Taiwan wording swap against a 141-term dictionary. It is still <strong>not a translation and not a human review</strong>: characters with more than one Traditional form follow the standard mapping, and the wording pass then fixes common phrases （头发 converts character-by-character to 頭發， and the wording pass corrects it to 頭髮）, sentence structure and tone stay untouched, and terms outside the dictionary keep their Mainland wording. Wording is only the first pass: publish-ready copy still needs a human localization review. 這是字級＋詞彙層的轉換助手，改不到的語感與句構，仍需真人在地化。</div>
+  <a class="back" href="/">← LocRank 首頁</a>
+  <h1>簡轉繁台灣用詞轉換器</h1>
+  <p class="lead">貼上簡體字或大陸用詞的中文，一鍵轉成台灣繁體與台灣說法：<strong>軟件 → 軟體、視頻 → 影片、網絡 → 網路</strong>。文字與字幕檔都能轉，每一處替換都列成清單讓你逐項檢查，全部在瀏覽器本機完成，不上傳。</p>
+  <div class="chips"><span class="chip"><strong>免費</strong> 免登入</span><span class="chip"><strong>本機處理</strong> 不上傳</span><span class="chip">批次 <strong>20 檔</strong>／每檔 20 MB</span><span class="chip">SRT・VTT・ASS・LRC・txt・csv・md</span><span class="chip">ZIP 一次下載</span><span class="chip">自訂詞彙</span></div>
 
   <textarea id="in" placeholder="貼上簡體字或大陸用詞的中文文案……"></textarea>
   <div class="row" style="margin-top:10px">
     <label for="filein" style="font-size:.95rem">或批次上傳檔案（最多 20 個 .srt / .vtt / .ass / .lrc / .txt / .csv / .md，每個 20 MB 內；可拖放，本機處理不上傳，自動判斷 UTF-8 / GB18030 / Big5，字幕時間軸保持不變）：</label>
     <input type="file" id="filein" accept=".srt,.vtt,.ass,.lrc,.txt,.csv,.md,text/plain,text/csv,text/markdown" multiple />
-    <label style="font-size:.95rem">編碼 Encoding <select id="fileenc"><option value="auto">自動判斷 Auto</option><option value="utf-8">UTF-8</option><option value="gb18030">GB18030</option><option value="big5">Big5</option></select></label>
-    <button class="ghost" id="dl" disabled>Download converted file 下載轉換後檔案</button>
+    <label style="font-size:.95rem">編碼 <select id="fileenc"><option value="auto">自動判斷</option><option value="utf-8">UTF-8</option><option value="gb18030">GB18030</option><option value="big5">Big5</option></select></label>
+    <button class="ghost" id="dl" disabled>下載轉換後檔案</button>
   </div>
   <div class="summary" id="filesummary"></div>
   <div class="row">
-    <button class="primary" id="go">Convert 轉換</button>
-    <button class="ghost" id="copy">Copy result 複製結果</button>
-    <button class="ghost" id="clear">Clear 清除</button>
+    <button class="primary" id="go">轉換成台灣說法</button>
+    <button class="ghost" id="demo-btn" type="button">用範例試一次</button>
+    <button class="ghost" id="copy">複製結果</button>
+    <button class="ghost" id="clear">清除</button>
   </div>
   <div class="summary" id="summary"></div>
   <div class="preview" id="out"></div>
   <div class="hits" id="hits"></div>
 
+  <h2 class="tbl-h">轉換示範：只轉字 vs 換成台灣說法</h2>
+  <div class="demo">
+    <div class="box"><h3>原文（簡體＋大陸用詞）</h3>这款软件的视频功能很好用，默认设置就能在线观看，信息通知也不会漏掉。</div>
+    <div class="box after"><h3>轉換後（台灣繁體＋台灣說法）</h3>這款軟體的影片功能很好用，預設設定就能線上觀看，訊息通知也不會漏掉。</div>
+  </div>
+  <p class="fine">只把簡體字換成繁體，會得到「軟件、視頻、默認、在線」——字是繁體，說法還是大陸的。本工具多做一步詞彙轉換，並把每一處替換列出來，你可以逐詞還原。</p>
+
+  <h2 class="tbl-h">使用情境</h2>
+  <ul class="uses">
+    <li><strong>簡體字幕轉繁體</strong>：SRT、VTT、ASS、LRC 整批丟進來，時間軸與編號不動，GB18030、Big5、UTF-8 自動判斷，轉好一次下載 ZIP。</li>
+    <li><strong>大陸文案改台灣說法</strong>：電商頁、App 文案、遊戲介面貼上就轉，替換清單逐項核對，人名與品牌名用自訂詞彙固定。</li>
+    <li><strong>txt 小說與文件</strong>：整本文字檔批次轉換，檔名同步轉成繁體並加上 -zh-TW，不會蓋掉原檔。</li>
+  </ul>
+
+  <h2 class="tbl-h">怎麼用</h2>
+  <ol class="steps">
+    <li>把文字貼到上方欄位，或把檔案拖進來（一次最多 20 個、每個 20 MB 內）。</li>
+    <li>按「轉換成台灣說法」，結果與逐項替換清單立刻出現；不對的替換可逐詞還原。</li>
+    <li>文字按「複製結果」；檔案逐個下載，或一次下載全部 ZIP。</li>
+    <li>出現亂碼時，在編碼選單改選 GB18030 或 Big5，檔案會重新轉一次。</li>
+  </ol>
+
+  <div class="honest" style="margin-top:22px"><strong>先講清楚限制：</strong>本工具做兩層轉換——字級簡轉繁（2,740 個標準字對照）＋ 141 組台灣用詞替換。它<strong>不是翻譯、也不是真人審閱</strong>：句構與語氣不會變成台灣講法，詞庫沒收的詞會保留原說法，語境正確的用法（例如餐廳「菜單」）請用逐詞還原保留。正式發布文案仍建議真人台灣在地化審閱。English: a character plus wording converter, not a translation or human review; every swap is listed for your review.</div>
+
   <div class="cta-box">
-    <strong>Get the free cheat sheet 免費精華表，先留 email 再領取</strong><br />
-    The full 《台灣用詞對照精華表》 (Taiwan wording cheat sheet) — the core term pairs plus a step-by-step self-check workflow and before/after examples — is free by email via our Systeme form. 透過 Systeme 表單留 email 並完成訂閱確認後，精華表與後續在地化筆記會寄到你的信箱。<br />
+    <strong>免費領取《台灣用詞對照精華表》</strong><br />
+    核心詞彙對照＋自查流程＋前後對照範例，透過 Systeme 表單留 email 並完成訂閱確認後寄到你的信箱，之後也會收到在地化筆記。<br />
     <a href="https://z2idugagr.systeme.io/form-zh-clean" target="_blank" rel="noopener">前往 Systeme 留 email 領取精華表 →</a><br />
-    <span class="fine">This page never receives or stores your email, and the form never sees the text you pasted. 本頁轉換只在你的瀏覽器本機進行。</span>
+    <span class="fine">本頁不接收也不儲存你的 email，表單看不到你貼上的文字；轉換只在你的瀏覽器本機進行。</span>
   </div>
 
   <div class="links">
-    Prefer checking instead of converting? 用檢查的：<a href="/checker/">簡轉繁台灣用詞檢查器</a>（標出問題位置與分級摘要）<br />
-    Game store pages: <a href="/steam-tc-health-check/">Steam 台繁健檢</a> — checks store-page copy for Taiwan wording, with a Pro tier that unlocks the full issue list and a downloadable report.<br />
-    Test yourself first: <a href="/quiz/">10-question Taiwan-usage quiz</a> — about 2 minutes, instant level result. 先測測自己的程度。<br />
-    Need it done properly? <a href="/simplified-to-taiwan-review/">簡中 → 台灣繁中在地化審閱</a>（真人逐頁改成台灣說法）｜ <a href="/quote/">報價計算器</a>（第一頁免費試審）
+    想先檢查、不直接改：<a href="/checker/">簡轉繁台灣用詞檢查器</a>（標出問題位置與分級摘要）<br />
+    遊戲商店頁：<a href="/steam-tc-health-check/">Steam 台繁健檢</a>——檢查商店頁文案的台灣用詞，Pro 版解鎖完整問題清單與可下載報告。<br />
+    先測程度：<a href="/quiz/">台灣用詞 10 題測驗</a>——約 2 分鐘，立刻看程度結果。<br />
+    需要做到可直接發布：<a href="/simplified-to-taiwan-review/">簡中 → 台灣繁中在地化審閱</a>（真人逐頁改成台灣說法）｜ <a href="/quote/">報價計算器</a>（第一頁免費試審）
   </div>
 
-  <div class="links"><strong>Not sure where to start?</strong> <a href="/test-center/?utm_source=converter">Taiwan Chinese Test Center</a> · <a href="/quality-score/?utm_source=converter">Quality Score method</a> · <a href="/pricing/?utm_source=converter">Pricing</a> · <a href="/verify-sample/?utm_source=converter">US$149 Verify human review</a></div>
-  <h2 class="tbl-h">FAQ</h2>
-  <p class="lead"><strong>Why 141 pairs here but 45 in the checker?</strong> The converter is a suggestion tool with a broader dictionary. The checker score uses only 45 verified official pairs so the score stays reproducible. Review every converter swap in context; correct uses such as a restaurant menu should stay as they are.</p>
-  <h2 class="tbl-h">The dictionary: 141 term pairs 詞庫總表（大陸用詞 → 台灣說法）</h2>
+  <div class="links"><strong>不知道從哪開始？</strong><a href="/test-center/?utm_source=converter">台灣中文測試中心</a> · <a href="/quality-score/?utm_source=converter">Quality Score 方法</a> · <a href="/pricing/?utm_source=converter">價格</a> · <a href="/verify-sample/?utm_source=converter">US$149 Verify 真人審閱</a> · <a href="/enterprise-pilot/?utm_source=converter">企業試點</a></div>
+  <h2 class="tbl-h">常見問題</h2>
+  <p class="lead"><strong>簡轉繁跟台灣用詞轉換有什麼不同？</strong>只轉字會留下大陸用詞（軟件、視頻、網絡）；本工具再把詞換成台灣說法（軟體、影片、網路），並逐項列出替換清單。</p>
+  <p class="lead"><strong>字幕檔會動到時間軸嗎？</strong>不會。SRT、VTT、ASS、LRC 只轉文字，序號、時間軸與樣式保持不變；一次最多 20 檔、每檔 20 MB，可 ZIP 一次下載。</p>
+  <p class="lead"><strong>文字或檔案會上傳嗎？</strong>不會，全部在瀏覽器本機完成，免登入、不留 email。</p>
+  <p class="lead"><strong>檔案亂碼怎麼辦？</strong>工具自動判斷 UTF-8、GB18030、Big5；判斷錯時手動改選編碼即可重新轉換。</p>
+  <p class="lead"><strong>為什麼轉換器 141 組、檢查器 45 組？</strong>轉換器是建議型工具、詞庫較廣；檢查器 Quality Score 只用 45 組已驗證官方詞，分數才可重現。每一處替換請依語境確認，餐廳菜單這類正確用法應保留。</p>
+  <p class="lead"><strong>轉完可以直接發布嗎？</strong>先看替換清單。詞彙轉換不理解語境，正式文案仍建議真人台灣在地化審閱。</p>
+  <h2 class="tbl-h">詞庫總表：141 組大陸用詞 → 台灣說法</h2>
   <table class="dict">
-    <thead><tr><th>Mainland / Simplified-source term</th><th>Taiwan wording</th><th>Note</th></tr></thead>
+    <thead><tr><th>大陸用詞</th><th>台灣說法</th><th>說明</th></tr></thead>
     <tbody>
 <tr><td class="tw">關注公眾號</td><td class="tr2">追蹤官方帳號</td><td class="tn">official account 台灣說「追蹤官方帳號」</td></tr>
 <tr><td class="tw">信息通知</td><td class="tr2">訊息通知</td><td class="tn">「信息」在台灣說「訊息／資訊」</td></tr>
@@ -553,5 +593,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 window.__surpassConverter={makeZip:makeZip,parseCustom:parseCustom,applyCustom:applyCustom,crc32:crc32,convertedName:convertedName};
 })();
 </script>
-<script>(function(){var q=new URLSearchParams(location.search);function ev(e){try{fetch('https://locrank-checker-api.z2idugagr.workers.dev/v1/share/event',{method:'POST',headers:{'content-type':'application/json'},keepalive:true,body:JSON.stringify({event:e,tool:'converter',utm_source:q.get('utm_source')||undefined,utm_medium:q.get('utm_medium')||undefined,utm_campaign:q.get('utm_campaign')||undefined})}).catch(function(){})}catch(_){}}ev('page_landing');var useEvents=['converter_file_convert','converter_file_download'];var orig=window.gtag;if(typeof orig==='function'){window.gtag=function(){try{if(arguments[0]==='event'&&useEvents.indexOf(arguments[1])>-1)ev('tool_use')}catch(_){}return orig.apply(this,arguments)}}})();</script></body>
+<script>(function(){var q=new URLSearchParams(location.search);function ev(e){try{fetch('https://locrank-checker-api.z2idugagr.workers.dev/v1/share/event',{method:'POST',headers:{'content-type':'application/json'},keepalive:true,body:JSON.stringify({event:e,tool:'converter',utm_source:q.get('utm_source')||undefined,utm_medium:q.get('utm_medium')||undefined,utm_campaign:q.get('utm_campaign')||undefined})}).catch(function(){})}catch(_){}}ev('page_landing');var useEvents=['converter_file_convert','converter_file_download'];var orig=window.gtag;if(typeof orig==='function'){window.gtag=function(){try{if(arguments[0]==='event'&&useEvents.indexOf(arguments[1])>-1)ev('tool_use')}catch(_){}return orig.apply(this,arguments)}}})();</script><script>
+document.getElementById('demo-btn').addEventListener('click',function(){
+  var t=document.getElementById('in');
+  t.value='这款软件的视频功能很好用，默认设置就能在线观看，信息通知也不会漏掉。关注公众号，获取最新教程和优惠信息！';
+  document.getElementById('go').click();
+  t.scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
 </html>
