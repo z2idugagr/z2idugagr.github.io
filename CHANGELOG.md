@@ -11,3 +11,6 @@
 
 ## Domain monitoring
 - Check the HTTPS www destination and include new commercial pages in metadata and availability checks.
+
+## Inquiry drafts
+- Pricing and pilot forms display a local draft before visitors choose webmail or an email app. Regression coverage includes tablet widths.
