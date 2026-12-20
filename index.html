@@ -133,7 +133,7 @@ section{padding:44px 0}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;
 .metric{display:grid;grid-template-columns:130px 1fr 44px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
 .price{font-size:34px;font-weight:900}footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted)}
 .supportFab{position:fixed;inset-inline-end:20px;bottom:20px;z-index:60;box-shadow:var(--shadow)}
-.drawer{position:fixed;top:0;inset-inline-end:0;height:100dvh;width:min(430px,100vw);z-index:70;background:var(--panel);border-inline-start:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}html[dir=rtl] .drawer{transform:translateX(-105%)}.drawer.open{transform:none}
+.drawer{position:fixed;top:0;inset-inline-end:0;height:100dvh;width:min(430px,100vw);z-index:100010;background:var(--panel);border-inline-start:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}html[dir=rtl] .drawer{transform:translateX(-105%)}.drawer.open{transform:none}
 .drawer header{position:static;padding:16px 18px;display:flex;align-items:center;gap:10px}.drawer .body{flex:1;overflow:auto;padding:16px 18px}.drawer .foot{padding:14px 18px;border-top:1px solid var(--line)}
 .msg{margin:0 0 12px;padding:11px 13px;border-radius:14px;background:var(--panel2)}
 .lr-quote{margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
@@ -156,8 +156,24 @@ section{padding:44px 0}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;
 #inqForm label{min-width:0}#inqForm .row{margin:18px 0 8px}#inqForm p.muted{margin:6px 0;font-size:.93rem}#inqForm a{text-decoration:underline}
 #inquiry,#check{scroll-margin-top:85px}
 @media(max-width:900px){#inquiry,#check{scroll-margin-top:185px}}
+#services,#faq,#pricing,#tools{scroll-margin-top:10rem}
+#faq details{padding:16px 0;border-top:1px solid var(--line);max-width:890px}
+#faq summary{font-weight:700;cursor:pointer}#faq p{color:var(--muted)}
+#services .card{display:flex;flex-direction:column;align-items:start}
+#services .card a{margin-top:auto;color:var(--accent);text-underline-offset:4px}
+.hero h1{font-size:clamp(2.15rem,5.35vw,4.4rem);line-height:1.1;text-wrap:balance}
+.hero .lede{max-width:700px}.hero .row{justify-content:center;margin:26px auto}
+.hero .btn{font-size:16px;padding:12px 20px}.hero{padding:60px 0 20px}
+#tools .search{margin:20px 0}.card h3{line-height:1.35}
+#inquiry .grid label:last-child{grid-column:1/-1}#inqBrief{min-height:100px}
+html body .btn.primary{background:var(--accent);color:#06121a}
+html[data-theme=light] body .btn.primary{color:white}
+@media(max-width:700px){.hero{padding-top:36px}.hero .row{flex-direction:column}.hero .btn{width:100%;justify-content:center}.hero .lede{font-size:1rem}
+body .lr-nav{position:relative}.supportFab{display:none}#inquiry,#services,#check,#pricing,#tools,#faq{scroll-margin-top:1rem}
+section{padding:28px 0}#tools .search{gap:12px}}
 </style><link rel="stylesheet" href="/assets/locrank-design.css?v=3">
 <script defer src="/assets/locrank-design.js?v=3"></script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head><body><a href="#check" class="btn" style="position:absolute;left:-9999px" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">Skip to free check</a>
 <header><div class="wrap"><nav aria-label="Main">
 <a class="logo" href="#top">Loc<b>Rank</b></a>
@@ -171,14 +187,17 @@ section{padding:44px 0}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;
 </nav></div></header>
 
 <main class="wrap" id="top">
-<div class="hero"><div class="eyebrow">Localization QA · Asia market entry</div>
-<h1>Localization QA for brands entering Asia. <span class="grad">Check content before it ships.</span></h1>
-<p class="lede">Enterprise localization QA, human Verify reports, white-label production and a free Taiwan wording check with a public Quality Score method. Tool rankings live in their own section below.</p>
-<form class="search" id="heroSearch" role="search"><input id="heroQ" aria-label="Search tools" placeholder="Search 79 tools by name, category, tag or use case..."><button class="btn primary" type="submit">Search tools</button></form>
-<p class="row" style="justify-content:center;margin:22px 0"><a class="btn primary" href="#check" style="font-size:17px;padding:13px 24px">Run free quality check</a><a class="btn" href="#inquiry" style="font-size:17px;padding:13px 24px">Enterprise inquiry</a></p><div class="chips"><span class="chip">79 tools indexed</span><span class="chip">5 measured scores, rest unrated</span><span class="chip">45 official terms</span><span class="chip">83 language pages</span><span class="chip">Score cannot be bought</span></div></div>
-
+<div class="hero"><div class="eyebrow">Taiwan Traditional Chinese · Localization QA</div>
+<h1>Launch in Taiwan with <span class="grad">language that fits.</span></h1>
+<p class="lede">Get your game, software or subtitles ready for Taiwan. Check the wording for free or ask for a human review of meaning, tone and context.</p>
+<div class="row"><a class="btn primary" href="#inquiry">Request a project quote</a><a class="btn" href="#check">Check wording for free</a><a class="btn" href="/portfolio/">View work samples</a></div></div>
+<section id="services"><h2>What are you shipping?</h2><div class="grid">
+<article class="card"><h3>Games and Steam pages</h3><p>Adapt store descriptions, genre terms and in-game text for Taiwanese players.</p><a href="/en/steam-store-tc-pack/">See the Steam package →</a></article>
+<article class="card"><h3>Software and apps</h3><p>Review menu labels, onboarding and error messages with placeholders and space limits in mind.</p><a href="/en/traditional-chinese-localization-taiwan/">See Taiwan localization examples →</a></article>
+<article class="card"><h3>Video and subtitles</h3><p>Check dialogue, subtitle timing and readability before delivery.</p><a href="/subtitle/">See subtitle services →</a></article>
+</div></section>
 <section id="proof"><h2>Proof, not promises</h2><div class="grid"><article class="card"><h3>Measured benchmark</h3><p>5 of 79 tools measured on one dated corpus; the other 74 stay unrated until tested. No invented scores.</p><p><a href="/reports/taiwan-chinese-translation-tools-2026/">Read the report</a></p></article><article class="card"><h3>Free quality check</h3><p>45 official Taiwan wording terms with context guards, reproducible Quality Score, text checked live.</p><p><a href="#check">Run it now</a></p></article><article class="card"><h3>Instant quote path</h3><p>Transparent prices, editable quote table in AI support, human written confirmation before any payment.</p><p><a href="/pricing/">See pricing</a> · <a href="/marketplace/">Marketplace</a></p></article></div></section>
-<section id="check"><h2>Try the check</h2><p class="sub">Live check via the LocRank API, full official termbase (45 terms) with context guards. Correct usage such as a restaurant menu or the mass of an object is protected, not flagged.</p>
+<section id="check"><h2>Try the check</h2><p class="sub">The example runs locally. Select Run check to send your text to the LocRank API for a wording review. Remove sensitive details first.</p>
 <div class="checker">
 <div class="card"><label for="txt"><strong>Your copy</strong></label>
 <textarea id="txt">餐廳的菜單和物體的質量很好，搜索用戶的短信默認開啟。</textarea>
@@ -208,9 +227,10 @@ section{padding:44px 0}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;
 <article class="card"><h3>Free check</h3><div class="price">US$0</div><p>Basic results, no login.</p><a class="btn" href="#check">Start</a></article>
 <article class="card"><h3>Paid trial</h3><div class="price" id="priceTrial">US$30</div><p>One scoped trial, written confirmation before work.</p><a class="btn" href="https://locrank.com/trial/">Trial details</a></article>
 <article class="card"><h3>Verify</h3><div class="price" id="priceVerify">US$149</div><p>Human quality review with report.</p><a class="btn primary" href="https://locrank.com/verify-sample/">Verify</a></article></div>
-<p class="muted" id="priceSource">Pricing source: LocRank pricing API (same source as AI support). Fixed prices by PayPal. Enterprise projects by Wise invoice. Scope and price confirmed in writing before payment.</p></section>
+<p class="muted" id="priceSource">Listed prices. Fixed prices by PayPal. Enterprise projects by Wise invoice. Scope and price confirmed in writing before payment.</p></section>
 
 <section id="tools"><h2>Localization tool index</h2>
+<form class="search" id="heroSearch" role="search"><input id="heroQ" aria-label="Search tools" placeholder="Search 79 tools by name, category, tag or use case..."><button class="btn primary" type="submit">Search tools</button></form>
 <p class="sub">Benchmarked tools rank first by measured score. A missing score means not yet measured, never a guessed number. Select up to three tools to compare side by side.</p>
 <div class="controls">
 <input type="search" id="toolQ" aria-label="Search tools" placeholder="Search name, vendor, tag, best for...">
@@ -226,14 +246,19 @@ section{padding:44px 0}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;
 </section>
 
 
+<section id="faq"><h2>Before you request a quote</h2>
+<details><summary>Which check should I choose?</summary><p>The free checker highlights potential wording issues. For context, omissions and tone, see the <a href="/verify-sample/">sample human review</a>. For a small first job, see the <a href="/trial/">US$30 paid trial</a>.</p></details>
+<details><summary>What should I send?</summary><p>Include your language pair, word count or video length, deadline and a public link or non-confidential sample. We confirm the scope and price in writing before payment.</p></details>
+<details><summary>Can you work under our agency brand?</summary><p>Yes. Review <a href="/white-label/">white-label production options</a> and include your format and expected monthly volume in the brief.</p></details>
+</section>
 <section id="inquiry"><h2>Enterprise inquiry</h2><p class="sub">Tell us type, volume, deadline and budget. We confirm scope and price in writing before any payment.</p>
 <form class="card" id="inqForm"><div class="grid" style="margin:0">
-<label>Service<select id="inqType" style="width:100%"><option>Localization QA / Verify</option><option>Short video editing</option><option>Subtitles</option><option>API / embed</option><option>White-label production</option></select></label>
+<label>Service<select id="inqType" style="width:100%"><option>Localization QA / Verify</option><option>Game or Steam localization</option><option>Software or SaaS localization</option><option>Short video editing</option><option>Subtitles</option><option>API / embed</option><option>White-label production</option></select></label>
 <label>Volume<input id="inqVol" placeholder="e.g. 20 videos / 50k words" style="width:100%"></label>
 <label>Deadline<input id="inqDue" type="date" style="width:100%"></label>
 <label>Budget<input id="inqBudget" placeholder="e.g. US$500" style="width:100%"></label>
 <label>Email<input id="inqEmail" type="email" required placeholder="you@company.com" style="width:100%"></label>
-<label>Brief<input id="inqBrief" placeholder="Goal, languages, links" style="width:100%"></label></div>
+<label>Brief<textarea id="inqBrief" placeholder="Language pair, goals and public links. Leave out confidential material."></textarea></label></div>
 <p class="row"><button class="btn primary" type="submit">Open email draft</button>
 <button class="btn" type="button" id="copyInquiry">Copy inquiry</button></p>
 <p class="muted">Send the draft from your mail app, or paste the copied text into an email to <a href="mailto:hello@hankloc.com">hello@hankloc.com</a>.</p>
@@ -246,7 +271,7 @@ section{padding:44px 0}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;
 <p dir="rtl" lang="ar">فحص جودة المحتوى قبل الإطلاق، مع دعم كامل للكتابة من اليمين إلى اليسار.</p></div></footer>
 
 <button class="btn primary supportFab" data-open-support aria-haspopup="dialog">AI support</button>
-<aside class="drawer" id="supportDrawer" role="dialog" aria-modal="false" aria-label="AI support workbench" aria-hidden="true">
+<aside class="drawer" id="supportDrawer" inert role="dialog" aria-modal="false" aria-label="AI support workbench" aria-hidden="true">
 <header><strong>LocRank AI support</strong><span class="muted" style="font-size:13px">Verified knowledge, multilingual</span><span style="flex:1"></span><button class="btn" id="closeSupport" aria-label="Close support">Close</button></header>
 <div class="body">
 <div class="quick">
@@ -361,8 +386,16 @@ $('#heroSearch').onsubmit=e=>{e.preventDefault();state.q=$('#heroQ').value.trim(
 $('#prevPage').onclick=()=>{if(state.page>1){state.page--;renderTools()}};
 $('#nextPage').onclick=()=>{state.page++;renderTools()};
 $('#showMore').onclick=()=>{state.perPage+=12;renderTools()};
-loadTools();
-fetch(API_PRICING).then(r=>r.json()).then(d=>{if(d&&d.prices){$('#priceTrial').textContent='US$'+d.prices.trialUsd;$('#priceVerify').textContent='US$'+d.prices.verifyUsd;$('#priceVerify2').textContent='US$'+d.prices.verifyUsd;$('#priceSource').textContent='Pricing source: LocRank pricing API v'+safe(d.version)+' (same source as AI support and enterprise pages). Fixed prices by PayPal. Enterprise projects by Wise invoice. Scope and price confirmed in writing before payment.'}}).catch(()=>{});
+// Load below-the-fold data only when the visitor approaches it.
+function whenNear(id, start) {
+ if(!('IntersectionObserver' in window)){start();return}
+ const observer=new IntersectionObserver(entries=>{
+  if(entries.some(e=>e.isIntersecting)){observer.disconnect();start()}
+ },{rootMargin:'300px'});
+ observer.observe(document.getElementById(id));
+}
+whenNear('tools',loadTools);
+whenNear('pricing',()=>fetch(API_PRICING).then(r=>r.json()).then(d=>{if(d&&d.prices){$('#priceTrial').textContent='US$'+d.prices.trialUsd;$('#priceVerify').textContent='US$'+d.prices.verifyUsd;$('#priceVerify2').textContent='US$'+d.prices.verifyUsd;$('#priceSource').textContent='Pricing source: LocRank pricing API v'+safe(d.version)+' (same source as AI support and enterprise pages). Fixed prices by PayPal. Enterprise projects by Wise invoice. Scope and price confirmed in writing before payment.'}}).catch(()=>{}));
 
 /* ---------- Checker + quality dashboard (normalized, never undefined) ---------- */
 function bandFor(s){return s>=95?'A':s>=85?'B':s>=70?'C':s>=50?'D':'E'}
@@ -415,8 +448,9 @@ $('#run').onclick=async()=>{
 
 /* ---------- AI support workbench ---------- */
 const drawer=$('#supportDrawer');
-function openSupport(){drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');$('#chatInput').focus()}
-function closeSupport(){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true')}
+let supportTrigger;
+function openSupport(){supportTrigger=document.activeElement;drawer.removeAttribute('inert');drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');$('#chatInput').focus()}
+function closeSupport(){if(!drawer.classList.contains('open'))return; if(supportTrigger) supportTrigger.focus({preventScroll:true}); drawer.setAttribute('inert','');drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true')}
 $$('[data-open-support]').forEach(b=>b.onclick=openSupport);
 $('#closeSupport').onclick=closeSupport;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSupport()});
@@ -531,6 +565,7 @@ $$('[data-quick]').forEach(b=>b.onclick=()=>askSupport(b.dataset.quick));
   const text = body();
   try {
    await navigator.clipboard.writeText(text);
+   if(!testMode && typeof gtag==='function')gtag('event','inquiry_copy',{service:value('inqType')});
    if (text === body()) message.textContent = 'Copied. Paste the text into your email and send it to hello@hankloc.com.';
   } catch {
    if (text !== body()) return;
@@ -549,10 +584,12 @@ $$('[data-quick]').forEach(b=>b.onclick=()=>askSupport(b.dataset.quick));
    return;
   }
   const subject = 'LocRank enterprise inquiry';
+  if(typeof gtag==='function')gtag('event','inquiry_draft_open',{service:value('inqType')});
   message.textContent = 'If no draft opens or text is missing, use Copy inquiry.';
   location.href = 'mailto:hello@hankloc.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body());
  });
 })();
-$('#run').click();
+// Show the local example without sending visitor input or consuming API quota.
+renderCheck(localCheck($('#txt').defaultValue),'Local example');
 </script>
 <section data-lr-batch100="1" style="max-width:880px;margin:32px auto;padding:20px;border:1px solid #d7e3e3;border-radius:14px;font-family:system-ui,sans-serif"><h2>下一步：免費檢查、即時估價、付費試單</h2><p>先用免費工具確認台灣用詞品質，再依字數與交期取得估價；範圍確認後可用 US$30 試單驗證交付品質。</p><p><a href="/share/?utm_source=gsc-batch100">免費品質檢查與分享卡</a> · <a href="/checker/?utm_source=gsc-batch100">台灣用詞檢查器</a> · <a href="/quote/?utm_source=gsc-batch100">即時估價</a> · <a href="/trial/?utm_source=gsc-batch100">US$30 付費試單</a></p></section></body></html>
