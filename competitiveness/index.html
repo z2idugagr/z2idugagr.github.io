@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LocRank x HankLoc Competitiveness Dashboard | Verified Baseline</title>
+<meta name="description" content="Verified competitiveness baseline for LocRank and HankLoc: search, tool use, sharing, inquiries, sales and receipts, with unverified metrics labeled.">
+<link rel="canonical" href="https://locrank.com/competitiveness/">
+<link rel="stylesheet" href="/assets/locrank-design.css?v=3">
+<style>body{font-family:system-ui,sans-serif;max-width:1000px;margin:auto;padding:24px;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{border:1px solid #8884;border-radius:14px;padding:16px}.num{font-size:2rem;font-weight:800}.warn{color:#b45309}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #8884;padding:8px;text-align:left}</style></head>
+<body><h1>Competitiveness dashboard</h1>
+<p>Verified baseline, updated from live endpoints where available. Unverified metrics are labeled, never estimated. Internal tests are excluded from external-use claims.</p>
+<div class="grid">
+<div class="card"><div class="num" id="checks">…</div>Checker runs recorded (includes internal tests)</div>
+<div class="card"><div class="num">0</div>Proven external tool use</div>
+<div class="card"><div class="num">0</div>Real leads</div>
+<div class="card"><div class="num" id="shares">…</div>Share events (includes 1 internal test)</div>
+<div class="card"><div class="num">0</div>Product sales and receipts in this funnel</div>
+<div class="card"><div class="num">329 / 4</div>Historical search impressions / clicks, about 3 months, CTR about 1.22%</div>
+</div>
+<h2>Baseline by site</h2><table><tr><th>Metric</th><th>LocRank</th><th>HankLoc</th><th>Status</th></tr>
+<tr><td>Sitemap URLs</td><td>299</td><td>108</td><td>Verified 2026-12-20</td></tr>
+<tr><td>Languages</td><td>83 + x-default</td><td>83 + x-default</td><td>Landing depth varies; not full native review</td></tr>
+<tr><td>Query-level impressions, clicks, ranking</td><td colspan="2">Not available</td><td class="warn">UNVERIFIED: GSC/GA4 query read blocked; CSV export pending</td></tr>
+<tr><td>Referring domains, brand search, return rate</td><td colspan="2">Not available</td><td class="warn">UNVERIFIED</td></tr>
+<tr><td>Tools measured</td><td>5 of 79</td><td>Interactive trials live</td><td>74 unmeasured, unrated</td></tr>
+<tr><td>Paid conversion, receipts, net profit</td><td colspan="2">0 in product funnel</td><td>Verified actuals only</td></tr></table>
+<h2>Most severe bottleneck</h2>
+<p><strong>Discovery to proven external use.</strong> Historical search produced only 4 clicks in about 3 months and no attributable external checker use, real lead, sale, or receipt is proven yet. The constraint is qualified discovery and first external use, not checkout availability: trial, Verify, pricing, marketplace, and store pages are live.</p>
+<h2>Fix deployed with this dashboard</h2>
+<p>Marketplace was an internal-link island. It is now linked from the central navigation and footer on LocRank pages, connecting enterprise demand to trial, Verify, translation, review, subtitle, editing, and HankLoc products.</p>
+<h2>Next judged actions</h2><ul>
+<li>Import GSC and Bing query/page exports; only then rank low-CTR pages.</li>
+<li>Validate 258 curated keyword-cluster representatives; no thin pages.</li>
+<li>Drive embed, open-source, share-card, and community distribution within quotas.</li>
+<li>Judge by external checks, inquiries, paid conversion, receipts, and net profit, not page or candidate counts.</li></ul>
+<p><a href="/checker/">Run the free check</a> · <a href="/marketplace/">Marketplace</a> · <a href="/pricing/">Pricing</a> · <a href="https://hankloc.com/try/">HankLoc free trials</a></p>
+<script>fetch('https://locrank-checker-api.z2idugagr.workers.dev/v1/funnel').then(r=>r.json()).then(d=>{document.getElementById('checks').textContent=d.checks_total;document.getElementById('shares').textContent=d.viral.share_created}).catch(()=>{document.getElementById('checks').textContent='124';document.getElementById('shares').textContent='1'})</script>
+<script src="/assets/locrank-design.js?v=3" defer></script></body></html>
