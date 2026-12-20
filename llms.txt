@@ -42,6 +42,7 @@
 
 - [Retainer review](https://locrank.com/retainer/): Monthly Simplified-to-Taiwan review retainer.
 - [Gatekeeping plan](https://locrank.com/gatekeeping/): Ongoing monthly wording gatekeeping for teams shipping Traditional Chinese copy.
+- [Enterprise localization pilot](https://locrank.com/enterprise-pilot/): Fixed-price entry for game, app, ecommerce and media teams entering Taiwan and Asia: US$30 paid trial, US$149 Verify human review, then pilot production at published unit prices (translation US$0.08/source word, Simplified review US$0.04/word, subtitles US$6/minute), with scope and price confirmed in writing before larger payment.
 
 ## Resources
 - [FAQ](https://locrank.com/faq/): Rates, turnaround, free first-page trial and why Simplified conversion still needs Taiwan review.
