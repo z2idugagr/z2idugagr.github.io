@@ -137,8 +137,26 @@
   root.appendChild(bubble);
   document.body.appendChild(root);
 
+  // support-2026-12-20.4: persist conversation id + structured state +
+  // history in sessionStorage so page navigation/reload cannot lose needs.
+  window.__lrSupportVersion = "support-2026-12-20.4";
+  var STORE_KEY = "lr-support-v2";
   var history = [];
   var supportState = null;
+  var conversationId = null;
+  try {
+    var saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || "null");
+    if (saved && typeof saved === "object") {
+      conversationId = saved.conversation_id || null;
+      supportState = saved.state || null;
+      history = Array.isArray(saved.history) ? saved.history.slice(-20) : [];
+    }
+  } catch (e) {}
+  if (!conversationId) conversationId = "c-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+  function saveSession() {
+    try { sessionStorage.setItem(STORE_KEY, JSON.stringify({ conversation_id: conversationId, state: supportState, history: history })); } catch (e) {}
+  }
+  saveSession();
   var greeted = false;
 
   function addMsg(text, cls) {
@@ -172,7 +190,7 @@
     fetch(API + "/v1/support", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: text, history: history, state: supportState }),
+      body: JSON.stringify({ message: text, history: history, state: supportState, conversation_id: conversationId }),
     })
       .then(function (r) {
         return r.json().then(function (data) {
@@ -183,6 +201,8 @@
       .then(function (data) {
         pending.textContent = data.reply || "(No reply content)";
         if (data.state) supportState = data.state;
+        if (data.conversation_id) conversationId = data.conversation_id;
+        saveSession();
         history.push({ role: "user", content: text });
         history.push({ role: "assistant", content: data.reply || "" });
         if (history.length > 20) history = history.slice(-20);
@@ -213,7 +233,7 @@
     fetch(API + "/v1/support", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: email + " " + name + " " + need }),
+      body: JSON.stringify({ message: email + " " + name + " " + need, state: supportState, conversation_id: conversationId }),
     })
       .then(function (r) {
         if (!r.ok) throw new Error("http " + r.status);

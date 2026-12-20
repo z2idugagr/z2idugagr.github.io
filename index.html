@@ -411,10 +411,12 @@ function linkList(links){
 async function askSupport(m){
  addMsg(m,true);const pending=addMsg('...',false);
  try{
-  const r=await fetch(API+'/v1/support',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m,state:window.__lrSupportState||null})});
+  if(!window.__lrSupportSession){try{window.__lrSupportSession=JSON.parse(sessionStorage.getItem('lr-support-v2')||'null')}catch(e){} if(!window.__lrSupportSession||typeof window.__lrSupportSession!=='object')window.__lrSupportSession={conversation_id:'c-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12),state:null,history:[]}; window.__lrSupportVersion='support-2026-12-20.4';}
+  const sess=window.__lrSupportSession;
+  const r=await fetch(API+'/v1/support',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m,state:sess.state||null,history:sess.history||[],conversation_id:sess.conversation_id})});
   const d=await r.json().catch(()=>null);
   if(!r.ok||!d)throw new Error('bad response');
-  if(d.state)window.__lrSupportState=d.state;pending.textContent=safe(d.reply||d.answer||d.message,'Support returned no text. Email hello@hankloc.com and a human will reply.');
+  if(d.state)sess.state=d.state; if(d.conversation_id)sess.conversation_id=d.conversation_id; sess.history=(sess.history||[]).concat([{role:'user',content:m},{role:'assistant',content:d.reply||''}]).slice(-20); try{sessionStorage.setItem('lr-support-v2',JSON.stringify(sess))}catch(e){}pending.textContent=safe(d.reply||d.answer||d.message,'Support returned no text. Email hello@hankloc.com and a human will reply.');
   linkList(d.links).forEach(l=>{const a=document.createElement('a');a.href=l.href;a.textContent=' '+l.label;a.rel='noopener';pending.appendChild(a)});
  }catch(e){pending.textContent='Support API unreachable right now. Email hello@hankloc.com and a human will reply.'}
 }
