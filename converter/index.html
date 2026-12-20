@@ -439,5 +439,5 @@ document.addEventListener('click',function(e){var a=e.target.closest?e.target.cl
 <p>免費檢查台灣用詞並分享分數卡，或先看即時估價；需要成品時用 US$30 付費試單小規模驗證。</p>
 <p><a href="/share/?utm_source=demand-scale">免費檢查＋分享卡</a> · <a href="/checker/?utm_source=demand-scale">台灣用詞檢查器</a> · <a href="/quote/?utm_source=demand-scale">即時估價</a> · <a href="/trial/?utm_source=demand-scale">US$30 試單</a> · <a href="/pricing/?utm_source=demand-scale">企業方案</a></p>
 </section>
-</body>
+<script>(function(){var q=new URLSearchParams(location.search);function ev(e){try{fetch('https://locrank-checker-api.z2idugagr.workers.dev/v1/share/event',{method:'POST',headers:{'content-type':'application/json'},keepalive:true,body:JSON.stringify({event:e,tool:'converter',utm_source:q.get('utm_source')||undefined,utm_medium:q.get('utm_medium')||undefined,utm_campaign:q.get('utm_campaign')||undefined})}).catch(function(){})}catch(_){}}ev('page_landing');var useEvents=['converter_file_convert','converter_file_download'];var orig=window.gtag;if(typeof orig==='function'){window.gtag=function(){try{if(arguments[0]==='event'&&useEvents.indexOf(arguments[1])>-1)ev('tool_use')}catch(_){}return orig.apply(this,arguments)}}})();</script></body>
 </html>
