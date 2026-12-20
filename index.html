@@ -171,6 +171,18 @@ html[data-theme=light] body .btn.primary{color:white}
 @media(max-width:700px){.hero{padding-top:36px}.hero .row{flex-direction:column}.hero .btn{width:100%;justify-content:center}.hero .lede{font-size:1rem}
 body .lr-nav{position:relative}.supportFab{display:none}#inquiry,#services,#check,#pricing,#tools,#faq{scroll-margin-top:1rem}
 section{padding:28px 0}#tools .search{gap:12px}}
+
+/* Compact service preview, no video fetch until visiting the portfolio. */
+.lr-video-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,36px);align-items:center;margin-top:24px;padding:clamp(16px,2.4vw,28px)}
+.lr-video-preview .lr-film-poster{display:block;position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--line);aspect-ratio:16/9;background:var(--panel)}
+.lr-film-poster img{display:block;width:100%;height:100%;object-fit:cover}
+.lr-film-poster span{position:absolute;bottom:10px;left:10px;background:#07101be6;color:#fff;padding:6px 11px;border-radius:7px;font-size:12px;font-weight:700}
+.lr-video-preview h3{font-size:clamp(22px,2.7vw,30px);letter-spacing:-.035em}
+#services .lr-video-preview{display:grid;align-items:center}
+#services .lr-video-preview a{margin-top:0}
+#services .lr-video-preview .btn.primary{color:#06121a}
+html[data-theme=light] #services .lr-video-preview .btn.primary{color:white}
+@media(max-width:700px){#services .lr-video-preview{grid-template-columns:minmax(0,1fr)}.lr-video-preview .row{gap:8px}.lr-video-preview .btn{min-height:44px;justify-content:center}}
 </style><link rel="stylesheet" href="/assets/locrank-design.css?v=3">
 <script defer src="/assets/locrank-design.js?v=3"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -195,7 +207,13 @@ section{padding:28px 0}#tools .search{gap:12px}}
 <article class="card"><h3>Games and Steam pages</h3><p>Adapt store descriptions, genre terms and in-game text for Taiwanese players.</p><a href="/en/steam-store-tc-pack/">See the Steam package →</a></article>
 <article class="card"><h3>Software and apps</h3><p>Review menu labels, onboarding and error messages with placeholders and space limits in mind.</p><a href="/en/traditional-chinese-localization-taiwan/">See Taiwan localization examples →</a></article>
 <article class="card"><h3>Video and subtitles</h3><p>Check dialogue, subtitle timing and readability before delivery.</p><a href="/subtitle/">See subtitle services →</a></article>
-</div></section>
+</div>
+<article class="card lr-video-preview" aria-labelledby="lr-video-preview-title">
+<a class="lr-film-poster" href="/portfolio/short-video/" aria-label="Watch the wedding editing study and other video samples"><img src="/portfolio/short-video/media/wedding-editing-study.jpg" alt="Still frame from the wedding editing study" width="1920" height="1080" loading="lazy" decoding="async"><span>Editing study · 20 sec</span></a>
+<div><div class="eyebrow">Video production portfolio</div><h3 id="lr-video-preview-title">See our editing in motion.</h3><p>Watch four editing demonstrations, including wedding, beauty and real estate. Explore pacing, sound design, captions and mobile-first formats before commissioning a cut.</p><p class="meta">Concept demonstrations, not commissioned client work.</p>
+<div class="row"><a class="btn primary" href="/portfolio/short-video/">Watch the video portfolio →</a><a class="btn" href="/portfolio/short-video/#pricing">See rates and services</a></div></div>
+</article>
+</section>
 <section id="proof"><h2>Proof, not promises</h2><div class="grid"><article class="card"><h3>Measured benchmark</h3><p>5 of 79 tools measured on one dated corpus; the other 74 stay unrated until tested. No invented scores.</p><p><a href="/reports/taiwan-chinese-translation-tools-2026/">Read the report</a></p></article><article class="card"><h3>Free quality check</h3><p>45 official Taiwan wording terms with context guards, reproducible Quality Score, text checked live.</p><p><a href="#check">Run it now</a></p></article><article class="card"><h3>Instant quote path</h3><p>Transparent prices, editable quote table in AI support, human written confirmation before any payment.</p><p><a href="/pricing/">See pricing</a> · <a href="/marketplace/">Marketplace</a></p></article></div></section>
 <section id="check"><h2>Try the check</h2><p class="sub">The example runs locally. Select Run check to send your text to the LocRank API for a wording review. Remove sensitive details first.</p>
 <div class="checker">
