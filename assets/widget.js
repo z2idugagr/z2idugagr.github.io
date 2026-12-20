@@ -54,6 +54,15 @@
     ".hls-inputbar input:focus{border-color:" + BRAND.navy + "}",
     ".hls-inputbar button{background:" + BRAND.navy + ";color:#fff;border:none;border-radius:20px;padding:0 18px;font-size:14px;font-weight:600;cursor:pointer}",
     ".hls-inputbar button:disabled{opacity:.5;cursor:default}",
+    ".hls-quote{align-self:stretch;background:#fff;border:1px solid #c9d4e0;border-radius:12px;padding:10px;font-size:13px}",
+    ".hls-quote h4{margin:0 0 8px;font-size:14px;color:"+BRAND.navy+"}",
+    ".hls-quote table{width:100%;border-collapse:collapse}",
+    ".hls-quote td,.hls-quote th{padding:5px 4px;border-bottom:1px solid #e4eaf1;text-align:left;vertical-align:middle}",
+    ".hls-quote input[type=number]{width:76px;padding:5px;border:1px solid #c9d4e0;border-radius:6px;font-size:13px}",
+    ".hls-quote button{border:1px solid #c9d4e0;background:#f2f5f9;border-radius:6px;padding:5px 9px;cursor:pointer;font-size:12px}",
+    ".hls-quote .hls-qtotal{font-weight:700;margin-top:8px}",
+    ".hls-quote .hls-qnote{color:"+BRAND.muted+";font-size:12px;margin-top:4px}",
+    ".hls-quote select{padding:5px;border:1px solid #c9d4e0;border-radius:6px;max-width:150px}",
   ].join("\n");
 
   var style = document.createElement("style");
@@ -139,7 +148,7 @@
 
   // support-2026-12-20.4: persist conversation id + structured state +
   // history in sessionStorage so page navigation/reload cannot lose needs.
-  window.__lrSupportVersion = "support-2026-12-20.4";
+  window.__lrSupportVersion = "support-2026-12-20.5+quote-table-v1";
   var STORE_KEY = "lr-support-v2";
   var history = [];
   var supportState = null;
@@ -180,6 +189,69 @@
     if (open) input.focus();
   }
 
+
+  // Visual editable quote table (2026-12-20): each line item edits
+  // independently via line_item_ops; server recalculates deterministically.
+  var SERVICE_LABELS = { translation:"Translation 翻譯", game_translation:"Game translation 遊戲翻譯", simplified_review:"Simplified review 簡中審閱", independent_review:"Independent review 獨立審稿", review_qa:"Review/QA 審校", subtitle:"Subtitles 字幕", subtitle_translation:"Subtitles 字幕", video_editing:"Video editing 影片剪接", verify:"Verify report", verify_report:"Verify report" };
+  function money(v){ return v==null ? "human quote" : "US$" + Number(v).toLocaleString("en-US",{maximumFractionDigits:2}); }
+  function renderQuoteTable(qt) {
+    if (!qt || !Array.isArray(qt.items) || !qt.items.length) return;
+    var box = document.createElement("div"); box.className = "hls-quote";
+    var h = document.createElement("h4"); h.textContent = "Editable quote 報價表（可修改）"; box.appendChild(h);
+    var table = document.createElement("table");
+    qt.items.forEach(function(it){
+      var tr = document.createElement("tr");
+      var name = document.createElement("td"); name.textContent = SERVICE_LABELS[it.item||it.service_type] || (it.item||it.service_type||"item");
+      var qtyTd = document.createElement("td");
+      var qty = document.createElement("input"); qty.type="number"; qty.min="0"; qty.value = it.quantity==null?"":it.quantity;
+      qty.setAttribute("aria-label","Quantity 數量"); qtyTd.appendChild(qty);
+      var unit = document.createElement("span"); unit.textContent = " " + (it.unit||""); qtyTd.appendChild(unit);
+      var amt = document.createElement("td");
+      amt.textContent = it.amount_usd_range ? money(it.amount_usd_range[0])+"-"+money(it.amount_usd_range[1]) : money(it.amount_usd);
+      var act = document.createElement("td");
+      var upd = document.createElement("button"); upd.type="button"; upd.textContent="Update 更新";
+      upd.addEventListener("click",function(){ sendOps([{op:"update",id:it.id||("item_"+(it.item||it.service_type)),service_type:it.item||it.service_type,quantity:Number(qty.value)}]); });
+      var del = document.createElement("button"); del.type="button"; del.textContent="Remove 刪除";
+      del.addEventListener("click",function(){ sendOps([{op:"remove",id:it.id||("item_"+(it.item||it.service_type)),service_type:it.item||it.service_type}]); });
+      act.appendChild(upd); act.appendChild(document.createTextNode(" ")); act.appendChild(del);
+      tr.appendChild(name); tr.appendChild(qtyTd); tr.appendChild(amt); tr.appendChild(act); table.appendChild(tr);
+    });
+    box.appendChild(table);
+    var addRow = document.createElement("div"); addRow.style.marginTop="8px";
+    var sel = document.createElement("select"); sel.setAttribute("aria-label","Add service 新增服務");
+    [["translation","Translation (words)"],["subtitle","Subtitles (minutes)"],["video_editing","Video editing (videos)"],["verify","Verify report"]].forEach(function(o){
+      var op=document.createElement("option"); op.value=o[0]; op.textContent=o[1]; sel.appendChild(op);
+    });
+    var addQty=document.createElement("input"); addQty.type="number"; addQty.min="1"; addQty.value="1"; addQty.style.width="70px";
+    var addBtn=document.createElement("button"); addBtn.type="button"; addBtn.textContent="Add 新增";
+    addBtn.addEventListener("click",function(){ sendOps([{op:"add",service_type:sel.value,quantity:Number(addQty.value)}]); });
+    addRow.appendChild(sel); addRow.appendChild(document.createTextNode(" ")); addRow.appendChild(addQty);
+    addRow.appendChild(document.createTextNode(" ")); addRow.appendChild(addBtn); box.appendChild(addRow);
+    var total=document.createElement("div"); total.className="hls-qtotal";
+    total.textContent = "Total 總計: " + (qt.total_lo===qt.total_hi ? money(qt.total_lo) : money(qt.total_lo)+"-"+money(qt.total_hi))
+      + (qt.budget_usd!=null ? " · Budget 預算 " + money(qt.budget_usd) : "");
+    box.appendChild(total);
+    var note=document.createElement("div"); note.className="hls-qnote";
+    note.textContent="Estimate only; human written confirmation before payment. 估價非正式報價，真人書面確認後才付款。";
+    box.appendChild(note);
+    msgs.appendChild(box); msgs.scrollTop = msgs.scrollHeight;
+  }
+  function sendOps(ops) {
+    sendBtn.disabled = true;
+    var pending = addMsg("Updating quote… 更新報價中", "hls-bot");
+    fetch(API + "/v1/support", { method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ message:"quote table update", history:history, state:supportState, conversation_id:conversationId, line_item_ops:ops }) })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        pending.textContent = data.reply || "Quote updated.";
+        if (data.state) supportState = data.state;
+        if (data.conversation_id) conversationId = data.conversation_id;
+        saveSession(); renderQuoteTable(data.quote_table || (data.quote && data.quote.quote_table));
+      })
+      .catch(function(){ pending.className="hls-msg hls-err"; pending.textContent="Update failed. Email hello@hankloc.com."; })
+      .then(function(){ sendBtn.disabled=false; msgs.scrollTop=msgs.scrollHeight; });
+  }
+
   function send() {
     var text = input.value.trim();
     if (!text) return;
@@ -203,6 +275,7 @@
         if (data.state) supportState = data.state;
         if (data.conversation_id) conversationId = data.conversation_id;
         saveSession();
+        renderQuoteTable(data.quote_table || (data.quote && data.quote.quote_table));
         history.push({ role: "user", content: text });
         history.push({ role: "assistant", content: data.reply || "" });
         if (history.length > 20) history = history.slice(-20);

@@ -57,7 +57,7 @@ ready(function(){
     document.querySelectorAll(".hls-root").forEach(function(el){el.remove();});
     document.querySelectorAll('script[src*="widget.js"]').forEach(function(el){el.remove();});
   }else if(!document.querySelector('script[src*="widget.js"]')){
-    var s=document.createElement("script");s.src="/assets/widget.js?v=4";s.defer=true;document.body.appendChild(s);
+    var s=document.createElement("script");s.src="/assets/widget.js?v=5";s.defer=true;document.body.appendChild(s);
   }
   try{new MutationObserver(function(){
     var roots=document.querySelectorAll(".hls-root");
