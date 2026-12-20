@@ -25,6 +25,17 @@ jobs:
       - name: Live storefront and product availability
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python3 scripts/site_check.py --live
+      - name: Buyer-path browser regression (isolated, synthetic data only)
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8147 --bind 127.0.0.1 > "$RUNNER_TEMP/buyer-path-site.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8147/ >/dev/null && break; sleep 1; done
+          npm install --prefix "$RUNNER_TEMP/buyer-path-qa" --ignore-scripts --no-audit --no-fund playwright-core@1.51.1
+          export CHROME_PATH="$(command -v google-chrome)"
+          export DOT_QA_PLAYWRIGHT="$RUNNER_TEMP/buyer-path-qa/node_modules/playwright-core"
+          node scripts/buyer_path_browser_check.cjs
       - name: Mobile Lighthouse on local static build
         run: |
           set -euo pipefail
