@@ -9,6 +9,8 @@
 - [Taiwan Chinese Test Center](https://locrank.com/test-center/): Free hub for the quiz, wording challenge, checker, converter, subtitle and game UI checks.
 - [Mainland to Taiwan Wording Converter](https://locrank.com/converter/): Local browser conversion using a broader 141-pair suggestion dictionary; distinct from the checker 45 verified official scoring pairs.
 - [Taiwan wording quiz](https://locrank.com/quiz/): Short quiz built from the checker dictionary, for testing whether copy reads as Taiwan Traditional Chinese.
+- [Taiwan wording challenge](https://locrank.com/taiwan-wording-challenge/): Free 10-question Taiwan wording challenge with shareable score link and nickname leaderboard; no login and no email required.
+
 - [Termbase release notes](https://locrank.com/termbase/): Version history and exact official/pending term counts.
 - [LocRank Quality Score](https://locrank.com/quality-score/): Published scoring formula and methodology for checker reports. Pending terms never count toward the score.
 
@@ -21,6 +23,8 @@
 - [White-label localization](https://locrank.com/white-label/): White-label delivery for agencies and platforms that need Taiwan Traditional Chinese output under their own brand.
 - [B2B matching](https://locrank.com/b2b/): Enterprise demand and supplier matching entry. No registration fee.
 - [Marketplace](https://locrank.com/marketplace/): Localization, subtitle, game and short-video demand posting, standard-priced starting points and supplier joining. Manual matching, human confirmation before payment.
+- [Brand, media and dataset partners](https://locrank.com/partners/brand-media-dataset/): Brand verification badges, media embed and referral terms, and licensed termbase/API access; scores cannot be bought and client documents are never sold.
+
 - [Retainer review](https://locrank.com/retainer/): Monthly Simplified-to-Taiwan review retainer.
 - [Gatekeeping plan](https://locrank.com/gatekeeping/): Ongoing monthly wording gatekeeping for teams shipping Traditional Chinese copy.
 
