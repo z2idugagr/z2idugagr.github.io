@@ -54,3 +54,6 @@
 - Marketplace (services, trial, Verify): https://locrank.com/marketplace/
 - Competitiveness dashboard (verified actuals): https://locrank.com/competitiveness/
 - Converter with SRT/VTT/txt file conversion (local): https://locrank.com/converter/
+- [Traditional Chinese localization for Taiwan (guide)](https://locrank.com/en/traditional-chinese-localization-taiwan/): Why "Traditional Chinese" is a script, not a market: Taiwan vs Hong Kong wording, character forms and conventions, one-version-or-two decision table, and published rates (US$0.08/word, review US$0.04/character).
+- [Simplified to Taiwan human review service (guide)](https://locrank.com/en/simplified-to-taiwan-review-service/): Where Simplified-to-Traditional conversion fails (one-to-many characters, Mainland vocabulary, tone and locale conventions), the three options once a Simplified version exists, and the five-step human review pass at US$0.04 per Chinese character.
+- [Taiwan game localization cost (guide)](https://locrank.com/en/taiwan-game-localization-cost/): Published market rates for Traditional Chinese game localization and worked examples at Hank Chen's rates: store page, in-game text by word count, and human review pricing.
