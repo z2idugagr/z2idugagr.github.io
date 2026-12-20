@@ -135,7 +135,18 @@ section{padding:44px 0}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;
 .supportFab{position:fixed;inset-inline-end:20px;bottom:20px;z-index:60;box-shadow:var(--shadow)}
 .drawer{position:fixed;top:0;inset-inline-end:0;height:100dvh;width:min(430px,100vw);z-index:70;background:var(--panel);border-inline-start:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}html[dir=rtl] .drawer{transform:translateX(-105%)}.drawer.open{transform:none}
 .drawer header{position:static;padding:16px 18px;display:flex;align-items:center;gap:10px}.drawer .body{flex:1;overflow:auto;padding:16px 18px}.drawer .foot{padding:14px 18px;border-top:1px solid var(--line)}
-.msg{margin:0 0 12px;padding:11px 13px;border-radius:14px;background:var(--panel2)}.msg.me{background:color-mix(in srgb,var(--accent) 20%,var(--panel))}.quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.msg{margin:0 0 12px;padding:11px 13px;border-radius:14px;background:var(--panel2)}
+.lr-quote{margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.lr-quote h4{margin:0 0 8px;font-size:15px}
+.lr-quote table{width:100%;border-collapse:collapse;font-size:13px}
+.lr-quote td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:middle}
+.lr-quote input[type=number]{width:76px;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:inherit}
+.lr-quote select{padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:inherit;max-width:100%}
+.lr-quote button{padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:inherit;cursor:pointer;font-size:13px}
+.lr-qtotal{font-weight:700;margin-top:10px}
+.lr-qnote{font-size:12px;opacity:.8;margin-top:6px}
+.lr-qadd{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+@media(max-width:480px){.lr-quote td{font-size:12px;padding:5px 2px}.lr-quote input[type=number]{width:58px}}.msg.me{background:color-mix(in srgb,var(--accent) 20%,var(--panel))}.quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:900px){.toolgrid,.grid,.checker{grid-template-columns:1fr}nav .links{display:none}.hero{padding-top:46px}.search{border-radius:22px;flex-direction:column}.search .btn{justify-content:center}.dash{grid-template-columns:1fr}.metric{grid-template-columns:105px 1fr 40px}}
 </style><link rel="stylesheet" href="/assets/locrank-design.css?v=3">
@@ -418,7 +429,64 @@ async function askSupport(m){
   if(!r.ok||!d)throw new Error('bad response');
   if(d.state)sess.state=d.state; if(d.conversation_id)sess.conversation_id=d.conversation_id; sess.history=(sess.history||[]).concat([{role:'user',content:m},{role:'assistant',content:d.reply||''}]).slice(-20); try{sessionStorage.setItem('lr-support-v2',JSON.stringify(sess))}catch(e){}pending.textContent=safe(d.reply||d.answer||d.message,'Support returned no text. Email hello@hankloc.com and a human will reply.');
   linkList(d.links).forEach(l=>{const a=document.createElement('a');a.href=l.href;a.textContent=' '+l.label;a.rel='noopener';pending.appendChild(a)});
+  renderDrawerQuote(d.quote_table||(d.quote&&d.quote.quote_table));
  }catch(e){pending.textContent='Support API unreachable right now. Email hello@hankloc.com and a human will reply.'}
+}
+/* ---------- Editable quote table in drawer (2026-12-20) ----------
+   Same contract as assets/widget.js: each line item edits independently
+   via line_item_ops; server recalculates deterministically. */
+const LR_SERVICE_LABELS={translation:'Translation 翻譯',game_translation:'Game translation 遊戲翻譯',simplified_review:'Simplified review 簡中審閱',independent_review:'Independent review 獨立審稿',review_qa:'Review/QA 審校',subtitle:'Subtitles 字幕',subtitle_translation:'Subtitles 字幕',video_editing:'Video editing 影片剪接',verify:'Verify report',verify_report:'Verify report'};
+const lrMoney=v=>v==null?'human quote':'US$'+Number(v).toLocaleString('en-US',{maximumFractionDigits:2});
+function lrSession(){if(!window.__lrSupportSession){try{window.__lrSupportSession=JSON.parse(sessionStorage.getItem('lr-support-v2')||'null')}catch(e){}if(!window.__lrSupportSession||typeof window.__lrSupportSession!=='object')window.__lrSupportSession={conversation_id:'c-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12),state:null,history:[]}}return window.__lrSupportSession}
+function lrSave(sess){try{sessionStorage.setItem('lr-support-v2',JSON.stringify(sess))}catch(e){}}
+async function sendDrawerOps(ops){
+ const sess=lrSession();const pending=addMsg('Updating quote… 更新報價中',false);
+ try{
+  const r=await fetch(API+'/v1/support',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'quote table update',history:sess.history||[],state:sess.state||null,conversation_id:sess.conversation_id,line_item_ops:ops})});
+  const d=await r.json().catch(()=>null);if(!r.ok||!d)throw new Error('bad response');
+  if(d.state)sess.state=d.state;if(d.conversation_id)sess.conversation_id=d.conversation_id;lrSave(sess);
+  pending.textContent=safe(d.reply,'Quote updated.');
+  renderDrawerQuote(d.quote_table||(d.quote&&d.quote.quote_table));
+ }catch(e){pending.textContent='Update failed. Email hello@hankloc.com and a human will reply.'}
+}
+function renderDrawerQuote(qt){
+ if(!qt||!Array.isArray(qt.items)||!qt.items.length)return;
+ const box=document.createElement('div');box.className='lr-quote';
+ const h=document.createElement('h4');h.textContent='Editable quote 報價表（可修改）';box.appendChild(h);
+ const table=document.createElement('table');
+ qt.items.forEach(it=>{
+  const tr=document.createElement('tr');
+  const name=document.createElement('td');name.textContent=LR_SERVICE_LABELS[it.item||it.service_type]||(it.item||it.service_type||'item');
+  const qtyTd=document.createElement('td');
+  const qty=document.createElement('input');qty.type='number';qty.min='0';qty.value=it.quantity==null?'':it.quantity;qty.setAttribute('aria-label','Quantity 數量');
+  qtyTd.appendChild(qty);
+  const unit=document.createElement('span');unit.textContent=' '+(it.unit||'');qtyTd.appendChild(unit);
+  const amt=document.createElement('td');
+  amt.textContent=it.amount_usd_range?lrMoney(it.amount_usd_range[0])+'-'+lrMoney(it.amount_usd_range[1]):lrMoney(it.amount_usd);
+  const act=document.createElement('td');
+  const id=it.id||('item_'+(it.item||it.service_type));
+  const upd=document.createElement('button');upd.type='button';upd.textContent='Update 更新';
+  upd.addEventListener('click',()=>sendDrawerOps([{op:'update',id:id,service_type:it.item||it.service_type,quantity:Number(qty.value)}]));
+  const del=document.createElement('button');del.type='button';del.textContent='Remove 刪除';
+  del.addEventListener('click',()=>sendDrawerOps([{op:'remove',id:id,service_type:it.item||it.service_type}]));
+  act.appendChild(upd);act.appendChild(document.createTextNode(' '));act.appendChild(del);
+  tr.appendChild(name);tr.appendChild(qtyTd);tr.appendChild(amt);tr.appendChild(act);table.appendChild(tr);
+ });
+ box.appendChild(table);
+ const addRow=document.createElement('div');addRow.className='lr-qadd';
+ const sel=document.createElement('select');sel.setAttribute('aria-label','Add service 新增服務');
+ [['translation','Translation (words)'],['subtitle','Subtitles (minutes)'],['video_editing','Video editing (videos)'],['verify','Verify report']].forEach(o=>{const op=document.createElement('option');op.value=o[0];op.textContent=o[1];sel.appendChild(op)});
+ const addQty=document.createElement('input');addQty.type='number';addQty.min='1';addQty.value='1';addQty.setAttribute('aria-label','Add quantity 新增數量');
+ const addBtn=document.createElement('button');addBtn.type='button';addBtn.textContent='Add 新增';
+ addBtn.addEventListener('click',()=>sendDrawerOps([{op:'add',service_type:sel.value,quantity:Number(addQty.value)}]));
+ addRow.appendChild(sel);addRow.appendChild(addQty);addRow.appendChild(addBtn);box.appendChild(addRow);
+ const total=document.createElement('div');total.className='lr-qtotal';
+ total.textContent='Total 總計: '+(qt.total_lo===qt.total_hi?lrMoney(qt.total_lo):lrMoney(qt.total_lo)+'-'+lrMoney(qt.total_hi))+(qt.budget_usd!=null?' · Budget 預算 '+lrMoney(qt.budget_usd):'');
+ box.appendChild(total);
+ const note=document.createElement('div');note.className='lr-qnote';
+ note.textContent='Estimate only; human written confirmation before payment. 估價非正式報價，真人書面確認後才付款。';
+ box.appendChild(note);
+ $('#chatLog').appendChild(box);box.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 $('#chatForm').onsubmit=e=>{e.preventDefault();const m=$('#chatInput').value.trim();if(!m)return;$('#chatInput').value='';askSupport(m)};
 $$('[data-quick]').forEach(b=>b.onclick=()=>askSupport(b.dataset.quick));
