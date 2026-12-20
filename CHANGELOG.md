@@ -20,3 +20,6 @@
 
 ## Visual design · 2026-12-21
 - Updated responsive navigation, illustrated landing pages, typography and shared content styling. No pricing or payment changes.
+
+## Engineering queue
+- Added an owner issue template, guarded receipt workflow and checkpoint protocol. Existing Site quality remains the release check.
