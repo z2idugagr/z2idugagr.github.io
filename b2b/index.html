@@ -43,9 +43,9 @@ a.inline{color:#2DD4BF;font-weight:700}
 <option value="design">Design</option>
 <option value="other">Other</option>
 </select>
-<label for="d-vol">Volume (units)</label><input id="d-vol" type="number" min="1" value="10" />
-<label for="d-days">Deadline (days from now)</label><input id="d-days" type="number" min="1" value="7" />
-<label for="d-budget">Budget USD (optional, 0 = not set)</label><input id="d-budget" type="number" min="0" value="0" />
+<label for="d-vol">Volume (units)</label><input id="d-vol" step="any" type="number" required min="1" value="10" />
+<label for="d-days">Deadline (days from now)</label><input id="d-days" type="number" required min="1" value="7" />
+<label for="d-budget">Budget USD (optional, 0 = not set)</label><input id="d-budget" step="0.01" type="number" min="0" value="0" />
 <label for="d-brief">Brief</label><textarea id="d-brief" rows="3" placeholder="Deliverable, market, format, materials ready?"></textarea>
 <label for="d-email">Reply email (optional, included only in your draft)</label><input id="d-email" type="email" placeholder="you@company.com" />
 <button onclick="runMatch()">Match and estimate</button>
@@ -64,8 +64,8 @@ a.inline{color:#2DD4BF;font-weight:700}
 <option value="design">Design</option>
 <option value="other">Other</option>
 </select>
-<label for="s-cap">Weekly capacity (units)</label><input id="s-cap" type="number" min="1" value="10" />
-<label for="s-days">Turnaround (days)</label><input id="s-days" type="number" min="1" value="3" />
+<label for="s-cap">Weekly capacity (units)</label><input id="s-cap" type="number" required min="1" value="10" />
+<label for="s-days">Turnaround (days)</label><input id="s-days" type="number" required min="1" value="3" />
 <label for="s-link">Portfolio link</label><input id="s-link" type="url" placeholder="https://" />
 <label for="s-email">Reply email (optional, included only in your draft)</label><input id="s-email" type="email" placeholder="you@company.com" />
 <button onclick="joinSupplier()">Prepare supplier email</button>
@@ -122,6 +122,8 @@ function draft(id, subject, body) {
   const root=document.getElementById(id+"-result");
   const link=document.createElement("a");
   link.className="inline";
+  link.target="_blank";
+  link.rel="noopener noreferrer";
   link.textContent="Open email draft";
   link.href="mailto:hello@hankloc.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
   const message=document.createElement("p");
@@ -135,6 +137,9 @@ function draft(id, subject, body) {
   root.append(message,preview);
 }
 function runMatch(){
+  for(const id of ["d-vol","d-days","d-budget","d-email"]){
+    if(!document.getElementById(id).reportValidity())return;
+  }
   var d={category:document.getElementById("d-cat").value,volume:+document.getElementById("d-vol").value||1,deadlineDays:+document.getElementById("d-days").value||7,budget:+document.getElementById("d-budget").value||0};
   var brief=document.getElementById("d-brief").value,email=document.getElementById("d-email").value;
   var m=matchPools(d),out="";
@@ -145,6 +150,9 @@ function runMatch(){
   draft("d","B2B demand: "+d.category,body);
 }
 function joinSupplier(){
+  for(const id of ["s-cap","s-days","s-email"]){
+    if(!document.getElementById(id).reportValidity())return;
+  }
   var cat=document.getElementById("s-cat").value,cap=document.getElementById("s-cap").value,days=document.getElementById("s-days").value,link=document.getElementById("s-link").value,email=document.getElementById("s-email").value;
   var body="Capability: "+cat+"\nWeekly capacity: "+cap+"\nTurnaround days: "+days+"\nPortfolio: "+link+"\nEmail: "+email;
   document.getElementById("s-result").replaceChildren();
