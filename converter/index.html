@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>簡轉繁台灣用詞轉換器｜SRT 字幕與 txt 檔案免費轉換｜LocRank</title>
-<meta name="description" content="免費簡轉繁台灣用詞轉換器：貼上文字或上傳 SRT、VTT、txt 檔案，簡體轉台灣繁體並換成台灣說法，時間軸不動，全部在本機瀏覽器完成，不上傳。" />
+<meta name="description" content="免費簡轉繁台灣用詞轉換器：貼上文字或批次上傳 SRT、VTT、txt、csv、md 檔案（自動判斷編碼），簡體轉台灣繁體並換成台灣說法，時間軸不動，全部在本機瀏覽器完成，不上傳。" />
 <script type="text/javascript">
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zju3bk7mj0");
 </script>
@@ -70,8 +70,9 @@
 
   <textarea id="in" placeholder="貼上簡體字或大陸用詞的中文文案……"></textarea>
   <div class="row" style="margin-top:10px">
-    <label for="filein" style="font-size:.95rem">或上傳檔案（.srt / .vtt / .txt，本機處理不上傳，字幕時間軸保持不變）：</label>
-    <input type="file" id="filein" accept=".srt,.vtt,.txt,text/plain" />
+    <label for="filein" style="font-size:.95rem">或批次上傳檔案（最多 20 個 .srt / .vtt / .txt / .csv / .md，每個 5 MB 內；可拖放，本機處理不上傳，自動判斷 UTF-8 / GB18030 / Big5，字幕時間軸保持不變）：</label>
+    <input type="file" id="filein" accept=".srt,.vtt,.txt,.csv,.md,text/plain,text/csv,text/markdown" multiple />
+    <label style="font-size:.95rem">編碼 Encoding <select id="fileenc"><option value="auto">自動判斷 Auto</option><option value="utf-8">UTF-8</option><option value="gb18030">GB18030</option><option value="big5">Big5</option></select></label>
     <button class="ghost" id="dl" disabled>Download converted file 下載轉換後檔案</button>
   </div>
   <div class="summary" id="filesummary"></div>
@@ -317,28 +318,81 @@ function convertSubtitleSafe(text) {
     return convertText(line).text;
   }).join("\n");
 }
-document.getElementById("filein").addEventListener("change", function (e) {
-  var f = e.target.files && e.target.files[0];
-  if (!f) return;
-  if (f.size > 5 * 1024 * 1024) { document.getElementById("filesummary").textContent = "File too large (max 5 MB). 檔案超過 5 MB，請分段處理。"; document.getElementById("filesummary").style.display = "block"; return; }
-  var reader = new FileReader();
-  reader.onload = function () {
-    var raw = String(reader.result || "");
-    var converted = convertSubtitleSafe(raw);
-    var dot = f.name.lastIndexOf(".");
-    var name = (dot > 0 ? f.name.slice(0, dot) : f.name) + "-zh-TW" + (dot > 0 ? f.name.slice(dot) : ".txt");
-    lastFile = { name: name, text: converted };
-    document.getElementById("in").value = raw.slice(0, 20000);
-    var outEl = document.getElementById("out");
-    outEl.textContent = converted.slice(0, 20000);
-    outEl.style.display = "block";
-    var fs = document.getElementById("filesummary");
-    fs.textContent = "Converted locally: " + f.name + " -> " + name + " (" + raw.length + " chars). Timecodes and cue numbers unchanged. 已在本機轉換，時間軸與編號未更動。";
-    fs.style.display = "block";
-    document.getElementById("dl").disabled = false;
-    if (typeof gtag === "function") gtag("event", "converter_file_convert", { file_ext: (dot > 0 ? f.name.slice(dot + 1) : "txt") });
-  };
-  reader.readAsText(f, "UTF-8");
+function scoreDecodedText(t) {
+  var score = 0;
+  for (var i = 0; i < t.length; i++) {
+    var c = t.charCodeAt(i);
+    if ((c >= 0xE000 && c <= 0xF8FF) || c === 0xFFFD) score -= 10;
+    else if ("軟體影片網路搜尋預設簡訊使用者這是的了在有和人台灣中文软件视频网络".indexOf(t[i]) >= 0) score += 2;
+    else if (c >= 0x4E00 && c <= 0x9FFF) score += 1;
+  }
+  return score;
+}
+function decodeLocalFile(buf) {
+  // Competitor parity (bobob/pocketool): old subtitle/novel files are often
+  // GB18030 or Big5, not UTF-8. Strict UTF-8 first; GB18030 vs Big5 can both
+  // "succeed" on each other's bytes, so score both decodings and pick the
+  // plausible one. The encoding used is shown per file, and a manual
+  // selector overrides auto-detection when it guesses wrong.
+  var bytes = new Uint8Array(buf);
+  var sel = document.getElementById("fileenc");
+  var force = sel ? sel.value : "auto";
+  if (force && force !== "auto") return { text: new TextDecoder(force).decode(bytes), encoding: force.toUpperCase() + " (manual)" };
+  try { return { text: new TextDecoder("utf-8", { fatal: true }).decode(bytes), encoding: "UTF-8" }; } catch (e) {}
+  var cands = [];
+  try { cands.push({ text: new TextDecoder("gb18030", { fatal: true }).decode(bytes), encoding: "GB18030" }); } catch (e) {}
+  try { cands.push({ text: new TextDecoder("big5", { fatal: true }).decode(bytes), encoding: "Big5" }); } catch (e) {}
+  if (!cands.length) return { text: new TextDecoder("big5").decode(bytes), encoding: "Big5 (fallback)" };
+  cands.sort(function (a, b) { return scoreDecodedText(b.text) - scoreDecodedText(a.text); });
+  return cands[0];
+}
+function handleConverterFiles(fileList) {
+  var files = Array.prototype.slice.call(fileList || []).slice(0, 20);
+  var fs = document.getElementById("filesummary");
+  if (!files.length) return;
+  fs.innerHTML = ""; fs.style.display = "block";
+  var done = 0;
+  files.forEach(function (f) {
+    var row = document.createElement("div");
+    row.style.margin = "6px 0";
+    fs.appendChild(row);
+    if (f.size > 5 * 1024 * 1024) { row.textContent = f.name + ": over 5 MB, skipped. 超過 5 MB，已略過，請分段處理。"; return; }
+    f.arrayBuffer().then(function (buf) {
+      var dec = decodeLocalFile(buf);
+      var converted = convertSubtitleSafe(dec.text);
+      var dot = f.name.lastIndexOf(".");
+      var name = (dot > 0 ? f.name.slice(0, dot) : f.name) + "-zh-TW" + (dot > 0 ? f.name.slice(dot) : ".txt");
+      if (!lastFile) {
+        lastFile = { name: name, text: converted };
+        document.getElementById("in").value = dec.text.slice(0, 20000);
+        var outEl = document.getElementById("out");
+        outEl.textContent = converted.slice(0, 20000);
+        outEl.style.display = "block";
+        document.getElementById("dl").disabled = false;
+      }
+      row.textContent = "Converted locally: " + f.name + " (" + dec.encoding + ", " + dec.text.length + " chars) -> " + name + ". Timecodes and cue numbers unchanged. 已在本機轉換。 ";
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "ghost"; btn.textContent = "Download " + name;
+      btn.addEventListener("click", function () {
+        var blob = new Blob([converted], { type: "text/plain;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+        if (typeof gtag === "function") gtag("event", "converter_file_download", { batch: 1 });
+      });
+      row.appendChild(btn);
+      done++;
+      if (typeof gtag === "function") gtag("event", "converter_file_convert", { file_ext: (dot > 0 ? f.name.slice(dot + 1) : "txt"), encoding: dec.encoding, batch_size: files.length });
+    }).catch(function () { row.textContent = f.name + ": could not read this file locally. 無法在本機讀取此檔案。"; });
+  });
+}
+document.getElementById("filein").addEventListener("change", function (e) { lastFile = null; handleConverterFiles(e.target.files); });
+["dragover", "dragleave", "drop"].forEach(function (ev) {
+  document.addEventListener(ev, function (e) {
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) e.preventDefault();
+    if (ev === "drop" && e.dataTransfer && e.dataTransfer.files.length) { lastFile = null; handleConverterFiles(e.dataTransfer.files); }
+  });
 });
 document.getElementById("dl").addEventListener("click", function () {
   if (!lastFile) return;
