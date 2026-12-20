@@ -70,8 +70,8 @@
 
   <textarea id="in" placeholder="貼上簡體字或大陸用詞的中文文案……"></textarea>
   <div class="row" style="margin-top:10px">
-    <label for="filein" style="font-size:.95rem">或批次上傳檔案（最多 20 個 .srt / .vtt / .txt / .csv / .md，每個 5 MB 內；可拖放，本機處理不上傳，自動判斷 UTF-8 / GB18030 / Big5，字幕時間軸保持不變）：</label>
-    <input type="file" id="filein" accept=".srt,.vtt,.txt,.csv,.md,text/plain,text/csv,text/markdown" multiple />
+    <label for="filein" style="font-size:.95rem">或批次上傳檔案（最多 20 個 .srt / .vtt / .ass / .lrc / .txt / .csv / .md，每個 20 MB 內；可拖放，本機處理不上傳，自動判斷 UTF-8 / GB18030 / Big5，字幕時間軸保持不變）：</label>
+    <input type="file" id="filein" accept=".srt,.vtt,.ass,.lrc,.txt,.csv,.md,text/plain,text/csv,text/markdown" multiple />
     <label style="font-size:.95rem">編碼 Encoding <select id="fileenc"><option value="auto">自動判斷 Auto</option><option value="utf-8">UTF-8</option><option value="gb18030">GB18030</option><option value="big5">Big5</option></select></label>
     <button class="ghost" id="dl" disabled>Download converted file 下載轉換後檔案</button>
   </div>
@@ -315,6 +315,14 @@ function convertSubtitleSafe(text) {
     if (/-->/.test(line)) return line;
     if (/^WEBVTT/.test(line)) return line;
     if (/^\d{2}:\d{2}[:.]/.test(line.trim())) return line;
+    // ASS/SSA: convert only the dialogue text (after the 9th comma);
+    // timing, style and effect fields stay byte-identical.
+    var dm = line.match(/^(Dialogue:\s*(?:[^,]*,){9})([\s\S]*)$/);
+    if (dm) return dm[1] + convertText(dm[2]).text;
+    if (/^(\[|Format:|Style:|ScriptType:|PlayRes|Timer:|Title:|Original|Synch|Comment:)/.test(line)) return line;
+    // LRC: keep [mm:ss.xx] tags, convert the lyric text after them.
+    var lm = line.match(/^((?:\[\d+:\d+(?:[.:]\d+)?\])+)([\s\S]*)$/);
+    if (lm) return lm[1] + convertText(lm[2]).text;
     return convertText(line).text;
   }).join("\n");
 }
@@ -356,7 +364,7 @@ function handleConverterFiles(fileList) {
     var row = document.createElement("div");
     row.style.margin = "6px 0";
     fs.appendChild(row);
-    if (f.size > 5 * 1024 * 1024) { row.textContent = f.name + ": over 5 MB, skipped. 超過 5 MB，已略過，請分段處理。"; return; }
+    if (f.size > 20 * 1024 * 1024) { row.textContent = f.name + ": over 20 MB, skipped. 超過 20 MB，已略過，請分段處理。"; return; }
     f.arrayBuffer().then(function (buf) {
       var dec = decodeLocalFile(buf);
       var converted = convertSubtitleSafe(dec.text);
