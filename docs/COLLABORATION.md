@@ -18,3 +18,6 @@ On creation the public-repository Issue receipt workflow can acknowledge an owne
 6. Report [REVIEW] on the issue with changed paths, baseline and results, PR, commit, CI, release status, blockers and next action. ChatGPT checks evidence against Acceptance and records [ACCEPTED] with reasons before closing, or [CHANGES] with concrete failures. For further edits after merge use a linked follow-up issue. Never count receipt, PR merge or click events as revenue or business acceptance.
 
 The bootstrap issue and subsequent receipt test on this repository hold live verification results in their timelines. A manual test is distinct from a scheduled run.
+
+## Local integration pilot
+See [the isolated event bus](../.github/hub/README.md). Issue #21 tracks verification. The local journal cannot authorize work, replace the owner claim or establish agent availability on another platform.
