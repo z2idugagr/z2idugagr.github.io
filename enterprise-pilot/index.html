@@ -21,7 +21,7 @@
 <article class="card"><h2>3. Pilot production</h2><p class="price">Transparent unit prices</p><p>Translation US$0.08/source word. Simplified Chinese review US$0.04/word. Subtitle translation with timing US$6/minute, minimum US$30. Short-video editing US$55 to 90/video. Rush multiplier x1.3 when agreed in writing.</p><a class="btn2" href="/pricing/?utm_source=enterprise-pilot">All pricing</a><a class="btn2" href="/checker/?utm_source=enterprise-pilot">Free wording check</a></article>
 </section>
 <h2>Build your pilot estimate</h2>
-<p class="lead">This calculator uses the published unit prices above. It is an estimate only, not a binding quote. Send the brief and we confirm scope, deadline, and final price in writing before payment for production work.</p>
+<p class="lead">This calculator uses the published unit prices above. It is an estimate only, not a binding quote. Send the brief and we confirm scope, deadline, and final price in writing before payment for production work. The email is not sent automatically; a copyable draft is provided if your mail app does not open.</p>
 <form id="pilot">
 <label>Translation words (English to Taiwan Traditional) <input id="words" type="number" min="0" value="0"></label>
 <label>Simplified Chinese review words <input id="review" type="number" min="0" value="0"></label>
@@ -34,6 +34,14 @@
 <p class="total" id="total">Estimated total: US$0</p>
 <p class="muted" id="detail"></p>
 <button type="submit">Email this pilot brief</button>
+<div id="quote-draft" hidden>
+<p id="quote-draft-status" class="muted" role="status">Draft prepared, not sent. Send it from your mail app or copy it into webmail addressed to hello@hankloc.com.</p>
+<p><a id="quote-draft-link" class="btn2">Open email draft again</a></p>
+<label for="quote-draft-copy">Copyable email draft (recipient, subject and brief)</label>
+<textarea id="quote-draft-copy" rows="7" readonly></textarea>
+<button id="quote-draft-copy-button" type="button">Copy email draft</button>
+<p id="quote-copy-status" class="muted" role="status"></p>
+</div>
 <p class="muted">Fixed-price trial and Verify are paid by PayPal. Enterprise production is invoiced for Wise payment after written confirmation. Never pay an unlock fee.</p>
 </form>
 <p><a href="/b2b/?utm_source=enterprise-pilot">B2B matching</a> · <a href="/white-label/?utm_source=enterprise-pilot">White-label production</a> · <a href="https://hankloc.com/store/?utm_source=locrank-enterprise-pilot">Digital products</a></p>
@@ -52,10 +60,30 @@ function calc(){
 ids.forEach(function(id){document.getElementById(id).addEventListener('input',calc);document.getElementById(id).addEventListener('change',calc)});
 calc();
 document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){if(typeof gtag==='function')gtag('event',a.dataset.ev,{source:'enterprise-pilot'})})});
+function prepareQuoteDraft(subject,body){
+ var href='mailto:hello@hankloc.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ document.getElementById('quote-draft-link').href=href;
+ document.getElementById('quote-draft-copy').value='To: hello@hankloc.com\nSubject: '+subject+'\n\n'+body;
+ document.getElementById('quote-copy-status').textContent='';
+ document.getElementById('quote-draft').hidden=false;
+ return href;
+}
+var quoteCopy=document.getElementById('quote-draft-copy');
+document.getElementById('quote-draft-copy-button').addEventListener('click',function(){
+ var status=document.getElementById('quote-copy-status');
+ if(typeof navigator!=='undefined'&&navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(quoteCopy.value).then(function(){status.textContent='Draft copied. Paste it into your email app and send.';},selectDraft);
+ }else{selectDraft();}
+ function selectDraft(){quoteCopy.focus();quoteCopy.select();status.textContent='Draft selected. Use your device’s Copy command, then paste into your email app.';}
+});
+document.getElementById('pilot').addEventListener('input',function(e){
+ if(e.target===quoteCopy)return;
+ document.getElementById('quote-draft').hidden=true;
+});
 document.getElementById('pilot').addEventListener('submit',function(e){e.preventDefault();var c=calc();
  var body='LocRank enterprise pilot brief\nEstimate: US$'+c.lo.toFixed(2)+' to US$'+c.hi.toFixed(2)+' (non-binding)\nTranslation words: '+n('words')+'\nReview words: '+n('review')+'\nSubtitle minutes: '+n('minutes')+'\nVideos: '+n('videos')+'\nVerify: '+(document.getElementById('verify').checked?'yes':'no')+'\nDeadline: '+document.getElementById('deadline').value+'\nBudget: '+document.getElementById('budget').value+'\nBrief: '+document.getElementById('brief').value;
  if(typeof gtag==='function')gtag('event','enterprise_pilot_brief',{value:c.lo});
- location.href='mailto:hello@hankloc.com?subject='+encodeURIComponent('LocRank enterprise pilot brief')+'&body='+encodeURIComponent(body);});
+ location.href=prepareQuoteDraft('LocRank enterprise pilot brief',body);});
 </script>
 <script src="/assets/locrank-design.js?v=3" defer></script>
 </body></html>
