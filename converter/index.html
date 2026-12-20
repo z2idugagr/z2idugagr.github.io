@@ -296,7 +296,7 @@ document.getElementById("go").addEventListener("click", function () {
   var hits = document.getElementById("hits");
   var h = "";
   r.termChanges.forEach(function (c) {
-    h += '<div class="hit"><span class="w">' + esc(c.from) + '</span> → <span class="r">' + esc(c.to) + '</span> <span class="cnt">×' + c.count + '</span><br /><span class="note">' + esc(c.note) + "</span></div>";
+    h += '<div class="hit"><span class="w">' + esc(c.from) + '</span> → <span class="r">' + esc(c.to) + '</span> <span class="cnt">×' + c.count + '</span> <button type="button" class="ghost restore-term" data-from="' + esc(c.from) + '" data-to="' + esc(c.to) + '">Restore 還原此詞</button><br /><span class="note">' + esc(c.note) + "</span></div>";
   });
   var keys = Object.keys(r.charPairs);
   if (keys.length) {
@@ -369,7 +369,7 @@ function handleConverterFiles(fileList) {
       var dec = decodeLocalFile(buf);
       var converted = convertSubtitleSafe(dec.text);
       var dot = f.name.lastIndexOf(".");
-      var name = (dot > 0 ? f.name.slice(0, dot) : f.name) + "-zh-TW" + (dot > 0 ? f.name.slice(dot) : ".txt");
+      var name = convertText(dot > 0 ? f.name.slice(0, dot) : f.name).text.replace(/[\\/:*?"<>|]/g, "-") + "-zh-TW" + (dot > 0 ? f.name.slice(dot) : ".txt");
       if (!lastFile) {
         lastFile = { name: name, text: converted };
         document.getElementById("in").value = dec.text.slice(0, 20000);
@@ -439,5 +439,119 @@ document.addEventListener('click',function(e){var a=e.target.closest?e.target.cl
 <p>免費檢查台灣用詞並分享分數卡，或先看即時估價；需要成品時用 US$30 付費試單小規模驗證。</p>
 <p><a href="/share/?utm_source=demand-scale">免費檢查＋分享卡</a> · <a href="/checker/?utm_source=demand-scale">台灣用詞檢查器</a> · <a href="/quote/?utm_source=demand-scale">即時估價</a> · <a href="/trial/?utm_source=demand-scale">US$30 試單</a> · <a href="/pricing/?utm_source=demand-scale">企業方案</a></p>
 </section>
+<script data-surpass="converter-zip-custom-restore">
+(function(){
+"use strict";
+var CRC=null;
+function crc32(bytes){if(!CRC){CRC=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);CRC[n]=c>>>0;}}var crc=0xFFFFFFFF;for(var i=0;i<bytes.length;i++)crc=CRC[(crc^bytes[i])&0xFF]^(crc>>>8);return (crc^0xFFFFFFFF)>>>0;}
+function makeZip(files){
+  var enc=new TextEncoder(),chunks=[],central=[],offset=0;
+  function u16(v){return [v&255,(v>>>8)&255];}
+  function u32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];}
+  files.forEach(function(f){
+    var name=enc.encode(f.name),data=enc.encode(f.text),crc=crc32(data);
+    var local=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0));
+    chunks.push(new Uint8Array(local),name,data);
+    var cen=[].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset));
+    central.push(new Uint8Array(cen),name);
+    offset+=local.length+name.length+data.length;
+  });
+  var cenSize=central.reduce(function(s,c){return s+c.length;},0);
+  var end=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cenSize),u32(offset),u16(0)));
+  var all=chunks.concat(central,[end]),total=all.reduce(function(s,c){return s+c.length;},0),out=new Uint8Array(total),p=0;
+  all.forEach(function(c){out.set(c,p);p+=c.length;});
+  return out;
+}
+function parseCustom(raw){
+  var pairs=[],seen={};
+  String(raw||"").split(/\r?\n/).forEach(function(line){
+    line=line.trim();if(!line||line.charAt(0)==="#")return;
+    var m=line.match(/^(.+?)\s*(?:=|->|→|\t)\s*(.+)$/);if(!m)return;
+    var from=m[1].trim(),to=m[2].trim();
+    if(!from||!to||from===to||to.indexOf(from)>-1||seen[from])return;
+    seen[from]=1;pairs.push([from,to]);
+  });
+  return pairs.slice(0,200);
+}
+function applyCustom(text,pairs){
+  var count=0,out=String(text);
+  pairs.slice().sort(function(a,b){return b[0].length-a[0].length;}).forEach(function(p){
+    var parts=out.split(p[0]);if(parts.length>1){count+=parts.length-1;out=parts.join(p[1]);}
+  });
+  return {text:out,count:count};
+}
+var origConvert=window.convertText;
+if(typeof origConvert==="function"){
+  var wrapped=function(input){
+    var el=document.getElementById("customterms");
+    var pairs=parseCustom(el?el.value:"");
+    if(!pairs.length)return origConvert(input);
+    var pre=applyCustom(input,pairs),r=origConvert(pre.text),post=applyCustom(r.text,pairs);
+    r.text=post.text;r.customCount=pre.count+post.count;
+    return r;
+  };
+  try{window.convertText=wrapped;}catch(e){}
+  try{convertText=wrapped;}catch(e){}
+}
+function convertedName(name){
+  var dot=name.lastIndexOf("."),base=dot>0?name.slice(0,dot):name,ext=dot>0?name.slice(dot):".txt";
+  var conv=typeof window.convertText==="function"?window.convertText(base).text:base;
+  conv=conv.replace(/[\\/:*?"<>|]/g,"-").trim()||"converted";
+  return conv+"-zh-TW"+ext;
+}
+var zipFiles=[];
+function collect(files){
+  var list=Array.prototype.slice.call(files||[]).slice(0,20);
+  if(!list.length)return;
+  zipFiles=[];var btn=document.getElementById("zipdl");if(btn)btn.disabled=true;
+  var pending=list.filter(function(f){return f.size<=20*1024*1024;}).length;
+  if(!pending)return;
+  var used={};
+  list.forEach(function(f){
+    if(f.size>20*1024*1024)return;
+    f.arrayBuffer().then(function(buf){
+      var dec=decodeLocalFile(buf),converted=convertSubtitleSafe(dec.text),name=convertedName(f.name);
+      if(used[name]){var d=name.lastIndexOf(".");name=name.slice(0,d)+"-"+(++used[name])+name.slice(d);}else used[name]=1;
+      zipFiles.push({name:name,text:converted});
+      if(--pending<=0&&btn){btn.disabled=false;btn.textContent="Download all "+zipFiles.length+" converted files (.zip) 一次下載全部 ZIP";}
+    }).catch(function(){if(--pending<=0&&btn&&zipFiles.length)btn.disabled=false;});
+  });
+}
+function init(){
+  var anchor=document.getElementById("filesummary");if(!anchor||document.getElementById("customterms"))return;
+  var panel=document.createElement("div");
+  panel.style.cssText="margin:14px 0;padding:14px;border:1px solid #d7e3e0;border-radius:14px;line-height:1.7";
+  panel.innerHTML='<strong>Custom terms 自訂詞彙</strong> <span style="opacity:.8">One per line: source = target. Applied before and after the built-in dictionary, saved only in this browser. 每行一組，優先於內建詞庫，只存在你的瀏覽器。</span>'
+    +'<textarea id="customterms" rows="3" style="width:100%;margin-top:8px" placeholder="視頻 = 影音&#10;軟件 = 程式"></textarea>'
+    +'<div style="margin-top:8px"><button type="button" class="ghost" id="zipdl" disabled>Download all converted files (.zip) 一次下載全部 ZIP</button> '
+    +'<span style="opacity:.8">Batch filenames are converted too. 批次檔名也會轉換。In the swap list below, Restore puts a term back. 下方替換清單可逐詞還原。</span></div>';
+  anchor.parentNode.insertBefore(panel,anchor.nextSibling);
+  var ta=document.getElementById("customterms");
+  try{ta.value=localStorage.getItem("lr-custom-terms")||"";}catch(e){}
+  ta.addEventListener("input",function(){try{localStorage.setItem("lr-custom-terms",ta.value);}catch(e){}});
+  document.getElementById("zipdl").addEventListener("click",function(){
+    if(!zipFiles.length)return;
+    var blob=new Blob([makeZip(zipFiles)],{type:"application/zip"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="locrank-converted-zh-TW.zip";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    if(typeof gtag==="function")gtag("event","converter_file_download",{zip:1,files:zipFiles.length});
+  });
+  var filein=document.getElementById("filein");
+  if(filein)filein.addEventListener("change",function(e){collect(e.target.files);});
+  document.addEventListener("drop",function(e){if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length)collect(e.dataTransfer.files);});
+  var hits=document.getElementById("hits");
+  if(hits)hits.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest(".restore-term"):null;if(!b)return;
+    var out=document.getElementById("out");
+    if(out&&b.dataset.to)out.textContent=out.textContent.split(b.dataset.to).join(b.dataset.from);
+    b.disabled=true;b.textContent="Restored 已還原";
+    if(typeof gtag==="function")gtag("event","converter_term_restore",{});
+  });
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+window.__surpassConverter={makeZip:makeZip,parseCustom:parseCustom,applyCustom:applyCustom,crc32:crc32,convertedName:convertedName};
+})();
+</script>
 <script>(function(){var q=new URLSearchParams(location.search);function ev(e){try{fetch('https://locrank-checker-api.z2idugagr.workers.dev/v1/share/event',{method:'POST',headers:{'content-type':'application/json'},keepalive:true,body:JSON.stringify({event:e,tool:'converter',utm_source:q.get('utm_source')||undefined,utm_medium:q.get('utm_medium')||undefined,utm_campaign:q.get('utm_campaign')||undefined})}).catch(function(){})}catch(_){}}ev('page_landing');var useEvents=['converter_file_convert','converter_file_download'];var orig=window.gtag;if(typeof orig==='function'){window.gtag=function(){try{if(arguments[0]==='event'&&useEvents.indexOf(arguments[1])>-1)ev('tool_use')}catch(_){}return orig.apply(this,arguments)}}})();</script></body>
 </html>
