@@ -70,7 +70,11 @@ const base = "http://127.0.0.1:8147";
    await page.goto(base + "/portfolio/short-video/", { waitUntil: "domcontentloaded" });
    await page.getByRole("link", { name: "Video inquiry", exact: true }).click();
    assert.equal(new URL(page.url()).hash, "#video-inquiry");
-   assert.equal(await page.locator("video").count(), 4);
+   assert.equal(await page.locator("video").count(), 5);
+   for (const id of ["beauty-reel","wedding-editing","real-estate","demo-reel","technology-product"]) {
+    assert.equal(await page.locator("#" + id + " video").count(), 1);
+   }
+   assert.equal(await page.locator("#technology-product video source").getAttribute("src"), "media/technology-sound-in-motion.mp4");
    assert.equal(await page.locator("video[autoplay]").count(), 0);
    const synthetic = "Synthetic video project: test 繁中 & scope?";
    await page.locator("#video-platform").fill("Instagram 9:16");
@@ -88,7 +92,7 @@ const base = "http://127.0.0.1:8147";
    assert.equal(await page.locator("#video-draft-copy").evaluate(e => e.selectionEnd-e.selectionStart), brief.length);
    await page.locator("#video-details").fill("New scope");
    assert.equal(await page.locator("#video-draft").isVisible(), false);
-   console.log("PASS", width, "video portfolio: four native videos, inquiry navigation, draft, copy fallback and reset");
+   console.log("PASS", width, "video portfolio: five native videos including technology sample, inquiry navigation, draft, copy fallback and reset");
    await context.close();
   }
  } finally { await browser.close(); }
