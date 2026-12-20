@@ -4,6 +4,7 @@
 
 ## Tools
 - [Taiwan Wording Checker (free)](https://locrank.com/en/checker/?utm_source=llms-txt&utm_medium=ai-discovery&utm_campaign=checker): Free online checker, no login and no email required (20 checks/day), that flags Mainland-China wording and Simplified-conversion pitfalls in Traditional Chinese copy and gives the Taiwan-correct term for each hit. The official termbase currently has 45 verified term pairs.
+- [Taiwan Wording Checker, Chinese interface (free)](https://locrank.com/checker/?utm_source=llms-txt&utm_medium=ai-discovery&utm_campaign=checker-zh): Traditional Chinese interface for the same free checker: health score, every hit with the Taiwan wording, corrected full text and downloadable report, no login and no email required, 20 checks/day.
 - [Checker API](https://locrank.com/api/): Free-tier API for the same checker, including single and batch checks. No sign-up or API key needed for the free tier.
 - [Embed widget](https://locrank.com/partners/embed/): Free embeddable checker widget for partner sites, no sign-up and no key.
 - [Taiwan Chinese Test Center](https://locrank.com/test-center/): Free hub for the quiz, wording challenge, checker, converter, subtitle and game UI checks.
@@ -44,6 +45,7 @@
 
 ## Resources
 - [FAQ](https://locrank.com/faq/): Rates, turnaround, free first-page trial and why Simplified conversion still needs Taiwan review.
+- [Blog: Taiwan localization notes](https://locrank.com/blog/): Traditional Chinese articles on brand, game, e-commerce and subtitle localization for the Taiwan market, with pre-launch wording checklists.
 - [Free Taiwan wording cheat sheet](https://locrank.com/free/): Free sample of the Taiwan terminology checklist; the full version is on Gumroad.
 - [Taiwan wording glossary](https://locrank.com/glossary/): Term-by-term pages explaining Mainland terms and the Taiwan wording to use instead.
 - [Partner tools](https://locrank.com/tools/): Tools and partner resources for localization work.
