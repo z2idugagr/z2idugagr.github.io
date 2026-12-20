@@ -149,6 +149,13 @@ section{padding:44px 0}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;
 @media(max-width:480px){.lr-quote td{font-size:12px;padding:5px 2px}.lr-quote input[type=number]{width:58px}}.msg.me{background:color-mix(in srgb,var(--accent) 20%,var(--panel))}.quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:900px){.toolgrid,.grid,.checker{grid-template-columns:1fr}nav .links{display:none}.hero{padding-top:46px}.search{border-radius:22px;flex-direction:column}.search .btn{justify-content:center}.dash{grid-template-columns:1fr}.metric{grid-template-columns:105px 1fr 40px}}
+.checker>.card,.dash>div,.toolgrid>.card{min-width:0;overflow-wrap:anywhere}
+#hitList .tablewrap,.controls select{max-width:100%}
+#hitList table{display:table;overflow-wrap:normal}
+@media(min-width:901px) and (max-width:1210px){.dash{grid-template-columns:1fr}}
+#inqForm label{min-width:0}#inqForm .row{margin:18px 0 8px}#inqForm p.muted{margin:6px 0;font-size:.93rem}#inqForm a{text-decoration:underline}
+#inquiry,#check{scroll-margin-top:85px}
+@media(max-width:900px){#inquiry,#check{scroll-margin-top:185px}}
 </style><link rel="stylesheet" href="/assets/locrank-design.css?v=3">
 <script defer src="/assets/locrank-design.js?v=3"></script>
 </head><body><a href="#check" class="btn" style="position:absolute;left:-9999px" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">Skip to free check</a>
@@ -227,7 +234,11 @@ section{padding:44px 0}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;
 <label>Budget<input id="inqBudget" placeholder="e.g. US$500" style="width:100%"></label>
 <label>Email<input id="inqEmail" type="email" required placeholder="you@company.com" style="width:100%"></label>
 <label>Brief<input id="inqBrief" placeholder="Goal, languages, links" style="width:100%"></label></div>
-<p class="row"><button class="btn primary" type="submit">Send inquiry</button><span class="muted" id="inqMsg" aria-live="polite"></span></p></form></section>
+<p class="row"><button class="btn primary" type="submit">Open email draft</button>
+<button class="btn" type="button" id="copyInquiry">Copy inquiry</button></p>
+<p class="muted">Send the draft from your mail app, or paste the copied text into an email to <a href="mailto:hello@hankloc.com">hello@hankloc.com</a>.</p>
+<p class="muted" id="inqMsg" role="status"></p>
+<textarea id="inqManual" aria-label="Inquiry text to copy" readonly hidden rows="6"></textarea></form></section>
 </main>
 
 <footer><div class="wrap"><p>LocRank - Localization QA, content checks and white-label support for brands entering Asia.</p>
@@ -379,7 +390,7 @@ function renderCheck(d,sourceLabel){
    +(d&&d.termbase_version?' · termbase '+safe(d.termbase_version):'')
    +(d&&d.degraded?' · rules layer only, semantic review is Verify':'');
  $('#hitList').innerHTML=hits.length
-  ?'<div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Found</th><th>Taiwan wording</th><th>Level</th><th>Category</th><th>Note</th></tr></thead><tbody>'
+  ?'<div class="tablewrap" tabindex="0" role="region" aria-label="Wording suggestions" style="margin-top:14px"><table><thead><tr><th>Found</th><th>Taiwan wording</th><th>Level</th><th>Category</th><th>Note</th></tr></thead><tbody>'
    +hits.map(h=>'<tr><td>'+esc(safe(h&&h.found,'-'))+'</td><td>'+esc(safe(h&&h.suggest,'Check context'))+'</td><td>'+esc(safe(h&&h.severity,'-'))+'</td><td>'+esc(safe(h&&h.category,'Uncategorized'))+'</td><td>'+esc(safe(h&&h.note,''))+'</td></tr>').join('')
    +'</tbody></table></div>'
   :'<p class="muted">No known wording issues found. That is not a guarantee of full correctness.</p>';
@@ -389,7 +400,7 @@ function localCheck(text){
  let fixed=text;const hits=[];
  for(const[a,b]of terms){let i=fixed.indexOf(a);while(i!==-1){hits.push({found:a,suggest:b,severity:'S2',category:'Local sample',note:'API unreachable, local sample only'});fixed=fixed.slice(0,i)+b+fixed.slice(i+a.length);i=fixed.indexOf(a,i+b.length)}}
  if(/點擊主菜單|主菜單/.test(text))hits.push({found:'菜單',suggest:'選單',severity:'S2',category:'Local sample',note:'UI menu context'});
- if(/產品質量|質量很好/.test(text))hits.push({found:'質量',suggest:'品質',severity:'S2',category:'Local sample',note:'Product quality context'});
+ if(/(?:產品|商品|影片|軟體|服務|畫面)的?質量/.test(fixed))hits.push({found:'質量',suggest:'品質',severity:'S2',category:'Local sample',note:'Product quality context'});
  return {hits,corrected_text:fixed,summary:{score:Math.max(0,100-hits.length*4),severity_counts:{S1:0,S2:hits.length,S3:0},category_counts:hits.length?{'Local sample':hits.length}:{}},degraded:true};
 }
 $('#run').onclick=async()=>{
@@ -494,13 +505,54 @@ $('#chatForm').onsubmit=e=>{e.preventDefault();const m=$('#chatInput').value.tri
 $$('[data-quick]').forEach(b=>b.onclick=()=>askSupport(b.dataset.quick));
 
 /* ---------- Enterprise inquiry ---------- */
-$('#inqForm').onsubmit=e=>{
- e.preventDefault();
- const body=['Service: '+safe($('#inqType').value,''),'Volume: '+safe($('#inqVol').value,''),'Deadline: '+safe($('#inqDue').value,''),'Budget: '+safe($('#inqBudget').value,''),'Email: '+safe($('#inqEmail').value,''),'Brief: '+safe($('#inqBrief').value,'')].join('\n');
- if(new URLSearchParams(location.search).get('test')==='1'){$('#inqMsg').textContent='Internal test passed: inquiry validated locally, no email sent, no CRM record, no order created. Payment links are read-only checks.';return}
- $('#inqMsg').textContent='Opening your mail app with the inquiry ready to send.';
- location.href='mailto:hello@hankloc.com?subject='+encodeURIComponent('LocRank enterprise inquiry')+'&body='+encodeURIComponent(body);
-};
+(() => {
+ const form = document.getElementById('inqForm');
+ const testMode = new URLSearchParams(location.search).get('test') === '1';
+ const message = form.querySelector('#inqMsg');
+ const manual = form.querySelector('#inqManual');
+ const value = id => form.querySelector('#' + id).value.trim();
+ const body = () => [
+  'Service: ' + value('inqType'),
+  'Volume: ' + value('inqVol'),
+  'Deadline: ' + value('inqDue'),
+  'Budget: ' + value('inqBudget'),
+  'Email: ' + value('inqEmail'),
+  'Brief: ' + value('inqBrief')
+ ].join('\n');
+ function resetDraft() {
+  manual.hidden = true;
+  manual.value = '';
+  message.textContent = '';
+ }
+ form.addEventListener('input', resetDraft);
+ form.querySelector('#copyInquiry').addEventListener('click', async () => {
+  if (!form.reportValidity()) return;
+  resetDraft();
+  const text = body();
+  try {
+   await navigator.clipboard.writeText(text);
+   if (text === body()) message.textContent = 'Copied. Paste the text into your email and send it to hello@hankloc.com.';
+  } catch {
+   if (text !== body()) return;
+   message.textContent = 'Copy the selected text below and email it to hello@hankloc.com.';
+   manual.value = text;
+   manual.hidden = false;
+   manual.focus();
+   manual.select();
+  }
+ });
+ form.addEventListener('submit', e => {
+  e.preventDefault();
+  resetDraft();
+  if (testMode) {
+   message.textContent = 'Internal test passed: inquiry validated locally, no email sent, no CRM record, no order created. Payment links are read-only checks.';
+   return;
+  }
+  const subject = 'LocRank enterprise inquiry';
+  message.textContent = 'If no draft opens or text is missing, use Copy inquiry.';
+  location.href = 'mailto:hello@hankloc.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body());
+ });
+})();
 $('#run').click();
 </script>
 <section data-lr-batch100="1" style="max-width:880px;margin:32px auto;padding:20px;border:1px solid #d7e3e3;border-radius:14px;font-family:system-ui,sans-serif"><h2>下一步：免費檢查、即時估價、付費試單</h2><p>先用免費工具確認台灣用詞品質，再依字數與交期取得估價；範圍確認後可用 US$30 試單驗證交付品質。</p><p><a href="/share/?utm_source=gsc-batch100">免費品質檢查與分享卡</a> · <a href="/checker/?utm_source=gsc-batch100">台灣用詞檢查器</a> · <a href="/quote/?utm_source=gsc-batch100">即時估價</a> · <a href="/trial/?utm_source=gsc-batch100">US$30 付費試單</a></p></section></body></html>
