@@ -3,12 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>簡轉繁台灣用詞免費轉換器｜簡體轉台灣繁體｜LocRank</title>
-<meta name="description" content="免費線上轉換器：貼上簡體或大陸用詞文字，先做字級簡轉繁（2,740 字標準對照），再換成台灣用詞（141 組詞庫）。每次替換都列出來給你核對，轉換全在瀏覽器本機進行。" />
+<title>簡轉繁台灣用詞轉換器｜SRT 字幕與 txt 檔案免費轉換｜LocRank</title>
+<meta name="description" content="免費簡轉繁台灣用詞轉換器：貼上文字或上傳 SRT、VTT、txt 檔案，簡體轉台灣繁體並換成台灣說法，時間軸不動，全部在本機瀏覽器完成，不上傳。" />
 <script type="text/javascript">
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zju3bk7mj0");
 </script>
 <link rel="canonical" href="https://locrank.com/converter/" />
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://locrank.com/converter/" />
+<link rel="alternate" hreflang="x-default" href="https://locrank.com/converter/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="LocRank" />
 <meta property="og:title" content="簡轉繁台灣用詞免費轉換器｜LocRank" />
@@ -67,6 +69,12 @@
   <div class="honest"><strong>Honest limits 先講清楚：</strong> this tool now does two passes — (1) character-level Simplified→Traditional conversion (2,740 standard character mappings) and (2) a Taiwan wording swap against a 141-term dictionary. It is still <strong>not a translation and not a human review</strong>: characters with more than one Traditional form follow the standard mapping, and the wording pass then fixes common phrases （头发 converts character-by-character to 頭發， and the wording pass corrects it to 頭髮）, sentence structure and tone stay untouched, and terms outside the dictionary keep their Mainland wording. Wording is only the first pass: publish-ready copy still needs a human localization review. 這是字級＋詞彙層的轉換助手，改不到的語感與句構，仍需真人在地化。</div>
 
   <textarea id="in" placeholder="貼上簡體字或大陸用詞的中文文案……"></textarea>
+  <div class="row" style="margin-top:10px">
+    <label for="filein" style="font-size:.95rem">或上傳檔案（.srt / .vtt / .txt，本機處理不上傳，字幕時間軸保持不變）：</label>
+    <input type="file" id="filein" accept=".srt,.vtt,.txt,text/plain" />
+    <button class="ghost" id="dl" disabled>Download converted file 下載轉換後檔案</button>
+  </div>
+  <div class="summary" id="filesummary"></div>
   <div class="row">
     <button class="primary" id="go">Convert 轉換</button>
     <button class="ghost" id="copy">Copy result 複製結果</button>
@@ -297,6 +305,50 @@ document.getElementById("go").addEventListener("click", function () {
   }
   hits.innerHTML = h;
   hits.style.display = h ? "block" : "none";
+});
+
+var lastFile = null;
+function convertSubtitleSafe(text) {
+  return text.split(/\r?\n/).map(function (line) {
+    if (/^\d+$/.test(line.trim())) return line;
+    if (/-->/.test(line)) return line;
+    if (/^WEBVTT/.test(line)) return line;
+    if (/^\d{2}:\d{2}[:.]/.test(line.trim())) return line;
+    return convertText(line).text;
+  }).join("\n");
+}
+document.getElementById("filein").addEventListener("change", function (e) {
+  var f = e.target.files && e.target.files[0];
+  if (!f) return;
+  if (f.size > 5 * 1024 * 1024) { document.getElementById("filesummary").textContent = "File too large (max 5 MB). 檔案超過 5 MB，請分段處理。"; document.getElementById("filesummary").style.display = "block"; return; }
+  var reader = new FileReader();
+  reader.onload = function () {
+    var raw = String(reader.result || "");
+    var converted = convertSubtitleSafe(raw);
+    var dot = f.name.lastIndexOf(".");
+    var name = (dot > 0 ? f.name.slice(0, dot) : f.name) + "-zh-TW" + (dot > 0 ? f.name.slice(dot) : ".txt");
+    lastFile = { name: name, text: converted };
+    document.getElementById("in").value = raw.slice(0, 20000);
+    var outEl = document.getElementById("out");
+    outEl.textContent = converted.slice(0, 20000);
+    outEl.style.display = "block";
+    var fs = document.getElementById("filesummary");
+    fs.textContent = "Converted locally: " + f.name + " -> " + name + " (" + raw.length + " chars). Timecodes and cue numbers unchanged. 已在本機轉換，時間軸與編號未更動。";
+    fs.style.display = "block";
+    document.getElementById("dl").disabled = false;
+    if (typeof gtag === "function") gtag("event", "converter_file_convert", { file_ext: (dot > 0 ? f.name.slice(dot + 1) : "txt") });
+  };
+  reader.readAsText(f, "UTF-8");
+});
+document.getElementById("dl").addEventListener("click", function () {
+  if (!lastFile) return;
+  var blob = new Blob([lastFile.text], { type: "text/plain;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = lastFile.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  if (typeof gtag === "function") gtag("event", "converter_file_download", {});
 });
 document.getElementById("copy").addEventListener("click", function () {
   var outEl = document.getElementById("out");

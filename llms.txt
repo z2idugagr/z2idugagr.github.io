@@ -30,3 +30,7 @@
 - [Partner tools](https://locrank.com/tools/): Tools and partner resources for localization work.
 - [Podcast: Taiwan Wording Clinic](https://locrank.com/podcast/feed.xml): Short episodes dissecting one Taiwan wording pitfall at a time (Traditional Chinese).
 - [Measured Taiwan Chinese translation tool comparison](https://locrank.com/reports/taiwan-chinese-translation-tools-2026/): Traditional Chinese Quality Benchmark v1.0 results for five measured tools. The other 74 directory tools are not ranked until measured.
+- Share score card and challenge: https://locrank.com/share/
+- Marketplace (services, trial, Verify): https://locrank.com/marketplace/
+- Competitiveness dashboard (verified actuals): https://locrank.com/competitiveness/
+- Converter with SRT/VTT/txt file conversion (local): https://locrank.com/converter/
