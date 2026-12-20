@@ -5,7 +5,7 @@ const base = "http://127.0.0.1:8147";
 (async () => {
  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true, args: ["--disable-dev-shm-usage", "--disable-external-intent-requests"] });
  try {
-  for (const width of [390, 1440]) {
+  for (const width of [390, 768, 1440]) {
    const context = await browser.newContext({ viewport: { width, height: 900 } });
    await context.route("**/*", route => route.request().url().startsWith(base + "/") ? route.continue() : route.abort());
    await context.addInitScript(() => Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true }));
@@ -15,7 +15,21 @@ const base = "http://127.0.0.1:8147";
     const box = await locator.boundingBox();
     assert(box && box.width > 0 && box.x >= -1 && box.x + box.width <= width + 1, "control fits viewport");
    };
-   for (const [url, button] of [["/pricing/", "Open email with my inquiry"], ["/enterprise-pilot/", "Email this pilot brief"]]) {
+   await page.goto(base + "/b2b/");
+   const volume = page.locator("#d-vol");
+   const estimate = page.getByRole("button", { name: "Match and estimate" });
+   for (const value of ["0", "-1", ""]) {
+    await volume.fill(value);
+    await estimate.click();
+    assert.equal(await page.locator("#d-result").innerText(), "");
+   }
+   await volume.fill("5");
+   await page.selectOption("#d-cat", "subtitles");
+   await estimate.click();
+   assert.match(await page.locator("#d-result").innerText(), /US\$30 to US\$30/);
+   assert.equal(await page.locator("#d-result a").getAttribute("target"), "_blank");
+   console.log("PASS B2B", width);
+   for (const [url, button] of [["/pricing/", "Prepare inquiry draft"], ["/enterprise-pilot/", "Prepare pilot draft"]]) {
     await page.goto(base + url, { waitUntil: "domcontentloaded" });
     const text = "Synthetic QA only: test 繁中 & ampersand?";
     await page.locator("#brief").fill(text);
@@ -29,6 +43,9 @@ const base = "http://127.0.0.1:8147";
     await inside(submit);
     await submit.click();
     await page.locator("#quote-draft").waitFor({ state: "visible" });
+    assert.equal(page.url(), base + url);
+    assert.equal(await page.locator("#quote-draft-link").getAttribute("target"), "_blank");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "quote-draft-link");
     const draft = await page.locator("#quote-draft-copy").inputValue();
     assert(draft.includes("To: hello@hankloc.com") && draft.includes(text));
     assert(decodeURIComponent(await page.locator("#quote-draft-link").getAttribute("href")).includes(text));
