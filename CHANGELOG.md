@@ -29,3 +29,6 @@
 
 ## GitHub platform delivery
 - Extended the existing receipt workflow with guarded HUB checks and scheduled recovery. Public runner status is separate from agent activity.
+
+## Receipt ordering
+- HUB checks use START as the only automated receipt. Preserve the original receipt for other engineering issues. See #25 for the previous race.
