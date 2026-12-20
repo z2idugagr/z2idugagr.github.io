@@ -165,26 +165,12 @@ section{padding:44px 0}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;
 
 <main class="wrap" id="top">
 <div class="hero"><div class="eyebrow">Localization QA · Asia market entry</div>
-<h1>Find the right tool. <span class="grad">Check content before it ships.</span></h1>
-<p class="lede">Search the full LocRank index of 79 localization tools, compare measured scores side by side, then run a free Taiwan wording check with a public Quality Score method.</p>
+<h1>Localization QA for brands entering Asia. <span class="grad">Check content before it ships.</span></h1>
+<p class="lede">Enterprise localization QA, human Verify reports, white-label production and a free Taiwan wording check with a public Quality Score method. Tool rankings live in their own section below.</p>
 <form class="search" id="heroSearch" role="search"><input id="heroQ" aria-label="Search tools" placeholder="Search 79 tools by name, category, tag or use case..."><button class="btn primary" type="submit">Search tools</button></form>
 <p class="row" style="justify-content:center;margin:22px 0"><a class="btn primary" href="#check" style="font-size:17px;padding:13px 24px">Run free quality check</a><a class="btn" href="#inquiry" style="font-size:17px;padding:13px 24px">Enterprise inquiry</a></p><div class="chips"><span class="chip">79 tools indexed</span><span class="chip">5 measured scores, rest unrated</span><span class="chip">45 official terms</span><span class="chip">83 language pages</span><span class="chip">Score cannot be bought</span></div></div>
 
-<section id="tools"><h2>Localization tool index</h2>
-<p class="sub">Benchmarked tools rank first by measured score. A missing score means not yet measured, never a guessed number. Select up to three tools to compare side by side.</p>
-<div class="controls">
-<input type="search" id="toolQ" aria-label="Search tools" placeholder="Search name, vendor, tag, best for...">
-<select id="catSel" aria-label="Category"><option value="all">All categories</option></select>
-<select id="sortSel" aria-label="Sort"><option value="rank">Sort: rank</option><option value="score">Sort: measured score</option><option value="name">Sort: name A to Z</option></select>
-<label><input type="checkbox" id="testedOnly"> Benchmarked only</label>
-<span class="muted" id="toolCount" aria-live="polite">Loading the index...</span>
-</div>
-<div class="chips" id="catChips" style="justify-content:flex-start;margin-bottom:18px"></div>
-<div class="toolgrid" id="toolGrid" aria-live="polite"><p class="muted">Loading the index...</p></div>
-<p class="row" style="justify-content:center;margin-top:20px"><button class="btn" id="prevPage">Previous</button><span class="muted" id="pageInfo" aria-live="polite"></span><button class="btn" id="nextPage">Next</button><button class="btn" id="showMore">Show more</button></p><div id="compareBox" style="margin-top:26px"></div>
-<p class="muted" style="margin-top:16px">Scores: Traditional Chinese Quality Benchmark v1.0, run 2026-11-21. AI and LLM engines received one shared neutral prompt; machine translation engines received the source text directly. <a href="https://locrank.com/directory/">Open the full directory</a></p>
-</section>
-
+<section id="proof"><h2>Proof, not promises</h2><div class="grid"><article class="card"><h3>Measured benchmark</h3><p>5 of 79 tools measured on one dated corpus; the other 74 stay unrated until tested. No invented scores.</p><p><a href="/reports/taiwan-chinese-translation-tools-2026/">Read the report</a></p></article><article class="card"><h3>Free quality check</h3><p>45 official Taiwan wording terms with context guards, reproducible Quality Score, text checked live.</p><p><a href="#check">Run it now</a></p></article><article class="card"><h3>Instant quote path</h3><p>Transparent prices, editable quote table in AI support, human written confirmation before any payment.</p><p><a href="/pricing/">See pricing</a> · <a href="/marketplace/">Marketplace</a></p></article></div></section>
 <section id="check"><h2>Try the check</h2><p class="sub">Live check via the LocRank API, full official termbase (45 terms) with context guards. Correct usage such as a restaurant menu or the mass of an object is protected, not flagged.</p>
 <div class="checker">
 <div class="card"><label for="txt"><strong>Your copy</strong></label>
@@ -216,6 +202,22 @@ section{padding:44px 0}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.035em;
 <article class="card"><h3>Paid trial</h3><div class="price" id="priceTrial">US$30</div><p>One scoped trial, written confirmation before work.</p><a class="btn" href="https://locrank.com/trial/">Trial details</a></article>
 <article class="card"><h3>Verify</h3><div class="price" id="priceVerify">US$149</div><p>Human quality review with report.</p><a class="btn primary" href="https://locrank.com/verify-sample/">Verify</a></article></div>
 <p class="muted" id="priceSource">Pricing source: LocRank pricing API (same source as AI support). Fixed prices by PayPal. Enterprise projects by Wise invoice. Scope and price confirmed in writing before payment.</p></section>
+
+<section id="tools"><h2>Localization tool index</h2>
+<p class="sub">Benchmarked tools rank first by measured score. A missing score means not yet measured, never a guessed number. Select up to three tools to compare side by side.</p>
+<div class="controls">
+<input type="search" id="toolQ" aria-label="Search tools" placeholder="Search name, vendor, tag, best for...">
+<select id="catSel" aria-label="Category"><option value="all">All categories</option></select>
+<select id="sortSel" aria-label="Sort"><option value="rank">Sort: rank</option><option value="score">Sort: measured score</option><option value="name">Sort: name A to Z</option></select>
+<label><input type="checkbox" id="testedOnly"> Benchmarked only</label>
+<span class="muted" id="toolCount" aria-live="polite">Loading the index...</span>
+</div>
+<div class="chips" id="catChips" style="justify-content:flex-start;margin-bottom:18px"></div>
+<div class="toolgrid" id="toolGrid" aria-live="polite"><p class="muted">Loading the index...</p></div>
+<p class="row" style="justify-content:center;margin-top:20px"><button class="btn" id="prevPage">Previous</button><span class="muted" id="pageInfo" aria-live="polite"></span><button class="btn" id="nextPage">Next</button><button class="btn" id="showMore">Show more</button></p><div id="compareBox" style="margin-top:26px"></div>
+<p class="muted" style="margin-top:16px">Scores: Traditional Chinese Quality Benchmark v1.0, run 2026-11-21. AI and LLM engines received one shared neutral prompt; machine translation engines received the source text directly. <a href="https://locrank.com/directory/">Open the full directory</a></p>
+</section>
+
 
 <section id="inquiry"><h2>Enterprise inquiry</h2><p class="sub">Tell us type, volume, deadline and budget. We confirm scope and price in writing before any payment.</p>
 <form class="card" id="inqForm"><div class="grid" style="margin:0">
