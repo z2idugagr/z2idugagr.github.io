@@ -32,3 +32,6 @@
 
 ## Receipt ordering
 - HUB checks use START as the only automated receipt. Preserve the original receipt for other engineering issues. See #25 for the previous race.
+
+## Continuity
+- Add durable role holds, opt-in Codex quota reads, recovery dispatch and automated queue policy checks. Recovery stays every two hours at odd UTC hours, minute 57.
