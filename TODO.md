@@ -1,4 +1,5 @@
 # Next session
+- Check missing URL reports for links worth restoring. Compare 28-day search clicks and verified orders after release.
 - P0 Check availability, form behavior and recent releases before expansion.
 - P1 Verify the Actions run and workflow permissions. Confirm no paid runners.
 - P1 Review PRs 1 and 2 against the integrated contact changes. Verify glossary scope before publishing additional deliverables or checklist counts.
