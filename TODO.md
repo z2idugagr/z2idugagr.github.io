@@ -14,3 +14,4 @@
 - Verify first scheduled queue pickup against the issue timeline and distinguish it from a bot receipt.
 - Verify provider-owned worker access and real receipt-to-start timestamps before any production rollout of #21.
 - Verify scheduled recovery and collect platform-reported starts for the central HUB task.
+- Check the next central workflow run for one route, no legacy receipt and stable terminal state.
