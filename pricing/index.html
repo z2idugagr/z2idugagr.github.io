@@ -50,7 +50,7 @@ button{background:#2dd4bf;border:0;color:#0b1715;font-weight:800;padding:13px;bo
 </section>
 
 <h2>Request a written quote</h2>
-<p class="lead">Tell us the service, volume, deadline, and budget range. We reply in writing with scope, price, and next step. This form opens your email app; nothing is charged here.</p>
+<p class="lead">Tell us the service, volume, deadline, and budget range. We reply in writing with scope, price, and next step. This form prepares an email in your mail app. Nothing is sent or charged until you take action. If your mail app does not open, copy the prepared brief into webmail.</p>
 <form id="inquiry">
 <label>Service<select id="service"><option>Enterprise B2B matching</option><option>Subscription pilot</option><option>API licensing</option><option>White-label production</option><option>Quality verification</option><option>Termbase data licensing</option></select></label>
 <label>Volume<input id="volume" placeholder="Example: 40 videos per month, or 200k API checks"></label>
@@ -58,15 +58,43 @@ button{background:#2dd4bf;border:0;color:#0b1715;font-weight:800;padding:13px;bo
 <label>Budget range<input id="budget" placeholder="Example: US$500 to 1,000 per month"></label>
 <label>Brief<textarea id="brief" rows="4" placeholder="What are you shipping, for which market, and what does success look like?"></textarea></label>
 <button type="submit">Open email with my inquiry</button>
+<div id="quote-draft" hidden>
+<p id="quote-draft-status" class="muted" role="status">Draft prepared, not sent. Send it from your mail app or copy it into webmail addressed to hello@hankloc.com.</p>
+<p><a id="quote-draft-link" class="btn2">Open email draft again</a></p>
+<label for="quote-draft-copy">Copyable email draft (recipient, subject and brief)</label>
+<textarea id="quote-draft-copy" rows="7" readonly></textarea>
+<button id="quote-draft-copy-button" type="button">Copy email draft</button>
+<p id="quote-copy-status" class="muted" role="status"></p>
+</div>
 <p class="muted">Prefer direct email: <a href="mailto:hello@hankloc.com">hello@hankloc.com</a></p>
 </form>
 </main>
 <script>
+function prepareQuoteDraft(subject,body){
+ var href='mailto:hello@hankloc.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ document.getElementById('quote-draft-link').href=href;
+ document.getElementById('quote-draft-copy').value='To: hello@hankloc.com\nSubject: '+subject+'\n\n'+body;
+ document.getElementById('quote-copy-status').textContent='';
+ document.getElementById('quote-draft').hidden=false;
+ return href;
+}
+var quoteCopy=document.getElementById('quote-draft-copy');
+document.getElementById('quote-draft-copy-button').addEventListener('click',function(){
+ var status=document.getElementById('quote-copy-status');
+ if(typeof navigator!=='undefined'&&navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(quoteCopy.value).then(function(){status.textContent='Draft copied. Paste it into your email app and send.';},selectDraft);
+ }else{selectDraft();}
+ function selectDraft(){quoteCopy.focus();quoteCopy.select();status.textContent='Draft selected. Use your device’s Copy command, then paste into your email app.';}
+});
+document.getElementById('inquiry').addEventListener('input',function(e){
+ if(e.target===quoteCopy)return;
+ document.getElementById('quote-draft').hidden=true;
+});
 document.getElementById('inquiry').addEventListener('submit',function(e){e.preventDefault();
 var s=document.getElementById('service').value;
 var body='Service: '+s+'\nVolume: '+document.getElementById('volume').value+'\nDeadline: '+document.getElementById('deadline').value+'\nBudget range: '+document.getElementById('budget').value+'\nBrief: '+document.getElementById('brief').value;
 if(typeof gtag==='function')gtag('event','pricing_inquiry',{service:s});
-location.href='mailto:hello@hankloc.com?subject='+encodeURIComponent('LocRank inquiry: '+s)+'&body='+encodeURIComponent(body);});
+location.href=prepareQuoteDraft('LocRank inquiry: '+s,body);});
 </script>
 <!-- tool-comparison-2026-12-20 -->
 <section aria-labelledby="measured-comparison-heading" style="max-width:1100px;margin:2rem auto;padding:1.25rem;border:1px solid var(--lr-border,#d7dee8);border-radius:16px">
