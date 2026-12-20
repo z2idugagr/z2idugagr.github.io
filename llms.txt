@@ -13,6 +13,7 @@
 - [SRT subtitle wording checker](https://locrank.com/srt-checker/): Free check of Traditional Chinese subtitle text for Mainland wording and Simplified residue, with cue numbers, timestamps and a corrected SRT download; no login and no email required, 20 checks/day.
 - [Game UI string table checker](https://locrank.com/game-ui-checker/): Free check of Taiwan Traditional Chinese UI string tables (CSV, JSON, key=value) with placeholders preserved and findings named by string key; no login and no email required, 20 checks/day.
 - [Steam page health check](https://locrank.com/health-check/): Free Taiwan Traditional Chinese health check for a Steam store page URL or pasted text, with score, all findings and corrected text; no login and no email required, 20 checks/day.
+- [Steam store page Taiwan wording check](https://locrank.com/steam-tc-health-check/): Paste English or Simplified Chinese Steam store copy for an in-browser Taiwan wording check with score and fix suggestions; free version shows the first 5 findings, Checker Pro (US$29 one-time) unlocks the full list and downloadable report. Text is not uploaded.
 
 - [Termbase release notes](https://locrank.com/termbase/): Version history and exact official/pending term counts.
 - [LocRank Quality Score](https://locrank.com/quality-score/): Published scoring formula and methodology for checker reports. Pending terms never count toward the score.
@@ -27,6 +28,7 @@
 - [B2B matching](https://locrank.com/b2b/): Enterprise demand and supplier matching entry. No registration fee.
 - [Marketplace](https://locrank.com/marketplace/): Localization, subtitle, game and short-video demand posting, standard-priced starting points and supplier joining. Manual matching, human confirmation before payment.
 - [Brand, media and dataset partners](https://locrank.com/partners/brand-media-dataset/): Brand verification badges, media embed and referral terms, and licensed termbase/API access; scores cannot be bought and client documents are never sold.
+- [AI content pipeline](https://locrank.com/ai-content-pipeline/): Done-for-you AI video, multilingual localisation and human QC pipeline; fixed-price pilot US$1,500 for one product line, live in two weeks from payment and brand materials.
 
 - [Retainer review](https://locrank.com/retainer/): Monthly Simplified-to-Taiwan review retainer.
 - [Gatekeeping plan](https://locrank.com/gatekeeping/): Ongoing monthly wording gatekeeping for teams shipping Traditional Chinese copy.
