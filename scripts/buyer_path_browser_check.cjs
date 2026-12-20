@@ -50,6 +50,17 @@ const base = "http://127.0.0.1:8147";
     if (url.includes("steam-store")) assert.equal(await page.locator('a[href*="tasker.com.tw"]').count(), 0);
     console.log("PASS", width, url, "visible conversion link");
    }
+   await page.goto(base + "/enterprise-pilot/", { waitUntil: "domcontentloaded" });
+   await inside(page.getByRole("link", { name: "Full trial terms" }));
+   assert.match(await page.locator("main").innerText(), /credited in full toward the first formal order/);
+   await inside(page.getByRole("link", { name: "Read the sample report" }));
+   await inside(page.getByRole("link", { name: "Agency and monthly support" }));
+   await page.goto(base + "/white-label/", { waitUntil: "domcontentloaded" });
+   await inside(page.getByRole("link", { name: "US$30 paid pilot" }));
+   await inside(page.getByRole("link", { name: "US$30 付費試單" }));
+   assert.match(await page.locator("body").innerText(), /試剪 1 支（60 秒內/);
+   assert.match(await page.locator("body").innerText(), /30 天內下首筆正式訂單/);
+   console.log("PASS", width, "published trial credit, sample and agency buyer links");
    await context.close();
   }
  } finally { await browser.close(); }
