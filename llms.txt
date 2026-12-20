@@ -17,6 +17,7 @@
 - [Game Localization Score Challenge](https://locrank.com/game-loc-score/): Free A-to-F grade and score out of 100 for Taiwan Traditional Chinese game copy (Steam/store description, patch notes, UI strings), with the top wording issues to fix first and a shareable challenge link; no login and no email required, 20 free cloud checks/day.
 - [Subtitle quality challenge](https://locrank.com/subtitle-score/): Free A-to-F grade for SRT subtitles scoring Taiwan wording (50%), reading speed in CPS (30%) and line length (20%), with a corrected SRT download and shareable challenge link; no login and no email required, 20 free cloud checks/day.
 
+- [Subtitle tools](https://locrank.com/subtitle-tools/): Free in-browser SRT/VTT converter, timeline shift and cue health check; files are never uploaded.
 - [Termbase release notes](https://locrank.com/termbase/): Version history and exact official/pending term counts.
 - [LocRank Quality Score](https://locrank.com/quality-score/): Published scoring formula and methodology for checker reports. Pending terms never count toward the score.
 - [AI translation health check](https://locrank.com/ai-check/): Paste AI-translated Traditional Chinese copy for an in-browser Taiwan wording check before publishing; text is not uploaded, and a free first-page human review can follow.
@@ -27,6 +28,7 @@
 - [English services, rates and FAQ](https://locrank.com/en/): English to Taiwan Traditional Chinese localization for brands, SaaS, and indie games.
 - [Simplified Chinese to Taiwan review](https://locrank.com/simplified-to-taiwan-review/): Review service that rewrites Simplified-converted text into natural Taiwan usage.
 - [English to Taiwan localization](https://locrank.com/english-to-taiwan-localization/): Websites, product pages, marketing copy and IT/API/UI strings localized into Taiwan Traditional Chinese, from US$0.08 per English word (minimum US$40), with a free first-page trial.
+- [Subtitle translation](https://locrank.com/subtitle/): English to Taiwan Traditional Chinese SRT subtitles (and reverse), timing aligned to speech, free 30-second sample first.
 - [Quote calculator](https://locrank.com/quote/): Instant estimate and free first-page trial request.
 - [Paid trial](https://locrank.com/trial/): US$30 paid trial edit or translation to start small before a larger order.
 - [Pricing](https://locrank.com/pricing/): Current service and product pricing, including the US$149 Verify human review tier.
@@ -41,6 +43,7 @@
 - [Gatekeeping plan](https://locrank.com/gatekeeping/): Ongoing monthly wording gatekeeping for teams shipping Traditional Chinese copy.
 
 ## Resources
+- [FAQ](https://locrank.com/faq/): Rates, turnaround, free first-page trial and why Simplified conversion still needs Taiwan review.
 - [Free Taiwan wording cheat sheet](https://locrank.com/free/): Free sample of the Taiwan terminology checklist; the full version is on Gumroad.
 - [Taiwan wording glossary](https://locrank.com/glossary/): Term-by-term pages explaining Mainland terms and the Taiwan wording to use instead.
 - [Partner tools](https://locrank.com/tools/): Tools and partner resources for localization work.
