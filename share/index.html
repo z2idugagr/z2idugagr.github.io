@@ -88,8 +88,8 @@ const API="https://locrank-checker-api.z2idugagr.workers.dev";
 const $=id=>document.getElementById(id);
 let last=null,lastBadge=null;
 const params=new URLSearchParams(location.search);
-function track(ev,score){try{fetch(API+"/v1/share/event",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({event:ev,tool:"wording",score:(score===undefined?null:score)}),keepalive:true});}catch(e){}}
-if(params.get("utm_source")==="share"||params.get("score"))track("share_landing",params.get("score")?Number(params.get("score")):null);
+function track(ev,score){try{fetch(API+"/v1/share/event",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({event:ev,tool:"wording",score:(score===undefined?null:score),utm_source:params.get("utm_source"),utm_medium:params.get("utm_medium"),utm_campaign:params.get("utm_campaign")}),keepalive:true});}catch(e){}}
+if(params.get("utm_source")||params.get("score"))track("share_landing",params.get("score")?Number(params.get("score")):null);
 const inScore=params.get("score");
 if(inScore&&/^\d{1,3}$/.test(inScore)){$("incoming").classList.remove("hidden");$("incoming").textContent="Someone shared a LocRank Quality Score of "+inScore+"/100. Run your own copy below and try to beat it.";}
 function bandOf(s){return s>=95?"A":s>=85?"B":s>=70?"C":s>=50?"D":"E";}
