@@ -17,3 +17,6 @@
 
 ## Commercial review
 - Validate B2B volume, deadline, capacity and budget before estimates. Preserve the original draft tab.
+
+## Visual design · 2026-12-21
+- Updated responsive navigation, illustrated landing pages, typography and shared content styling. No pricing or payment changes.

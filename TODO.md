@@ -9,3 +9,5 @@
 - Compare the monitored apex and www with a private read-only DNS inventory before expanding coverage.
 - Verify email app handoff on physical iOS and Android devices with and without a default mail client.
 - Test fractional subtitle and rush scenarios with sales.
+
+- Review post-release phone navigation and search landing engagement with field data when available.
