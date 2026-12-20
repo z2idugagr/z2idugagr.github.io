@@ -19,6 +19,17 @@ ready(function(){
       +'<button type="button" class="lr-theme-btn" aria-label="Toggle dark or light theme">Theme</button>'
       +'<button type="button" class="lr-support-btn">AI support</button>'
       +'<a class="lr-cta" href="/trial/">Trial US$30</a>';
+    var menu=document.createElement("button");
+    menu.type="button";
+    menu.className="lr-menu";
+    menu.setAttribute("aria-label","Menu");
+    menu.setAttribute("aria-expanded","false");
+    menu.setAttribute("aria-controls","lr-main-links");
+    nav.querySelector(".lr-links").id="lr-main-links";
+    menu.innerHTML='<svg width="20" height="16" aria-hidden="true" viewBox="0 0 20 16"><path stroke="currentColor" stroke-width="2" d="M0 2h20M0 8h20M0 14h20"/></svg>';
+    nav.insertBefore(menu,nav.querySelector(".lr-links"));
+    menu.addEventListener("click",function(){menu.setAttribute("aria-expanded",menu.getAttribute("aria-expanded")==="true"?"false":"true");});
+    nav.addEventListener("keydown",function(e){if(e.key==="Escape"&&menu.getAttribute("aria-expanded")==="true"){menu.setAttribute("aria-expanded","false");menu.focus();}});
     document.body.insertBefore(nav,document.body.firstChild);
     nav.querySelector(".lr-theme-btn").addEventListener("click",function(){
       setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");

@@ -1,0 +1,23 @@
+/* Language landing pages */
+body:has(>main>p:first-child>strong):has(.lang-switcher){background:#f2f5fc;color:#16203a}
+body>main:has(>p:first-child>strong):has(+footer),body:has(.lang-switcher)>main:has(>p:first-child>strong){box-sizing:border-box;max-width:1050px;padding:clamp(22px,5vw,64px);margin:4vw auto;border-radius:26px;background:white;color:#172036;box-shadow:0 16px 60px #2329630f;overflow-wrap:anywhere}
+body:has(.lang-switcher)>main:has(>p:first-child>strong) h1{font-size:clamp(2rem,4vw,3.4rem);line-height:1.21;text-wrap:balance;margin:16px 0}
+body:has(.lang-switcher)>main:has(>p:first-child>strong) p:first-child{color:#185f60;font-weight:750}
+body:has(.lang-switcher)>main:has(>p:first-child>strong) a{color:#125d59!important;border:1px solid #a1c6c6!important;border-radius:10px!important;padding:11px 16px!important;text-decoration:none;background:#fff}
+body:has(.lang-switcher)>main:has(>p:first-child>strong) p:has(a){display:inline-block;margin:6px 8px 6px 0}
+body:has(.lang-switcher)>main:has(>p:first-child>strong) a.primary,body:has(.lang-switcher)>main:has(>p:first-child>strong) ul+p a:first-child{color:white!important;background:#10665f!important}
+body nav.lang-switcher{max-width:1080px;box-sizing:border-box;margin:24px auto;gap:6px!important;max-height:11rem;overflow:auto;justify-content:center}
+body nav.lang-switcher a{background:#e7edf7;color:#2c4260!important;padding:6px 11px;text-decoration:none;border-radius:8px}
+body nav.lang-switcher a:is(:hover,[aria-current=page]){background:#175c61;color:white!important}
+body>nav.lang-switcher:has(~main~nav.lang-switcher){display:none!important}
+@media(min-width:960px){
+ body:has(.lang-switcher)>main:has(>p:first-child>strong){padding-inline-end: min(42vw,440px);position:relative}
+ body:has(.lang-switcher)>main:has(>p:first-child>strong):after{content:"";position:absolute;inset-inline-end:3%;top:9%;width:36%;height:82%;border-radius:20px;background:url(/horizon.svg) 67% 50%/cover}
+}
+body:has(.lang-switcher)>main:has(>p:first-child>strong) h1{font-size:clamp(1.9rem,3.25vw,2.95rem)}
+body:has(.lang-switcher)>main:has(>p:first-child>strong) ul{padding-inline-start:1.35em}
+body:has(.lang-switcher)>main:has(>p:first-child>strong) li{margin-bottom:.5em}
+body:has(.lang-switcher)>main:has(>p:first-child>strong) li::marker{color:#167a70}
+@media(max-width:959px){
+ body:has(.lang-switcher)>main:has(>p:first-child>strong):after{content:"";display:block;margin-top:24px;width:100%;aspect-ratio:2.5;border-radius:16px;background:url(/horizon.svg) 50% 48%/cover}
+}
