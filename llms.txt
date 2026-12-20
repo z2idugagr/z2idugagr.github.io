@@ -21,6 +21,8 @@
 - [LocRank Quality Score](https://locrank.com/quality-score/): Published scoring formula and methodology for checker reports. Pending terms never count toward the score.
 
 ## Services
+- [Portfolio](https://locrank.com/portfolio/): 13 service lines with work samples, published price anchors and evidence, including translation, localization review, subtitles, video, design, SEO and termbase work. Demo and own-property work is labelled as such.
+- [Inventory ordering demo](https://locrank.com/inventory-demo/): Interactive demo prototype (sample data) of an enterprise ordering and inventory system with product ordering, order management, multi-warehouse stock and shipping calculation.
 - [English services, rates and FAQ](https://locrank.com/en/): English to Taiwan Traditional Chinese localization for brands, SaaS, and indie games.
 - [Simplified Chinese to Taiwan review](https://locrank.com/simplified-to-taiwan-review/): Review service that rewrites Simplified-converted text into natural Taiwan usage.
 - [Quote calculator](https://locrank.com/quote/): Instant estimate and free first-page trial request.
