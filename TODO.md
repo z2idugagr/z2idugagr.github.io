@@ -11,3 +11,4 @@
 - Test fractional subtitle and rush scenarios with sales.
 
 - Review post-release phone navigation and search landing engagement with field data when available.
+- Verify first scheduled queue pickup against the issue timeline and distinguish it from a bot receipt.
