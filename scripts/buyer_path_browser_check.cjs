@@ -67,6 +67,28 @@ const base = "http://127.0.0.1:8147";
     if (url.includes("steam-store")) assert.equal(await page.locator('a[href*="tasker.com.tw"]').count(), 0);
     console.log("PASS", width, url, "visible conversion link");
    }
+   await page.goto(base + "/portfolio/short-video/", { waitUntil: "domcontentloaded" });
+   await page.getByRole("link", { name: "Video inquiry", exact: true }).click();
+   assert.equal(new URL(page.url()).hash, "#video-inquiry");
+   assert.equal(await page.locator("video").count(), 4);
+   assert.equal(await page.locator("video[autoplay]").count(), 0);
+   const synthetic = "Synthetic video project: test 繁中 & scope?";
+   await page.locator("#video-platform").fill("Instagram 9:16");
+   await page.locator("#video-deadline").fill("2027-01-15");
+   await page.locator("#video-details").fill(synthetic);
+   const prepare = page.getByRole("button", { name: "Prepare email draft" });
+   await inside(prepare); await prepare.click();
+   assert.equal(await page.locator("#video-draft").isVisible(), true);
+   const brief = await page.locator("#video-draft-copy").inputValue();
+   assert(brief.includes("To: hello@hankloc.com") && brief.includes(synthetic) && brief.includes("US$30 paid trial"));
+   assert(decodeURIComponent(await page.locator("#video-draft-link").getAttribute("href")).includes(synthetic));
+   const copyBrief = page.getByRole("button", {name:"Copy email draft"});
+   await inside(copyBrief); await copyBrief.click();
+   assert.match(await page.locator("#video-copy-status").innerText(), /Draft selected/);
+   assert.equal(await page.locator("#video-draft-copy").evaluate(e => e.selectionEnd-e.selectionStart), brief.length);
+   await page.locator("#video-details").fill("New scope");
+   assert.equal(await page.locator("#video-draft").isVisible(), false);
+   console.log("PASS", width, "video portfolio: four native videos, inquiry navigation, draft, copy fallback and reset");
    await context.close();
   }
  } finally { await browser.close(); }
