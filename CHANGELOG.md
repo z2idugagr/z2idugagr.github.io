@@ -26,3 +26,6 @@
 
 ## Isolated queue trial
 - Added a loopback service and reproducible synthetic benchmark under .github/hub for both repositories. Existing receipts and site deployment are unchanged.
+
+## GitHub platform delivery
+- Extended the existing receipt workflow with guarded HUB checks and scheduled recovery. Public runner status is separate from agent activity.
