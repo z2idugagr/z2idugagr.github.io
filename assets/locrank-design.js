@@ -41,7 +41,7 @@ ready(function(){
   if(!document.querySelector(".lr-footer")){
     var f=document.createElement("footer");f.className="lr-footer";
     f.innerHTML='<div class="lr-fwrap"><div><strong>LocRank</strong> - Localization QA for brands entering Asia.<br>Fixed prices by PayPal. Enterprise by Wise invoice. Scope confirmed in writing before payment.<br>LocRank.com and HankLoc.com are operated together: LocRank runs free tools, original reviews and quality data; HankLoc sells enterprise services and digital products.</div>'
-      +'<nav><a href="/checker/">Free check</a><a href="/trial/">Paid trial</a><a href="/verify-sample/">Verify US$149</a><a href="/pricing/">Pricing</a><a href="/marketplace/">Marketplace</a><a href="/b2b/">Enterprise inquiry</a><a href="/white-label/">White-label</a><a href="/api/">API</a><a href="mailto:hello@hankloc.com">hello@hankloc.com</a></nav></div>';
+      +'<nav><a href="/checker/">Free check</a><a href="/trial/">Paid trial</a><a href="/verify-sample/">Verify US$149</a><a href="/pricing/">Pricing</a><a href="/marketplace/">Marketplace</a><a href="/b2b/">Enterprise inquiry</a><a href="/white-label/">White-label</a><a href="/api/">API</a><a href="/share/">Share a score</a><a href="/competitiveness/">Competitiveness</a><a href="/links/">Links</a><a href="/podcast/">Podcast</a><a href="/ai-content-pipeline/">AI content pipeline</a><a href="mailto:hello@hankloc.com">hello@hankloc.com</a></nav></div>';
     document.body.appendChild(f);
   }
   /* Tables scroll on mobile */
