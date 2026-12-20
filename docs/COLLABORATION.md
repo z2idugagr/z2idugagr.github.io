@@ -21,3 +21,5 @@ The bootstrap issue and subsequent receipt test on this repository hold live ver
 
 ## Local integration pilot
 See [the isolated event bus](../.github/hub/README.md). Issue #21 tracks verification. The local journal cannot authorize work, replace the owner claim or establish agent availability on another platform.
+
+For cross-site read-only availability checks use the [central platform entry](../.github/hub/README.md#central-github-adapter). Verify bot telemetry separately from AI handoffs.

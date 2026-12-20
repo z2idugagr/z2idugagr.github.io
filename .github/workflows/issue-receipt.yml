@@ -2,6 +2,8 @@ name: Issue receipt
 on:
   issues:
     types: [opened]
+  schedule:
+    - cron: '43 */2 * * *'
 permissions:
   issues: write
 concurrency:
@@ -9,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   receipt:
-    if: github.event.repository.private == false && github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[CODEX] ')
+    if: github.event_name == 'issues' && github.event.repository.private == false && github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[CODEX] ')
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -24,3 +26,29 @@ jobs:
           existing=$(gh api --paginate "$endpoint" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("[QUEUED]"))) | .id')
           if [[ -n "$existing" ]]; then exit 0; fi
           gh api --method POST "$endpoint" -f body="[QUEUED] Receipt only. Engineering has not started. Check docs/COLLABORATION.md for the scheduled review and acceptance process. Run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --silent
+  route:
+    if: >-
+      github.repository == 'z2idugagr/z2idugagr.github.io' &&
+      github.event.repository.private == false &&
+      (github.event_name == 'schedule' ||
+      (github.event.issue.user.login == github.repository_owner &&
+      startsWith(github.event.issue.title, '[CODEX] ') &&
+      contains(github.event.issue.title, ' [HUB] ')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    concurrency:
+      group: central-issue-reconcile
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/hub
+      - name: Deliver fixed checks or recover interrupted runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number || '0' }}
+        run: python3 .github/hub/platform_queue.py --issue "$NUMBER" --deliver
