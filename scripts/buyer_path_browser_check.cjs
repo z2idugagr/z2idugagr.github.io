@@ -15,6 +15,20 @@ const base = "http://127.0.0.1:8147";
     const box = await locator.boundingBox();
     assert(box && box.width > 0 && box.x >= -1 && box.x + box.width <= width + 1, "control fits viewport");
    };
+   await page.goto(base + "/b2b/");
+   const volume = page.locator("#d-vol");
+   const estimate = page.getByRole("button", { name: "Match and estimate" });
+   for (const value of ["0", "-1", ""]) {
+    await volume.fill(value);
+    await estimate.click();
+    assert.equal(await page.locator("#d-result").innerText(), "");
+   }
+   await volume.fill("5");
+   await page.selectOption("#d-cat", "subtitles");
+   await estimate.click();
+   assert.match(await page.locator("#d-result").innerText(), /US\$30 to US\$30/);
+   assert.equal(await page.locator("#d-result a").getAttribute("target"), "_blank");
+   console.log("PASS B2B", width);
    for (const [url, button] of [["/pricing/", "Prepare inquiry draft"], ["/enterprise-pilot/", "Prepare pilot draft"]]) {
     await page.goto(base + url, { waitUntil: "domcontentloaded" });
     const text = "Synthetic QA only: test 繁中 & ampersand?";
