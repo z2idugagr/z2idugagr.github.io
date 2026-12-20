@@ -10,6 +10,9 @@
 - [Mainland to Taiwan Wording Converter](https://locrank.com/converter/): Local browser conversion using a broader 141-pair suggestion dictionary; distinct from the checker 45 verified official scoring pairs.
 - [Taiwan wording quiz](https://locrank.com/quiz/): Short quiz built from the checker dictionary, for testing whether copy reads as Taiwan Traditional Chinese.
 - [Taiwan wording challenge](https://locrank.com/taiwan-wording-challenge/): Free 10-question Taiwan wording challenge with shareable score link and nickname leaderboard; no login and no email required.
+- [SRT subtitle wording checker](https://locrank.com/srt-checker/): Free check of Traditional Chinese subtitle text for Mainland wording and Simplified residue, with cue numbers, timestamps and a corrected SRT download; no login and no email required, 20 checks/day.
+- [Game UI string table checker](https://locrank.com/game-ui-checker/): Free check of Taiwan Traditional Chinese UI string tables (CSV, JSON, key=value) with placeholders preserved and findings named by string key; no login and no email required, 20 checks/day.
+- [Steam page health check](https://locrank.com/health-check/): Free Taiwan Traditional Chinese health check for a Steam store page URL or pasted text, with score, all findings and corrected text; no login and no email required, 20 checks/day.
 
 - [Termbase release notes](https://locrank.com/termbase/): Version history and exact official/pending term counts.
 - [LocRank Quality Score](https://locrank.com/quality-score/): Published scoring formula and methodology for checker reports. Pending terms never count toward the score.
