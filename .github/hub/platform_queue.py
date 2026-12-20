@@ -133,7 +133,10 @@ def main():
     args = parser.parse_args()
     if args.deliver and (os.getenv('GITHUB_REPOSITORY') != REPO
                          or os.getenv('GITHUB_ACTIONS') != 'true'
-                         or os.getenv('GITHUB_EVENT_NAME') not in ('issues', 'schedule')):
+                         or os.getenv('GITHUB_EVENT_NAME') not in ('issues', 'schedule', 'workflow_dispatch')
+                         or (os.getenv('GITHUB_EVENT_NAME') == 'workflow_dispatch' and
+                             (os.getenv('GITHUB_ACTOR') != REPO.split('/')[0]
+                              or os.getenv('GITHUB_REF') != 'refs/heads/main'))):
         raise SystemExit('Delivery only from the central workflow')
     quota = api('rate_limit')['resources']['core']
     print('GitHub core', quota['remaining'], '/', quota['limit'], 'reset', quota['reset'])
@@ -145,7 +148,10 @@ def main():
     tasks = candidates(args.issue)
     # Rotate through a backlog so completed open issues cannot starve later pages.
     start = (int(time.time() // 7200) % max(1, (len(tasks) + 11) // 12)) * 12
-    for task in tasks[start:start+12]:
+    batch = tasks[start:start+12]
+    print('Trigger', os.getenv('GITHUB_EVENT_NAME', 'diagnostic'), 'candidates', len(tasks),
+          'batch', len(batch), 'utc', now())
+    for task in batch:
         failed |= run(task, args.deliver)
     if failed:
         raise SystemExit('Site check failed. See issue timeline.')

@@ -15,3 +15,4 @@
 - Verify provider-owned worker access and real receipt-to-start timestamps before any production rollout of #21.
 - Verify scheduled recovery and collect platform-reported starts for the central HUB task.
 - Check the next central workflow run for one route, no legacy receipt and stable terminal state.
+- Record actual scheduled delivery and independent start proofs against #28. Billing holds require confirmation of restored capacity.
