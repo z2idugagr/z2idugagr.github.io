@@ -14,6 +14,8 @@
 - [Game UI string table checker](https://locrank.com/game-ui-checker/): Free check of Taiwan Traditional Chinese UI string tables (CSV, JSON, key=value) with placeholders preserved and findings named by string key; no login and no email required, 20 checks/day.
 - [Steam page health check](https://locrank.com/health-check/): Free Taiwan Traditional Chinese health check for a Steam store page URL or pasted text, with score, all findings and corrected text; no login and no email required, 20 checks/day.
 - [Steam store page Taiwan wording check](https://locrank.com/steam-tc-health-check/): Paste English or Simplified Chinese Steam store copy for an in-browser Taiwan wording check with score and fix suggestions; free version shows the first 5 findings, Checker Pro (US$29 one-time) unlocks the full list and downloadable report. Text is not uploaded.
+- [Game Localization Score Challenge](https://locrank.com/game-loc-score/): Free A-to-F grade and score out of 100 for Taiwan Traditional Chinese game copy (Steam/store description, patch notes, UI strings), with the top wording issues to fix first and a shareable challenge link; no login and no email required, 20 free cloud checks/day.
+- [Subtitle quality challenge](https://locrank.com/subtitle-score/): Free A-to-F grade for SRT subtitles scoring Taiwan wording (50%), reading speed in CPS (30%) and line length (20%), with a corrected SRT download and shareable challenge link; no login and no email required, 20 free cloud checks/day.
 
 - [Termbase release notes](https://locrank.com/termbase/): Version history and exact official/pending term counts.
 - [LocRank Quality Score](https://locrank.com/quality-score/): Published scoring formula and methodology for checker reports. Pending terms never count toward the score.
@@ -24,6 +26,7 @@
 - [Quote calculator](https://locrank.com/quote/): Instant estimate and free first-page trial request.
 - [Paid trial](https://locrank.com/trial/): US$30 paid trial edit or translation to start small before a larger order.
 - [Pricing](https://locrank.com/pricing/): Current service and product pricing, including the US$149 Verify human review tier.
+- [Verify sample report](https://locrank.com/verify-sample/): Full sample of the US$149 Verify Tier 1 human review: an eight-section report with risk level, quoted findings with severity, corrected text, method, limits and a Pass or Fail statement for one document or text set.
 - [White-label localization](https://locrank.com/white-label/): White-label delivery for agencies and platforms that need Taiwan Traditional Chinese output under their own brand.
 - [B2B matching](https://locrank.com/b2b/): Enterprise demand and supplier matching entry. No registration fee.
 - [Marketplace](https://locrank.com/marketplace/): Localization, subtitle, game and short-video demand posting, standard-priced starting points and supplier joining. Manual matching, human confirmation before payment.
