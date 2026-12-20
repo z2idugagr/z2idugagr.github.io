@@ -1,32 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Page Not Found — LocRank</title>
-<meta name="description" content="This page does not exist. Head back to LocRank — localization tools, benchmarks and services." />
-<meta name="robots" content="noindex" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<style>body{margin:0;font-family:-apple-system,'Segoe UI','PingFang TC','Microsoft JhengHei',sans-serif;background:#10201E;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}.box{max-width:520px}h1{font-size:64px;margin:0;color:#2DD4BF}p{color:#cfe3de;line-height:1.7}a{display:inline-block;margin:8px 6px 0;padding:11px 20px;border:1px solid #2DD4BF;border-radius:999px;color:#fff;text-decoration:none;font-weight:600}a:hover{background:#2DD4BF;color:#10201E}</style>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KXDGRZBR4K"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KXDGRZBR4K');</script>
-<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zju3bk7mj0");</script>
-<link rel="stylesheet" href="/assets/locrank-design.css?v=3">
-<script defer src="/assets/locrank-design.js?v=3"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found | LocRank</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0b1d20;color:#f6fbfa;font:1rem/1.5 system-ui,sans-serif;margin:0}
+main{max-width:48rem;margin:auto;padding:clamp(2rem,9vh,6rem) 1.25rem}
+header{display:flex;justify-content:space-between;color:#63e6cb;font-weight:750}
+h1{font-size:clamp(2rem,6vw,3.25rem);line-height:1.12;letter-spacing:-.035em;margin:2.25rem 0 .6rem}
+p,small{color:#c3d8d6}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem;margin:1.75rem 0}
+a{color:inherit;text-underline-offset:.25em}
+nav a{display:grid;gap:.25rem;padding:1rem;border:1px solid #416360;border-radius:1rem;background:#143032;text-decoration:none}
+nav a:hover{border-color:#63e6cb}
+a:focus-visible{outline:3px solid #ffdf8d;outline-offset:3px}
+</style>
 </head>
 <body>
-<div class="box">
-<h1>404</h1>
-<p>This page wandered off. The tools are still here:</p>
-<a href="/">LocRank Home</a>
-<a href="/checker/">Free TC Checker</a>
-<a href="/quiz/">Taiwan TC Quiz</a>
-<a href="/portfolio/">Services</a>
-</div>
-<script src="/assets/lang-switch.js" defer></script>
-<p style="font-size:.85rem;opacity:.75;text-align:center;padding:14px 10px;line-height:1.7">Privacy: this site uses Google Analytics and Microsoft Clarity for anonymous traffic analysis. Contact: <a href="mailto:hello@hankloc.com">hello@hankloc.com</a></p>
-<script>
-document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href]'):null;if(!a||typeof gtag!=='function')return;var href=a.getAttribute('href')||'';if(href.indexOf('gumroad.com')>-1){var m=href.match(/gumroad\.com\/l\/([^\/?#]+)/);gtag('event','gumroad_click',{product_slug:m?m[1]:'store',link_url:href});}else if(href.indexOf('docs.google.com/forms')>-1){gtag('event','trial_form_click',{link_url:href});}});
-</script>
+<main>
+<header><a href="/">LocRank</a><span>404</span></header>
+<h1>Page not found</h1>
+<p lang="zh-Hant">找不到這個頁面，請從下方選擇您需要的服務。</p>
+<nav aria-label="Popular destinations">
+<a href="/#inquiry"><strong>Request a quote</strong><small lang="zh-Hant">專案詢價</small></a>
+<a href="/pricing/"><strong>Compare rates</strong><small lang="zh-Hant">服務價格</small></a>
+<a href="/portfolio/short-video/"><strong>Video editing samples</strong><small lang="zh-Hant">影音剪輯作品</small></a>
+<a href="/portfolio/translation/"><strong>Translation samples</strong><small lang="zh-Hant">翻譯作品</small></a>
+<a href="/checker/"><strong>Taiwan wording checker</strong><small lang="zh-Hant">台灣用詞檢查</small></a>
+<a href="/portfolio/"><strong>All portfolios</strong><small lang="zh-Hant">所有作品集</small></a>
+</nav>
+<a href="/">Back to LocRank · 回首頁</a>
+</main>
 </body>
 </html>
