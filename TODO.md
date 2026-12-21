@@ -18,3 +18,5 @@
 - Record actual scheduled delivery and independent start proofs against #28. Billing holds require confirmation of restored capacity.
 
 - 2026-12-21 UTC — Verify Google Forms receipt with authorized test data before counting submissions. Reconcile paid orders separately.
+
+- 2026-12-21 — Verify first opted-in referral against receipt and signed terms manually.
