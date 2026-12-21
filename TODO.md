@@ -20,3 +20,5 @@
 - 2026-12-21 UTC — Verify Google Forms receipt with authorized test data before counting submissions. Reconcile paid orders separately.
 
 - 2026-12-21 — Verify first opted-in referral against receipt and signed terms manually.
+
+- 2026-12-21 — Verify actual receipt and source with consent. Reconcile signed agreements against settled payments only.

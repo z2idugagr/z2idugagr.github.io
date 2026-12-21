@@ -39,3 +39,5 @@
 - 2026-12-21 UTC — Added a direct bilingual localization inquiry form alongside email drafts. quote_form_click measures intent only.
 
 - 2026-12-21 — Added bilingual partner intake and manual referral handoff. No automatic payouts.
+
+- 2026-12-21 — Add online intake via existing hosted form, email backup and bilingual sales resources.
