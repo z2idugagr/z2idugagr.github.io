@@ -36,6 +36,7 @@ jobs:
           export CHROME_PATH="$(command -v google-chrome)"
           export DOT_QA_PLAYWRIGHT="$RUNNER_TEMP/buyer-path-qa/node_modules/playwright-core"
           node scripts/buyer_path_browser_check.cjs
+          node scripts/homepage_local_example_check.cjs
       - name: Mobile Lighthouse on local static build
         run: |
           set -euo pipefail

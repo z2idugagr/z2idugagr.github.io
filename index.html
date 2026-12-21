@@ -446,10 +446,10 @@ function renderCheck(d,sourceLabel){
    +'</tbody></table></div>'
   :'<p class="muted">No known wording issues found. That is not a guarantee of full correctness.</p>';
 }
-function localCheck(text){
+function localCheck(text,note='Local example, no API request made'){
  const terms=[['搜索','搜尋'],['用戶','使用者'],['短信','簡訊'],['默認','預設'],['軟件','軟體'],['視頻','影片'],['服務器','伺服器']];
  let fixed=text;const hits=[];
- for(const[a,b]of terms){let i=fixed.indexOf(a);while(i!==-1){hits.push({found:a,suggest:b,severity:'S2',category:'Local sample',note:'API unreachable, local sample only'});fixed=fixed.slice(0,i)+b+fixed.slice(i+a.length);i=fixed.indexOf(a,i+b.length)}}
+ for(const[a,b]of terms){let i=fixed.indexOf(a);while(i!==-1){hits.push({found:a,suggest:b,severity:'S2',category:'Local sample',note});fixed=fixed.slice(0,i)+b+fixed.slice(i+a.length);i=fixed.indexOf(a,i+b.length)}}
  if(/點擊主菜單|主菜單/.test(text))hits.push({found:'菜單',suggest:'選單',severity:'S2',category:'Local sample',note:'UI menu context'});
  if(/(?:產品|商品|影片|軟體|服務|畫面)的?質量/.test(fixed))hits.push({found:'質量',suggest:'品質',severity:'S2',category:'Local sample',note:'Product quality context'});
  return {hits,corrected_text:fixed,summary:{score:Math.max(0,100-hits.length*4),severity_counts:{S1:0,S2:hits.length,S3:0},category_counts:hits.length?{'Local sample':hits.length}:{}},degraded:true};
@@ -461,7 +461,7 @@ $('#run').onclick=async()=>{
   const d=await r.json().catch(()=>null);
   if(!r.ok||!d||typeof d!=='object'||(!d.summary&&!Array.isArray(d.hits)))throw new Error('bad response');
   renderCheck(d,'Live API');
- }catch(e){renderCheck(localCheck(t),'Local sample fallback')}
+ }catch(e){renderCheck(localCheck(t,'API unreachable, local sample only'),'Local sample fallback')}
 };
 
 /* ---------- AI support workbench ---------- */
