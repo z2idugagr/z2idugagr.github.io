@@ -177,19 +177,19 @@ section{padding:28px 0}#tools .search{gap:12px}}
 .lr-video-preview .lr-film-poster{display:block;position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--line);aspect-ratio:16/9;background:var(--panel)}
 .lr-film-poster img{display:block;width:100%;height:100%;object-fit:cover}
 .lr-film-poster span{position:absolute;bottom:10px;left:10px;background:#07101be6;color:#fff;padding:6px 11px;border-radius:7px;font-size:12px;font-weight:700}
-.lr-video-preview h3{font-size:clamp(22px,2.7vw,30px);letter-spacing:-.035em}
-#services .lr-video-preview{display:grid;align-items:center}
-#services .lr-video-preview a{margin-top:0}
-#services .lr-video-preview .btn.primary{color:#06121a}
-html[data-theme=light] #services .lr-video-preview .btn.primary{color:white}
-@media(max-width:700px){#services .lr-video-preview{grid-template-columns:minmax(0,1fr)}.lr-video-preview .row{gap:8px}.lr-video-preview .btn{min-height:44px;justify-content:center}}
+.lr-video-preview h2{font-size:clamp(22px,2.7vw,30px);letter-spacing:-.035em}
+#video-services .lr-video-preview{display:grid;align-items:center}
+#video-services .lr-video-preview a{margin-top:0}
+#video-services .lr-video-preview .btn.primary{color:#06121a}
+html[data-theme=light] #video-services .lr-video-preview .btn.primary{color:white}
+@media(max-width:700px){#video-services .lr-video-preview{grid-template-columns:minmax(0,1fr)}.lr-video-preview .row{gap:8px}.lr-video-preview .btn{min-height:44px;justify-content:center}}
 </style><link rel="stylesheet" href="/assets/locrank-design.css?v=3">
 <script defer src="/assets/locrank-design.js?v=3"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head><body><a href="#check" class="btn" style="position:absolute;left:-9999px" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">Skip to free check</a>
 <header><div class="wrap"><nav aria-label="Main">
 <a class="logo" href="#top">Loc<b>Rank</b></a>
-<div class="links"><a href="#tools">Tools</a><a href="#check">Free check</a><a href="#dashboard">Quality dashboard</a><a href="#pricing">Pricing</a><a href="#inquiry">Enterprise</a><a href="https://locrank.com/api/">API</a></div>
+<div class="links"><a href="#tools">Tools</a><a href="#check">Free check</a><a href="#dashboard">Quality dashboard</a><a href="#pricing">Pricing</a><a href="#inquiry">Enterprise</a><a href="/portfolio/short-video/" data-lr-video-action="video_portfolio_click" data-lr-video-source="home">Video editing</a><a href="https://locrank.com/api/">API</a></div>
 <label class="muted" style="font-size:13px">Language <select id="langSel" aria-label="Language pages">
 <option value="">English</option><option value="zh-tw">繁體中文</option><option value="zh-cn">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option>
 </select></label>
@@ -202,16 +202,16 @@ html[data-theme=light] #services .lr-video-preview .btn.primary{color:white}
 <div class="hero feature"><div><div class="eyebrow">Taiwan Traditional Chinese · Localization QA</div>
 <h1>Launch in Taiwan with <span class="grad">language that fits.</span></h1>
 <p class="lede">Get your game, software or subtitles ready for Taiwan. Check the wording for free or ask for a human review of meaning, tone and context.</p>
-<div class="row"><a class="btn primary" href="#inquiry">Request a project quote</a><a class="btn" href="#check">Check wording for free</a><a class="btn" href="/portfolio/">View work samples</a></div></div><a class="vista" href="/portfolio/translation/"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Explore translation samples </span><img src="/horizon.svg" width="640" height="400" alt="" fetchpriority="high"><span class="tag">EN → ZH-TW</span><span class="translation"><span>Welcome to Taipei</span><b lang="zh-Hant">歡迎來到台北</b></span></a></div>
+<div class="row"><a class="btn primary" href="#inquiry">Request a project quote</a><a class="btn" href="#check">Check wording for free</a><a class="btn" href="/portfolio/translation/">Localization samples</a><a class="btn" href="/portfolio/short-video/" data-lr-video-action="video_portfolio_click" data-lr-video-source="home">Video editing portfolio →</a></div></div><a class="vista" href="/portfolio/translation/"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Explore translation samples </span><img src="/horizon.svg" width="640" height="400" alt="" fetchpriority="high"><span class="tag">EN → ZH-TW</span><span class="translation"><span>Welcome to Taipei</span><b lang="zh-Hant">歡迎來到台北</b></span></a></div>
 <section id="services"><h2>What are you shipping?</h2><div class="grid">
 <article class="card"><h3>Games and Steam pages</h3><p>Adapt store descriptions, genre terms and in-game text for Taiwanese players.</p><a href="/en/steam-store-tc-pack/">See the Steam package →</a></article>
 <article class="card"><h3>Software and apps</h3><p>Review menu labels, onboarding and error messages with placeholders and space limits in mind.</p><a href="/en/traditional-chinese-localization-taiwan/">See Taiwan localization examples →</a></article>
 <article class="card"><h3>Video and subtitles</h3><p>Check dialogue, subtitle timing and readability before delivery.</p><a href="/subtitle/">See subtitle services →</a></article>
-</div>
-<article class="card lr-video-preview" aria-labelledby="lr-video-preview-title">
-<a class="lr-film-poster" href="/portfolio/short-video/" aria-label="Editing study · 20 sec · Watch the wedding editing study and other video samples"><img src="/portfolio/short-video/media/wedding-editing-study.jpg" alt="Still frame from the wedding editing study" width="1920" height="1080" loading="lazy" decoding="async"><span>Editing study · 20 sec</span></a>
-<div><div class="eyebrow">Video production portfolio</div><h3 id="lr-video-preview-title">See our editing in motion.</h3><p>Watch four editing demonstrations, including wedding, beauty and real estate. Explore pacing, sound design, captions and mobile-first formats before commissioning a cut.</p><p class="meta">Concept demonstrations, not commissioned client work.</p>
-<div class="row"><a class="btn primary" href="/portfolio/short-video/">Watch the video portfolio →</a><a class="btn" href="/portfolio/short-video/#pricing">See rates and services</a></div></div>
+</div></section>
+<section id="video-services" aria-labelledby="lr-video-preview-title"><article class="card lr-video-preview" aria-labelledby="lr-video-preview-title">
+<a class="lr-film-poster" href="/portfolio/short-video/" aria-label="Editing study · 20 sec · Watch the wedding editing study and other video samples" data-lr-video-action="video_portfolio_click" data-lr-video-source="home"><img src="/portfolio/short-video/media/wedding-editing-study.jpg" alt="Still frame from the wedding editing study" width="1920" height="1080" loading="lazy" decoding="async"><span>Editing study · 20 sec</span></a>
+<div><div class="eyebrow">Video editing · Independent production service</div><h2 id="lr-video-preview-title">Turn footage into a finished brand video.</h2><p>Explore five editing demonstrations across beauty, technology, weddings, real estate and hospitality. Product ads, short-form content and ESG corporate films edited from supplied footage.</p><p class="meta">Independent concept demonstrations, not commissioned client work. Short-form editing from US$55; scoped paid trial US$30.</p>
+<div class="row"><a class="btn primary" href="/portfolio/short-video/" data-lr-video-action="video_portfolio_click" data-lr-video-source="home">Watch the video portfolio →</a><a class="btn" href="/portfolio/short-video/#esg-films" data-lr-video-action="video_portfolio_click" data-lr-video-source="home">ESG films</a><a class="btn" href="https://wa.me/886917676981?text=Hello%20LocRank%2C%20I%20would%20like%20to%20discuss%20a%20video%20editing%20quote.%20Please%20confirm%20scope%2C%20price%20and%20delivery." data-lr-video-action="video_whatsapp_click" data-lr-video-source="home">WhatsApp quote</a></div></div>
 </article>
 </section>
 <section id="proof"><h2>Proof, not promises</h2><div class="grid"><article class="card"><h3>Measured benchmark</h3><p>5 of 79 tools measured on one dated corpus; the other 74 stay unrated until tested. No invented scores.</p><p><a href="/reports/taiwan-chinese-translation-tools-2026/">Read the report</a></p></article><article class="card"><h3>Free quality check</h3><p>45 official Taiwan wording terms with context guards, reproducible Quality Score, text checked live.</p><p><a href="#check">Run it now</a></p></article><article class="card"><h3>Instant quote path</h3><p>Transparent prices, editable quote table in AI support, human written confirmation before any payment.</p><p><a href="/pricing/">See pricing</a> · <a href="/marketplace/">Marketplace</a></p></article></div></section>
@@ -271,7 +271,7 @@ html[data-theme=light] #services .lr-video-preview .btn.primary{color:white}
 </section>
 <section id="inquiry"><h2>Enterprise inquiry</h2><p class="sub">Tell us type, volume, deadline and budget. We confirm scope and price in writing before any payment.</p>
 <form class="card" id="inqForm"><div class="grid" style="margin:0">
-<label>Service<select id="inqType" style="width:100%"><option>Localization QA / Verify</option><option>Game or Steam localization</option><option>Software or SaaS localization</option><option>Short video editing</option><option>Subtitles</option><option>API / embed</option><option>White-label production</option></select></label>
+<label>Service<select id="inqType" style="width:100%"><option>Localization QA / Verify</option><option>Game or Steam localization</option><option>Software or SaaS localization</option><option>Short video editing</option><option>ESG corporate film editing</option><option>Subtitles</option><option>API / embed</option><option>White-label production</option></select></label>
 <label>Volume<input id="inqVol" placeholder="e.g. 20 videos / 50k words" style="width:100%"></label>
 <label>Deadline<input id="inqDue" type="date" style="width:100%"></label>
 <label>Budget<input id="inqBudget" placeholder="e.g. US$500" style="width:100%"></label>
@@ -610,4 +610,4 @@ $$('[data-quick]').forEach(b=>b.onclick=()=>askSupport(b.dataset.quick));
 // Show the local example without sending visitor input or consuming API quota.
 renderCheck(localCheck($('#txt').defaultValue),'Local example');
 </script>
-<section data-lr-batch100="1" style="max-width:880px;margin:32px auto;padding:20px;border:1px solid #d7e3e3;border-radius:14px;font-family:system-ui,sans-serif"><h2>下一步：免費檢查、即時估價、付費試單</h2><p>先用免費工具確認台灣用詞品質，再依字數與交期取得估價；範圍確認後可用 US$30 試單驗證交付品質。</p><p><a href="/share/?utm_source=gsc-batch100">免費品質檢查與分享卡</a> · <a href="/checker/?utm_source=gsc-batch100">台灣用詞檢查器</a> · <a href="/quote/?utm_source=gsc-batch100">即時估價</a> · <a href="/trial/?utm_source=gsc-batch100">US$30 付費試單</a></p></section></body></html>
+<section data-lr-batch100="1" style="max-width:880px;margin:32px auto;padding:20px;border:1px solid #d7e3e3;border-radius:14px;font-family:system-ui,sans-serif"><h2>下一步：免費檢查、即時估價、付費試單</h2><p>先用免費工具確認台灣用詞品質，再依字數與交期取得估價；範圍確認後可用 US$30 試單驗證交付品質。</p><p><a href="/share/?utm_source=gsc-batch100">免費品質檢查與分享卡</a> · <a href="/checker/?utm_source=gsc-batch100">台灣用詞檢查器</a> · <a href="/quote/?utm_source=gsc-batch100">即時估價</a> · <a href="/trial/?utm_source=gsc-batch100">US$30 付費試單</a></p></section><script src="/assets/video-funnel.js" defer></script></body></html>

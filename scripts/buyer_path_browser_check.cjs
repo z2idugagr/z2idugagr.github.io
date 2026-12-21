@@ -67,7 +67,30 @@ const base = "http://127.0.0.1:8147";
     if (url.includes("steam-store")) assert.equal(await page.locator('a[href*="tasker.com.tw"]').count(), 0);
     console.log("PASS", width, url, "visible conversion link");
    }
-   await page.goto(base + "/portfolio/short-video/", { waitUntil: "domcontentloaded" });
+   await page.goto(base + "/", { waitUntil: "domcontentloaded" });
+   const videoEntry = page.locator('.hero a[href="/portfolio/short-video/"]');
+   await inside(videoEntry); await videoEntry.click();
+   assert.equal(new URL(page.url()).pathname, "/portfolio/short-video/");
+   await page.waitForFunction(() => !!window.LRVideoFunnel);
+   assert.equal(await page.locator("#esg-films").count(), 1);
+   assert.equal(await page.locator("#edit-comparison figure").count(), 2);
+   for (const id of ["beauty-reel","technology-product","wedding-editing","real-estate","demo-reel"]) {
+     assert.equal(await page.locator("#" + id + " .sample-actions a").count(), 2);
+     for (const a of await page.locator("#" + id + " .sample-actions a").all()) await inside(a);
+   }
+   const actionEvents = () => page.evaluate(() => (window.dataLayer||[]).map(v=>Array.from(v)).filter(v=>v[0]==="event"&&v[1].startsWith("video_")));
+   await page.locator("#beauty-reel video").dispatchEvent("playing");
+   await page.locator("#beauty-reel video").dispatchEvent("playing");
+   assert.equal((await actionEvents()).filter(v=>v[1]==="video_sample_play"&&v[2].video_source==="beauty-reel").length,1);
+   const clickWithoutLeaving = async locator => {
+     await inside(locator);
+     await locator.evaluate(a=>a.addEventListener("click",e=>e.preventDefault(),{once:true}));
+     await locator.click();
+   };
+   await clickWithoutLeaving(page.locator('#beauty-reel [data-lr-video-action="video_whatsapp_click"]'));
+   await clickWithoutLeaving(page.locator('#beauty-reel [data-lr-video-action="video_trial_click"]'));
+   assert((await actionEvents()).some(v=>v[1]==="video_whatsapp_click"&&v[2].video_source==="beauty-reel"));
+   assert((await actionEvents()).some(v=>v[1]==="video_trial_click"&&v[2].video_source==="beauty-reel"));
    await page.getByRole("link", { name: "Video inquiry", exact: true }).click();
    assert.equal(new URL(page.url()).hash, "#video-inquiry");
    assert.equal(await page.locator("video").count(), 5);
@@ -90,9 +113,23 @@ const base = "http://127.0.0.1:8147";
    await inside(copyBrief); await copyBrief.click();
    assert.match(await page.locator("#video-copy-status").innerText(), /Draft selected/);
    assert.equal(await page.locator("#video-draft-copy").evaluate(e => e.selectionEnd-e.selectionStart), brief.length);
+   assert((await actionEvents()).some(v=>v[1]==="video_inquiry_draft_prepared"&&v[2].video_source==="brief"));
+   const waDraft = await page.locator("#video-wa-copy-text").inputValue();
+   assert(waDraft.includes(synthetic));
+   assert.equal(await page.locator("#video-wa-open").getAttribute("href"), "https://wa.me/886917676981");
+   await inside(page.locator("#video-wa-copy")); await page.locator("#video-wa-copy").click();
+   assert.match(await page.locator("#video-wa-copy-status").innerText(), /Message selected/);
+   assert.equal(await page.locator("#video-wa-copy-text").evaluate(e=>e.selectionEnd-e.selectionStart), waDraft.length);
+   await clickWithoutLeaving(page.locator("#video-wa-open"));
+   assert((await actionEvents()).some(v=>v[1]==="video_whatsapp_click"&&v[2].video_source==="brief"));
+   assert((await actionEvents()).some(v=>v[1]==="video_inquiry_copy_click"&&v[2].video_source==="whatsapp-brief"));
+   assert((await actionEvents()).every(v=>Object.keys(v[2]).join(",")==="video_source"));
+   assert(!JSON.stringify(await actionEvents()).includes(synthetic));
+   assert(!(await actionEvents()).some(v=>/payment|purchase|receipt|inquiry_confirmed/.test(v[1])));
    await page.locator("#video-details").fill("New scope");
+   assert.equal(await page.locator("#video-wa-copy-text").inputValue(),"");
    assert.equal(await page.locator("#video-draft").isVisible(), false);
-   console.log("PASS", width, "video portfolio: five native videos including technology sample, inquiry navigation, draft, copy fallback and reset");
+   console.log("PASS", width, "homepage → video portfolio, five videos, ESG, comparison, quote and trial links, email + WhatsApp draft/copy/reset, privacy-safe funnel events");
    await context.close();
   }
  } finally { await browser.close(); }
