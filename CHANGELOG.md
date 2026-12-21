@@ -35,3 +35,5 @@
 
 ## Continuity
 - Add durable role holds, opt-in Codex quota reads, recovery dispatch and automated queue policy checks. Recovery stays every two hours at odd UTC hours, minute 57.
+
+- 2026-12-21 UTC — Added a direct bilingual localization inquiry form alongside email drafts. quote_form_click measures intent only.

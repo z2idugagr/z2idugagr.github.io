@@ -194,7 +194,7 @@ html[data-theme=light] #video-services .lr-video-preview .btn.primary{color:whit
 <option value="">English</option><option value="zh-tw">繁體中文</option><option value="zh-cn">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option>
 </select></label>
 <button class="btn" id="theme" aria-label="Toggle theme">Theme</button>
-<button class="btn" data-open-support>AI support</button>
+<button class="btn" data-open-support>Project help</button>
 <a class="btn primary" href="#check">Check free</a>
 </nav></div></header>
 
@@ -270,6 +270,11 @@ html[data-theme=light] #video-services .lr-video-preview .btn.primary{color:whit
 <details><summary>Can you work under our agency brand?</summary><p>Yes. Review <a href="/white-label/">white-label production options</a> and include your format and expected monthly volume in the brief.</p></details>
 </section>
 <section id="inquiry"><h2>Enterprise inquiry</h2><p class="sub">Tell us type, volume, deadline and budget. We confirm scope and price in writing before any payment.</p>
+<div class="online-inquiry" style="margin:1rem 0">
+<a class="btn" style="display:inline-block;background:#1245a4;color:white;padding:.85rem 1rem;border-radius:.6rem;white-space:normal;max-width:100%;height:auto" href="https://docs.google.com/forms/d/e/1FAIpQLScYyVF_c5Gff_RI0wbq-aU-gZYIBshqu8loctsuPNAahaXyGA/viewform" target="_blank" rel="noopener noreferrer" data-quote-online>Request a quote online ↗</a>
+<p>Use our bilingual Google Form for translation, localization or subtitles. No email app needed. Include your scope and deadline. Please leave out confidential material.</p>
+<p><strong>Or prepare an email draft below</strong></p>
+</div>
 <form class="card" id="inqForm"><div class="grid" style="margin:0">
 <label>Service<select id="inqType" style="width:100%"><option>Localization QA / Verify</option><option>Game or Steam localization</option><option>Software or SaaS localization</option><option>Short video editing</option><option>ESG corporate film editing</option><option>Subtitles</option><option>API / embed</option><option>White-label production</option></select></label>
 <label>Volume<input id="inqVol" placeholder="e.g. 20 videos / 50k words" style="width:100%"></label>
@@ -288,9 +293,9 @@ html[data-theme=light] #video-services .lr-video-preview .btn.primary{color:whit
 <p><a href="/pricing/">Pricing</a> · <a href="/trial/">Paid trial US$30</a> · <a href="/b2b/">Enterprise inquiry</a> · <a href="https://locrank.com/directory/">Tool directory</a> · <a href="https://hankloc.com/">HankLoc tools</a> · hello@hankloc.com</p>
 <p dir="rtl" lang="ar">فحص جودة المحتوى قبل الإطلاق، مع دعم كامل للكتابة من اليمين إلى اليسار.</p></div></footer>
 
-<button class="btn primary supportFab" data-open-support aria-haspopup="dialog">AI support</button>
-<aside class="drawer" id="supportDrawer" inert role="dialog" aria-modal="false" aria-label="AI support workbench" aria-hidden="true">
-<header><strong>LocRank AI support</strong><span class="muted" style="font-size:13px">Verified knowledge, multilingual</span><span style="flex:1"></span><button class="btn" id="closeSupport" aria-label="Close support">Close</button></header>
+<button class="btn primary supportFab" data-open-support aria-haspopup="dialog">Project help</button>
+<aside class="drawer" id="supportDrawer" inert role="dialog" aria-modal="false" aria-label="Automated project help" aria-hidden="true">
+<header><strong>LocRank automated help</strong><span class="muted" style="font-size:13px">Verified knowledge, multilingual</span><span style="flex:1"></span><button class="btn" id="closeSupport" aria-label="Close support">Close</button></header>
 <div class="body">
 <div class="quick">
 <button class="chip" data-quick="How much does it cost?">Pricing</button>
@@ -464,7 +469,7 @@ $('#run').onclick=async()=>{
  }catch(e){renderCheck(localCheck(t,'API unreachable, local sample only'),'Local sample fallback')}
 };
 
-/* ---------- AI support workbench ---------- */
+/* ---------- Automated project help ---------- */
 const drawer=$('#supportDrawer');
 let supportTrigger;
 function openSupport(){supportTrigger=document.activeElement;drawer.removeAttribute('inert');drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');$('#chatInput').focus()}
@@ -610,4 +615,11 @@ $$('[data-quick]').forEach(b=>b.onclick=()=>askSupport(b.dataset.quick));
 // Show the local example without sending visitor input or consuming API quota.
 renderCheck(localCheck($('#txt').defaultValue),'Local example');
 </script>
-<section data-lr-batch100="1" style="max-width:880px;margin:32px auto;padding:20px;border:1px solid #d7e3e3;border-radius:14px;font-family:system-ui,sans-serif"><h2>下一步：免費檢查、即時估價、付費試單</h2><p>先用免費工具確認台灣用詞品質，再依字數與交期取得估價；範圍確認後可用 US$30 試單驗證交付品質。</p><p><a href="/share/?utm_source=gsc-batch100">免費品質檢查與分享卡</a> · <a href="/checker/?utm_source=gsc-batch100">台灣用詞檢查器</a> · <a href="/quote/?utm_source=gsc-batch100">即時估價</a> · <a href="/trial/?utm_source=gsc-batch100">US$30 付費試單</a></p></section><script src="/assets/video-funnel.js" defer></script></body></html>
+<section data-lr-batch100="1" style="max-width:880px;margin:32px auto;padding:20px;border:1px solid #d7e3e3;border-radius:14px;font-family:system-ui,sans-serif"><h2>下一步：免費檢查、即時估價、付費試單</h2><p>先用免費工具確認台灣用詞品質，再依字數與交期取得估價；範圍確認後可用 US$30 試單驗證交付品質。</p><p><a href="/share/?utm_source=gsc-batch100">免費品質檢查與分享卡</a> · <a href="/checker/?utm_source=gsc-batch100">台灣用詞檢查器</a> · <a href="/quote/?utm_source=gsc-batch100">即時估價</a> · <a href="/trial/?utm_source=gsc-batch100">US$30 付費試單</a></p></section><script src="/assets/video-funnel.js" defer></script><script>
+document.querySelector('[data-quote-online]').addEventListener('click', function () {
+  if (typeof window.gtag === 'function' && new URLSearchParams(location.search).get('test') !== '1') {
+    window.gtag('event', 'quote_form_click', {form_provider: 'google_forms'});
+  }
+});
+</script>
+</body></html>
