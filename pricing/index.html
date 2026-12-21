@@ -51,6 +51,11 @@ button{background:#2dd4bf;border:0;color:#0b1715;font-weight:800;padding:13px;bo
 
 <h2>Request a written quote</h2>
 <p class="lead">Tell us the service, volume, deadline, and budget range. We reply in writing with scope, price, and next step. Preview your draft here, then open your email app or copy it into webmail. You choose when to send it.</p>
+<div class="online-inquiry" style="margin:1rem 0">
+<a class="btn" style="display:inline-block;background:#1245a4;color:white;padding:.85rem 1rem;border-radius:.6rem;white-space:normal;max-width:100%;height:auto" href="https://docs.google.com/forms/d/e/1FAIpQLScYyVF_c5Gff_RI0wbq-aU-gZYIBshqu8loctsuPNAahaXyGA/viewform" target="_blank" rel="noopener noreferrer" data-quote-online>Request a quote online ↗</a>
+<p>Use our bilingual Google Form for translation, localization or subtitles. No email app needed. Include your scope and deadline. Please leave out confidential material.</p>
+<p><strong>Or prepare an email draft below</strong></p>
+</div>
 <form id="inquiry">
 <label>Service<select id="service"><option>Enterprise B2B matching</option><option>Subscription pilot</option><option>API licensing</option><option>White-label production</option><option>Quality verification</option><option>Termbase data licensing</option></select></label>
 <label>Volume<input id="volume" placeholder="Example: 40 videos per month, or 200k API checks"></label>
@@ -103,4 +108,11 @@ prepareQuoteDraft('LocRank inquiry: '+s,body);});
 <p><a href="/reports/taiwan-chinese-translation-tools-2026/?utm_source=internal&amp;utm_medium=comparison-block">Read the measured comparison report</a> · <a href="/en/checker/?utm_source=internal&amp;utm_medium=comparison-block">Run the free Taiwan wording check</a> · <a href="/pricing/?utm_source=internal&amp;utm_medium=comparison-block">See Verify and enterprise pricing</a></p>
 </section>
 <section data-lr-batch100="1" style="max-width:880px;margin:32px auto;padding:20px;border:1px solid #d7e3e3;border-radius:14px;font-family:system-ui,sans-serif"><h2>下一步：免費檢查、即時估價、付費試單</h2><p>先用免費工具確認台灣用詞品質，再依字數與交期取得估價；範圍確認後可用 US$30 試單驗證交付品質。</p><p><a href="/share/?utm_source=gsc-batch100">免費品質檢查與分享卡</a> · <a href="/checker/?utm_source=gsc-batch100">台灣用詞檢查器</a> · <a href="/quote/?utm_source=gsc-batch100">即時估價</a> · <a href="/trial/?utm_source=gsc-batch100">US$30 付費試單</a></p></section><section data-demand-fusion="1" style="max-width:760px;margin:32px auto;padding:20px;border:1px solid #d7e3e0;border-radius:14px;font-family:system-ui,sans-serif;line-height:1.7"><h2 style="margin:0 0 8px;font-size:20px">企業在地化品質驗證：下一步怎麼走</h2><p style="margin:0 0 12px">Verify US$149 先驗證一批文案，試單 US$30 先看交付品質。</p><p style="margin:0"><a href="/share/?utm_source=demand-fusion">免費檢查＋分享卡</a> · <a href="/quote/?utm_source=demand-fusion">即時估價</a> · <a href="/trial/?utm_source=demand-fusion">US$30 付費試單</a> · <a href="/pricing/?utm_source=demand-fusion">企業方案</a></p></section>
+<script>
+document.querySelector('[data-quote-online]').addEventListener('click', function () {
+  if (typeof window.gtag === 'function' && new URLSearchParams(location.search).get('test') !== '1') {
+    window.gtag('event', 'quote_form_click', {form_provider: 'google_forms'});
+  }
+});
+</script>
 </body></html>

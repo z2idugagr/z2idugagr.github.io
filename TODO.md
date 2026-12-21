@@ -16,3 +16,5 @@
 - Verify scheduled recovery and collect platform-reported starts for the central HUB task.
 - Check the next central workflow run for one route, no legacy receipt and stable terminal state.
 - Record actual scheduled delivery and independent start proofs against #28. Billing holds require confirmation of restored capacity.
+
+- 2026-12-21 UTC — Verify Google Forms receipt with authorized test data before counting submissions. Reconcile paid orders separately.

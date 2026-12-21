@@ -22,6 +22,11 @@
 </section>
 <h2>Build your pilot estimate</h2>
 <p class="lead">This calculator uses the published unit prices above. It is an estimate only, not a binding quote. Send the brief and we confirm scope, deadline, and final price in writing before payment for production work. Preview the draft here, then open your email app or copy it into webmail.</p>
+<div class="online-inquiry" style="margin:1rem 0">
+<a class="btn" style="display:inline-block;background:#1245a4;color:white;padding:.85rem 1rem;border-radius:.6rem;white-space:normal;max-width:100%;height:auto" href="https://docs.google.com/forms/d/e/1FAIpQLScYyVF_c5Gff_RI0wbq-aU-gZYIBshqu8loctsuPNAahaXyGA/viewform" target="_blank" rel="noopener noreferrer" data-quote-online>Request a quote online ↗</a>
+<p>Use our bilingual Google Form for translation, localization or subtitles. No email app needed. Include your scope and deadline. Please leave out confidential material.</p>
+<p><strong>Or estimate your pilot below</strong></p>
+</div>
 <form id="pilot">
 <label>Translation words (English to Taiwan Traditional) <input id="words" type="number" min="0" value="0"></label>
 <label>Simplified Chinese review words <input id="review" type="number" min="0" value="0"></label>
@@ -86,4 +91,11 @@ document.getElementById('pilot').addEventListener('submit',function(e){e.prevent
  prepareQuoteDraft('LocRank enterprise pilot brief',body);});
 </script>
 <script src="/assets/locrank-design.js?v=3" defer></script>
+<script>
+document.querySelector('[data-quote-online]').addEventListener('click', function () {
+  if (typeof window.gtag === 'function' && new URLSearchParams(location.search).get('test') !== '1') {
+    window.gtag('event', 'quote_form_click', {form_provider: 'google_forms'});
+  }
+});
+</script>
 </body></html>
