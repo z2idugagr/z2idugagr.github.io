@@ -41,6 +41,8 @@ if(valid){
  online.href=target.href;
 }
 online.addEventListener('click',()=>{
+ if(query.get('model')==='affiliate' && typeof window.gtag==='function' && query.get('test')!=='1')
+   window.gtag('event','affiliate_form_open',{category:'google_forms'});
  document.getElementById('state').textContent='Check the Google confirmation before retrying. No confirmation? Reopen above or use email. 重試前請先查看確認頁，未成功可重新開啟或使用郵件。';
 });
 const form=document.querySelector('form');
