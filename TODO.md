@@ -24,3 +24,5 @@
 - 2026-12-21 — Verify actual receipt and source with consent. Reconcile signed agreements against settled payments only.
 
 - 2026-12-21 — Confirm real CRM receipt and Gumroad affiliate terms before outreach. Separate clicks from paid sales.
+
+- Verify signed-in Gumroad delivery and reconcile affiliate applications against private form responses before reporting totals.

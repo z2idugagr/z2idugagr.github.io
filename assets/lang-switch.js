@@ -183,7 +183,12 @@
 
   function mount() {
     document.body.appendChild(gtDiv);
-    document.body.appendChild(root);
+    var slot = document.getElementById("checker-language");
+    if (slot) {
+      root.style.cssText = "position:static;margin:12px 0";
+      panel.style.position = "static";
+      slot.appendChild(root);
+    } else document.body.appendChild(root);
   }
   if (document.body) mount();
   else document.addEventListener("DOMContentLoaded", mount);

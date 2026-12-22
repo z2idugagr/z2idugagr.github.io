@@ -43,3 +43,5 @@
 - 2026-12-21 — Add online intake via existing hosted form, email backup and bilingual sales resources.
 
 - 2026-12-21 — Bilingual opt-in checklist, affiliate application, pricing routes and failure handling.
+
+- Move checker language controls into document flow, label the HankLoc handoff and separate affiliate form opens from receipts.
