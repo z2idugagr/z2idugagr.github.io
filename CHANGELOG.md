@@ -41,3 +41,5 @@
 - 2026-12-21 — Added bilingual partner intake and manual referral handoff. No automatic payouts.
 
 - 2026-12-21 — Add online intake via existing hosted form, email backup and bilingual sales resources.
+
+- 2026-12-21 — Bilingual opt-in checklist, affiliate application, pricing routes and failure handling.

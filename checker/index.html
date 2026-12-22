@@ -151,7 +151,7 @@
   <section class="report-gate sub-box" id="subscribeBox" aria-live="polite">
     <h2>自願訂閱：每週台灣用詞小提醒</h2>
     <p>每週一封台灣用詞小提醒，加上工具更新通知。完全自願訂閱，不影響檢查結果；不訂閱也能免費看完整結果與下載修正檔。Optional subscription. It does not affect your check results.</p>
-    <form id="subscribeForm">
+    <p>Subscribe for the QA checklist / 訂閱領取 QA 清單</p><a hidden id="getKit" download href="/qa-checklist.txt">Download / 下載清單</a><form id="subscribeForm">
       <input type="email" id="subEmail" placeholder="you@example.com" autocomplete="email" />
       <label><input type="checkbox" id="subConsent" /> 我同意接收每週台灣用詞小提醒與工具更新，可隨時取消訂閱。</label>
       <button class="primary" type="submit" id="subBtn">自願訂閱</button>
@@ -438,6 +438,7 @@ function renderReport(r, mode){
   wireShare(summary.score, summary.total, "https://locrank.com/checker/", "checker");
   if (window.LocRankShareCard) LocRankShareCard.attach(document.getElementById("shareCardSlot"), { product: "checker", productName: "台灣用詞檢查工具", score: summary.score, total: summary.total, categoryCounts: summary.category_counts, severityCounts: counts, url: "https://locrank.com/checker/", displayUrl: "locrank.com/checker", lang: "zh" });
   document.getElementById("subscribeBox").style.display = "block";
+  if(typeof gtag==="function")gtag("event","free_qa_complete",{category:"wording"});
   document.getElementById("paidBox").style.display = "block";
   document.getElementById("siteAuditUpgrade").style.display = "block";
   try { report.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { report.scrollIntoView(); }
@@ -587,6 +588,11 @@ document.getElementById("subscribeForm").addEventListener("submit", function(ev)
     body: JSON.stringify({ email: email, consent: true, source: "voluntary-subscribe-checker" })
   }, 8000).then(function(resp){
     if (!resp.ok) throw new Error("lead_" + resp.status);
+    return resp.status===204 ? {} : resp.json();
+  }).then(function(data){
+    if(!data||data.error||data.ok===false||data.success===false)throw new Error("lead");
+    document.getElementById('getKit').hidden=false;
+    if(typeof gtag==="function")gtag("event","qa_email_accepted",{category:"wording"});
     msg.textContent = "訂閱完成，謝謝你。每週台灣用詞小提醒會寄到這個信箱，可隨時取消。";
     if (typeof gtag === "function") gtag("event", "subscribe_submit", { source: "voluntary-subscribe-checker" });
   }).catch(function(){

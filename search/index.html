@@ -9,7 +9,7 @@
 <body><main>
 <p><a href="/">LocRank home</a> · <a href="https://locrank.com/checker/?utm_source=search&utm_campaign=platform-v1">Free Taiwan wording check</a> · <a href="https://hankloc.com/try/?utm_source=search&utm_campaign=platform-v1">Free interactive trials</a></p>
 <h1>Search tools, guides and services</h1>
-<p class="sub">One index across LocRank (language technology, localization QA) and HankLoc (digital products, free trials, services). <span id="count">Loading index…</span> Ranking is transparent: title and heading relevance first, then description, path and category, with synonym expansion and typo tolerance. No paid placement, no invented ratings.</p>
+<p class="sub">One index across LocRank (language technology, localization QA) and HankLoc (digital products, free trials, services). <span id="count"><a href="https://locrank.com/checker/">Wording QA</a> · <a href="https://hankloc.com/try/">Subtitle QA</a></span> Ranking is transparent: title and heading relevance first, then description, path and category, with synonym expansion and typo tolerance. No paid placement, no invented ratings.</p>
 <form class="box" id="f"><input type="search" id="q" placeholder="Try: taiwan wording checker, 字幕翻譯, steam, pricing…" aria-label="Search query" autocomplete="off">
 <select id="site" aria-label="Site"><option value="">Both sites</option><option value="locrank">LocRank</option><option value="hankloc">HankLoc</option></select>
 <select id="cat" aria-label="Category"><option value="">All categories</option></select>
@@ -38,9 +38,9 @@ const ts=terms(q);let list=DOCS.filter(d=>(!$("site").value||d.site===$("site").
 $("count").textContent=`${DOCS.length} pages indexed · ${list.length} result${list.length===1?"":"s"}${q?` for “${q}”`:""}.`;render(list,q)}
 function hist(){let h=[];try{h=JSON.parse(localStorage.getItem("lr-hist")||"[]")}catch(e){}$("hist").innerHTML=h.length?`<p class="meta">Recent: ${h.map(x=>`<a href="#" data-h="${x}">${x}</a>`).join(" · ")}</p>`:"";
 document.querySelectorAll("[data-h]").forEach(a=>a.onclick=e=>{e.preventDefault();$("q").value=a.dataset.h;run()})}
-fetch("/search-index.json").then(r=>r.json()).then(j=>{DOCS=j.docs;const cats=[...new Set(DOCS.map(d=>d.cat))].sort();cats.forEach(c=>{const o=document.createElement("option");o.value=o.textContent=c;$("cat").appendChild(o)});
+Promise.race([fetch("/search-index.json"),new Promise((_,reject)=>setTimeout(reject,5000))]).then(r=>r.json()).then(j=>{DOCS=j.docs;const cats=[...new Set(DOCS.map(d=>d.cat))].sort();cats.forEach(c=>{const o=document.createElement("option");o.value=o.textContent=c;$("cat").appendChild(o)});
 ["Taiwan wording checker","字幕翻譯","Steam 台灣繁體","game localization","pricing","免費工具","white-label","converter"].forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>{$("q").value=c;run()};$("chips").appendChild(b)});
 const q=new URLSearchParams(location.search).get("q");if(q)$("q").value=q;hist();run(false)}).catch(()=>{$("count").textContent="Index failed to load. Use the checker, pricing and trial links on this page."});
 $("f").onsubmit=e=>{e.preventDefault();run()};$("q").oninput=()=>run(false);$("site").onchange=()=>run(false);$("cat").onchange=()=>run(false);
 $("share").onclick=async()=>{const u=new URL(location);u.searchParams.set("q",$("q").value);try{await navigator.clipboard.writeText(u.href);$("share").textContent="Link copied"}catch(e){prompt("Copy search link",u.href)}};
-</script></main></body></html>
+</script></main><script defer src="/conversion.js"></script></body></html>

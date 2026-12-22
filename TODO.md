@@ -22,3 +22,5 @@
 - 2026-12-21 — Verify first opted-in referral against receipt and signed terms manually.
 
 - 2026-12-21 — Verify actual receipt and source with consent. Reconcile signed agreements against settled payments only.
+
+- 2026-12-21 — Confirm real CRM receipt and Gumroad affiliate terms before outreach. Separate clicks from paid sales.
