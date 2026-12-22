@@ -186,7 +186,7 @@ html[data-theme=light] #video-services .lr-video-preview .btn.primary{color:whit
 </style><link rel="stylesheet" href="/assets/locrank-design.css?v=3">
 <script defer src="/assets/locrank-design.js?v=3"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-</head><body><a href="#check" class="btn" style="position:absolute;left:-9999px" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">Skip to free check</a>
+<style>body .lr-nav a.lr-cta{background:none;color:inherit;padding:4px;border:none;box-shadow:none}</style></head><body><a href="#check" class="btn" style="position:absolute;left:-9999px" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">Skip to free check</a>
 <header><div class="wrap"><nav aria-label="Main">
 <a class="logo" href="#top">Loc<b>Rank</b></a>
 <div class="links"><a href="#tools">Tools</a><a href="#check">Free check</a><a href="#dashboard">Quality dashboard</a><a href="#pricing">Pricing</a><a href="#inquiry">Enterprise</a><a href="/portfolio/short-video/" data-lr-video-action="video_portfolio_click" data-lr-video-source="home">Video editing</a><a href="https://locrank.com/api/">API</a></div>
@@ -202,7 +202,7 @@ html[data-theme=light] #video-services .lr-video-preview .btn.primary{color:whit
 <div class="hero feature"><div><div class="eyebrow">Taiwan Traditional Chinese · Localization QA</div>
 <h1>Launch in Taiwan with <span class="grad">language that fits.</span></h1>
 <p class="lede">Get your game, software or subtitles ready for Taiwan. Check the wording for free or ask for a human review of meaning, tone and context.</p>
-<div class="row"><a class="btn primary" href="#inquiry">Request a project quote</a><a class="btn" href="#check">Check wording for free</a><a class="btn" href="/portfolio/translation/">Localization samples</a><a class="btn" href="/portfolio/short-video/" data-lr-video-action="video_portfolio_click" data-lr-video-source="home">Video editing portfolio →</a></div></div><a class="vista" href="/portfolio/translation/"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Explore translation samples </span><img src="/horizon.svg" width="640" height="400" alt="" fetchpriority="high"><span class="tag">EN → ZH-TW</span><span class="translation"><span>Welcome to Taipei</span><b lang="zh-Hant">歡迎來到台北</b></span></a></div>
+<div class="row"><a class="btn primary" href="#check">Check wording for free</a><a class="btn" href="/pricing/#packages">See prices</a></div><div style="margin-top:16px"><a href="/portfolio/translation/">Translation samples</a> · <a href="/portfolio/short-video/" data-lr-video-action="video_portfolio_click" data-lr-video-source="home">Video portfolio</a></div></div><a class="vista" href="/portfolio/translation/"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Explore translation samples </span><img src="/horizon.svg" width="640" height="400" alt="" fetchpriority="high"><span class="tag">EN → ZH-TW</span><span class="translation"><span>Welcome to Taipei</span><b lang="zh-Hant">歡迎來到台北</b></span></a></div>
 <section id="services"><h2>What are you shipping?</h2><div class="grid">
 <article class="card"><h3>Games and Steam pages</h3><p>Adapt store descriptions, genre terms and in-game text for Taiwanese players.</p><a href="/en/steam-store-tc-pack/">See the Steam package →</a></article>
 <article class="card"><h3>Software and apps</h3><p>Review menu labels, onboarding and error messages with placeholders and space limits in mind.</p><a href="/en/traditional-chinese-localization-taiwan/">See Taiwan localization examples →</a></article>
@@ -255,10 +255,10 @@ html[data-theme=light] #video-services .lr-video-preview .btn.primary{color:whit
 <select id="catSel" aria-label="Category"><option value="all">All categories</option></select>
 <select id="sortSel" aria-label="Sort"><option value="rank">Sort: rank</option><option value="score">Sort: measured score</option><option value="name">Sort: name A to Z</option></select>
 <label><input type="checkbox" id="testedOnly"> Benchmarked only</label>
-<span class="muted" id="toolCount" aria-live="polite">Loading the index...</span>
+<span class="muted" id="toolCount" aria-live="polite">Featured tools / 精選工具</span>
 </div>
 <div class="chips" id="catChips" style="justify-content:flex-start;margin-bottom:18px"></div>
-<div class="toolgrid" id="toolGrid" aria-live="polite"><p class="muted">Loading the index...</p></div>
+<div class="toolgrid" id="toolGrid" aria-live="polite"><p class="muted"><a href="/checker/">Taiwan wording</a> · <a href="/subtitle-tools/">Subtitle tools</a> · <a href="/directory/">Directory</a></p></div>
 <p class="row" style="justify-content:center;margin-top:20px"><button class="btn" id="prevPage">Previous</button><span class="muted" id="pageInfo" aria-live="polite"></span><button class="btn" id="nextPage">Next</button><button class="btn" id="showMore">Show more</button></p><div id="compareBox" style="margin-top:26px"></div>
 <p class="muted" style="margin-top:16px">Scores: Traditional Chinese Quality Benchmark v1.0, run 2026-11-21. AI and LLM engines received one shared neutral prompt; machine translation engines received the source text directly. <a href="https://locrank.com/directory/">Open the full directory</a></p>
 </section>
@@ -347,6 +347,7 @@ function toolCard(t){
  +(t.url?'<a class="btn" href="'+esc(t.url)+'" rel="noopener">Vendor</a>':'')+'</div></article>';
 }
 function renderTools(){
+ if(!state.tools.length)return;
  const l=visibleTools();
  const pages=Math.max(1,Math.ceil(l.length/state.perPage));
  if(state.page>pages)state.page=pages;
@@ -384,9 +385,11 @@ function renderCompare(){
  $('#clearCmp').onclick=()=>{state.compare=[];renderTools()};
 }
 async function loadTools(){
- const urls=['/directory/index.json','https://locrank.com/directory/index.json'];
+ const urls=['/directory/index.json'];
  for(const u of urls){
-  try{const r=await fetch(u);if(!r.ok)continue;const d=await r.json();
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),4500);
+  try{const r=await fetch(u,{signal:controller.signal});if(!r.ok)continue;const d=await r.json();
+   if(!Array.isArray(d.tools)||!d.tools.length)continue;
    state.tools=Array.isArray(d.tools)?d.tools:[];
    (Array.isArray(d.categories)?d.categories:[]).forEach(c=>state.cats[c.id]=c.label);
    const sel=$('#catSel');
@@ -395,10 +398,10 @@ async function loadTools(){
      +Object.keys(state.cats).map(id=>'<button class="chip" data-cat="'+esc(id)+'" aria-pressed="false">'+esc(state.cats[id])+' ('+state.tools.filter(t=>t.category===id).length+')</button>').join('');
    $$('#catChips .chip').forEach(ch=>ch.onclick=()=>setCat(ch.dataset.cat));
    renderTools();return;
-  }catch(e){/* try next source */}
+  }catch(e){state.tools=[];}finally{clearTimeout(timer)}
  }
  $('#toolCount').textContent='Tool index could not be loaded.';
- $('#toolGrid').innerHTML='<p class="muted">The index did not load here. Open the <a href="https://locrank.com/directory/">full directory</a> instead.</p>';
+ $('#toolGrid').innerHTML='<p class="muted"><a href="/checker/">Wording checker</a> · <a href="/subtitle-tools/">Subtitle tools</a> · Open the <a href="https://locrank.com/directory/">full directory</a> instead.</p>';
 }
 function setCat(id){state.page=1;state.cat=id;$('#catSel').value=id;$$('#catChips .chip').forEach(ch=>ch.setAttribute('aria-pressed',String(ch.dataset.cat===id)));renderTools()}
 $('#toolQ').oninput=e=>{state.page=1;state.q=e.target.value.trim();renderTools()};
@@ -466,6 +469,7 @@ $('#run').onclick=async()=>{
   const d=await r.json().catch(()=>null);
   if(!r.ok||!d||typeof d!=='object'||(!d.summary&&!Array.isArray(d.hits)))throw new Error('bad response');
   renderCheck(d,'Live API');
+  if(t.trim())document.dispatchEvent(new CustomEvent('qa-complete',{detail:'wording'}));
  }catch(e){renderCheck(localCheck(t,'API unreachable, local sample only'),'Local sample fallback')}
 };
 

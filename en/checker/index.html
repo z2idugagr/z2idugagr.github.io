@@ -151,7 +151,7 @@
   <section class="report-gate sub-box" id="subscribeBox" aria-live="polite">
     <h2>Optional subscription: weekly Taiwan wording tips</h2>
     <p>One weekly Taiwan wording tip plus tool update notices. Fully optional. Subscribing does not affect your check results, and you can see full results and download the corrected file for free without subscribing.</p>
-    <form id="subscribeForm">
+    <p>Subscribe for the QA checklist / 訂閱領取 QA 清單</p><a hidden id="getKit" download href="/qa-checklist.txt">Download / 下載清單</a><form id="subscribeForm">
       <input type="email" id="subEmail" placeholder="you@example.com" autocomplete="email" />
       <label><input type="checkbox" id="subConsent" /> I agree to receive weekly Taiwan wording tips and tool updates. I can unsubscribe at any time.</label>
       <button class="primary" type="submit" id="subBtn">Subscribe (optional)</button>
@@ -437,6 +437,7 @@ function renderReport(r, mode){
   wireShare(summary.score, summary.total, "https://locrank.com/en/checker/", "checker");
   if (window.LocRankShareCard) LocRankShareCard.attach(document.getElementById("shareCardSlot"), { product: "checker", productName: "Taiwan Wording Checker", score: summary.score, total: summary.total, categoryCounts: summary.category_counts, severityCounts: counts, url: "https://locrank.com/en/checker/", displayUrl: "locrank.com/en/checker", lang: "en" });
   document.getElementById("subscribeBox").style.display = "block";
+  if(typeof gtag==="function")gtag("event","free_qa_complete",{category:"wording"});
   document.getElementById("paidBox").style.display = "block";
   document.getElementById("siteAuditUpgrade").style.display = "block";
   try { report.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { report.scrollIntoView(); }
@@ -586,6 +587,11 @@ document.getElementById("subscribeForm").addEventListener("submit", function(ev)
     body: JSON.stringify({ email: email, consent: true, source: "voluntary-subscribe-checker-en" })
   }, 8000).then(function(resp){
     if (!resp.ok) throw new Error("lead_" + resp.status);
+    return resp.status===204 ? {} : resp.json();
+  }).then(function(data){
+    if(!data||data.error||data.ok===false||data.success===false)throw new Error("lead");
+    document.getElementById('getKit').hidden=false;
+    if(typeof gtag==="function")gtag("event","qa_email_accepted",{category:"wording"});
     msg.textContent = "Subscribed, thank you. Weekly Taiwan wording tips will go to this inbox. Unsubscribe any time.";
     if (typeof gtag === "function") gtag("event", "subscribe_submit", { source: "voluntary-subscribe-checker-en" });
   }).catch(function(){

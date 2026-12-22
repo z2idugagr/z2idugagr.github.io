@@ -17,8 +17,12 @@ ready(function(){
       +'<span class="lr-links"><a href="/checker/">Free check</a><a href="/directory/">Tools</a><a href="/quality-score/">Quality Score</a><a href="/pricing/">Pricing</a><a href="/marketplace/">Marketplace</a><a href="/b2b/">Enterprise</a><a href="/api/">API</a><a href="https://hankloc.com/?utm_source=locrank&utm_medium=referral&utm_campaign=nav">HankLoc services</a></span>'
       +'<span class="lr-spacer"></span>'
       +'<button type="button" class="lr-theme-btn" aria-label="Toggle dark or light theme">Theme</button>'
-      +'<button type="button" class="lr-support-btn">AI support</button>'
+      +'<button type="button" class="lr-support-btn">Project help</button>'
       +'<a class="lr-cta" href="/trial/">Trial US$30</a>';
+    if(location.pathname==="/"){
+      const trial=nav.querySelector(".lr-cta");
+      if(trial){trial.href="/pricing/#packages";trial.textContent="Pricing";}
+    }
     var menu=document.createElement("button");
     menu.type="button";
     menu.className="lr-menu";
@@ -88,3 +92,6 @@ ready(function(){
   }
 });
 })();
+
+;(()=>{if(window.top!==window.self||document.querySelector('script[src="/conversion.js"]'))return;
+ const s=document.createElement('script');s.src='/conversion.js';document.head.append(s);})();

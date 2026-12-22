@@ -1,0 +1,15 @@
+LOCRANK × HANKLOC   /   DELIVERY QA   /   01
+Taiwan localization and subtitles · 台灣在地化與字幕交付清單
+
+[ ] Match tone, audience and platform. 確認受眾、語氣與平台。
+[ ] Verify names and glossary terms in context. 核對人名、品牌及術語。
+[ ] Review Taiwan usage, punctuation, money and dates. 核對台灣用語、標點、幣別與日期。
+[ ] Preserve placeholders, tags and line breaks. 保留變數、標籤與換行。
+[ ] Compare source and target for missing lines. 對照原文，檢查漏譯。
+[ ] Check overlaps, duration and reading speed. 檢查重疊、時長及閱讀速度。
+[ ] Review simultaneous dialogue before trimming. 調整前確認是否為同步對白。
+[ ] Play the beginning, middle and ending with sound. 有聲抽看片頭、中段及片尾。
+[ ] Verify safe areas and line breaks on mobile. 實機確認安全區域及換行。
+[ ] Reopen the delivered file and archive the source. 重開交付檔並備存原檔。
+
+https://hankloc.com/try/  •  https://locrank.com/pricing/
