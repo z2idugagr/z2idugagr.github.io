@@ -47,3 +47,5 @@
 - Move checker language controls into document flow, label the HankLoc handoff and separate affiliate form opens from receipts.
 
 - Clarify service and product scope, add affiliate review and resource links, and supply WebPage markup where absent.
+
+- Link directly to Gumroad affiliate requests. Keep project referrals separate.
