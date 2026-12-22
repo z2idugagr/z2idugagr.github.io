@@ -21,7 +21,7 @@ kit.innerHTML='<strong>'+title+'</strong><p>'+t('Taiwan wording and subtitle del
  '<label><input type="checkbox" required style="width:18px;height:18px;vertical-align:middle"> '+t('I agree to email updates from LocRank and HankLoc. Unsubscribe anytime.','我同意接收 LocRank 與 HankLoc 郵件，可隨時取消訂閱。')+'</label>'+
  '<button type="submit" style="cursor:pointer;border:0;border-radius:9px;padding:12px;color:#092435;background:#8eead6;font:bold 16px system-ui;white-space:normal">'+t('Subscribe & download','訂閱並下載')+'</button></form>'+
  '<div role="status" aria-live="polite"></div><a hidden download="QA-checklist.txt" href="/qa-checklist.txt">'+t('Download checklist','下載品管清單')+'</a>'+
- '<div style="margin-top:12px"><a href="'+host+'/pricing/#packages">'+t('Service prices','服務價格')+'</a> · <a href="'+host+'/affiliate/">'+t('Affiliates · 30%','聯盟申請 · 30%')+'</a> · <a href="/privacy/">'+t('Privacy','隱私')+'</a></div>';
+ '<div style="margin-top:12px"><a href="'+host+'/pricing/#packages">'+t('Service prices','服務價格')+'</a> · <a href="'+host+'/affiliate/">'+t('Affiliates · 30%','聯盟申請 · 30%')+'</a> · <a href="mailto:hello@hankloc.com">'+t('Contact','聯絡')+'</a> · <a href="/privacy/">'+t('Privacy','隱私')+'</a></div>';
 kit.querySelectorAll('a').forEach(a=>a.style.color='#9bf2de');
 kit.querySelector('p').style.color='#e0efff';
 const footer=document.querySelector('footer');
