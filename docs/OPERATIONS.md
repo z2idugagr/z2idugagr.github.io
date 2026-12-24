@@ -13,3 +13,9 @@ Record failing URLs and last good SHA. Use a recovery branch from latest main, r
 
 ## 2026-12-21 · Conversion QA
 Use free_qa_complete for completed checks (exclude samples and staff), qa_email_accepted for acknowledged list requests only, affiliate_apply_click for affiliate CTA clicks, order_click for order-link intent. Keep existing paid_product_click on tagged product pages. Never sum click events as orders. Verify actual rows in the lead store and paid receipts in Gumroad, PayPal or Wise. Missing analytics is unknown. Do not send names, addresses, text or referral IDs into analytics. CRM source suffix -checklist. QA checklist opens on successful response; no delivery email implied. Verify actual affiliate product eligibility, 30% rate, 30-day window and payouts in seller account before approving applications.
+
+### Service quote handoff
+- /quote/?service=trial, white, verify, localize, translate, toen, subtitle or review. Quote fields stay in memory. Only the service key is prefilled in Google Forms. Copy the summary into the source-note field. A draft ID is not a receipt.
+- GA4 landing page and session source/medium measure entry. quote_draft_ready and quote_form_click are intent only. Reconcile a submitted response by its LR reference before qualification. Preserve unknown sources. Never push brief text, IDs or revenue to client analytics.
+- DOT verifies the source, lead and scope. Review the private cost floor before a formal offer. Muse records file access, rights, specifications, timezone, changes, QC and approval by version. Finance reconciles transactions and refunds separately. Never commit order data.
+- Run python scripts/revenue_test.py with Playwright installed and optional WK and CHROME_PATH browser paths. Network intercepted. Roll back by reverting the merged PR via a recovery branch. No data migration.

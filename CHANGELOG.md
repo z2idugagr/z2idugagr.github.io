@@ -49,3 +49,5 @@
 - Clarify service and product scope, add affiliate review and resource links, and supply WebPage markup where absent.
 
 - Link directly to Gumroad affiliate requests. Keep project referrals separate.
+
+- Draft service briefs on the existing estimator. Validate quantities and flag packages outside the standard scope.
