@@ -43,12 +43,13 @@ form.addEventListener('submit',async event=>{
   });
   if(!response.ok)throw Error();
   const data=await response.json();
-  if(!data || data.error || data.stored===false || data.saved===false ||
-     (data.ok!==true && data.success!==true) || data.ok===false || data.success===false)throw Error();
+  const created=response.status===201 && data?.status==="registered" && data.duplicate===false;
+  const existing=response.status===200 && data?.status==="already_registered" && data.duplicate===true;
+  if((!created && !existing) || data.error || data.stored===false || data.saved===false || data.ok===false || data.success===false)throw Error();
   form.reset();form.hidden=true;form.style.display='none';
   msg.textContent=t('Request accepted. Download below.','已受理，請點下方下載。');
   kit.querySelector('[download]').hidden=false;
-  if(data.duplicate!==true)log('qa_email_accepted',source);
+  if(created)log('qa_email_accepted',source);
  }catch{
   kit.querySelector('[download]').hidden=false;
   button.disabled=false;msg.textContent=t('Subscription unconfirmed. Download below or retry later.','無法確認訂閱。可直接下載清單，稍後再試。');
