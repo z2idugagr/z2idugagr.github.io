@@ -32,3 +32,4 @@
 - Reconcile the first approved referral against a seller transaction. Application clicks are not sales.
 
 - Verify receipt with an approved test submission, check GA4 and confirm the private handoff before release.
+Verify the deployed lead response contract, CRM sync and email delivery independently before treating acknowledgements as confirmed subscribers.
