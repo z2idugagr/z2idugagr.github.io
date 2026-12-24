@@ -42,14 +42,16 @@ form.addEventListener('submit',async event=>{
    body:JSON.stringify({email,consent:true,source:location.hostname.endsWith('hankloc.com')?'hankloc-'+source+'-checklist':'locrank-'+source+'-checklist'})
   });
   if(!response.ok)throw Error();
-  const data=response.status===204?{}:await response.json();
-  if(!data||data.ok===false||data.success===false||data.error)throw Error();
+  const data=await response.json();
+  if(!data || data.error || data.stored===false || data.saved===false ||
+     (data.ok!==true && data.success!==true) || data.ok===false || data.success===false)throw Error();
   form.reset();form.hidden=true;form.style.display='none';
   msg.textContent=t('Request accepted. Download below.','已受理，請點下方下載。');
   kit.querySelector('[download]').hidden=false;
-  log('qa_email_accepted',source);
+  if(data.duplicate!==true)log('qa_email_accepted',source);
  }catch{
-  button.disabled=false;msg.textContent=t('Could not confirm. Try again later. Free QA remains available.','無法確認，稍後可重試。仍可免費檢查。');
+  kit.querySelector('[download]').hidden=false;
+  button.disabled=false;msg.textContent=t('Subscription unconfirmed. Download below or retry later.','無法確認訂閱。可直接下載清單，稍後再試。');
  }finally{clearTimeout(timer);}
 });
 document.addEventListener('qa-complete',e=>{

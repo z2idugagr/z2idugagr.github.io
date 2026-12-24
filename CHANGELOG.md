@@ -51,3 +51,4 @@
 - Link directly to Gumroad affiliate requests. Keep project referrals separate.
 
 - Draft service briefs on the existing estimator. Validate quantities and flag packages outside the standard scope.
+2026-12-25 · Require explicit QA signup acknowledgement. Keep download available on failure and exclude flagged duplicates from acceptance events.
