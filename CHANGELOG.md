@@ -1,4 +1,5 @@
 # Changes
+- Replaced page and game trial promises with budget-qualified sample limits in quotes, checkers, quiz results and search descriptions.
 ## 2026-12-21 · Buyer navigation
 - Repaired service-specific search and social metadata on 17 portfolio pages. Added direct quote, rates and separate video and translation paths to the missing-page screen.
 ## 2026-12-21 Taiwan time
