@@ -562,13 +562,14 @@ document.getElementById("sampleBtn").addEventListener("click", function(){
 (function(){
   var note = document.getElementById("dictCountNote");
   if (!note) return;
-  note.textContent = "下方為精選對照；線上檢查使用的瀏覽器本地詞表共 " + DICT.length + " 組，雲端詞庫持續擴充中。";
+  var counts = "下表精選 " + document.querySelectorAll("table.dict tbody tr").length + " 組，離線檢查 " + DICT.length + " 組。";
+  note.textContent = counts;
   fetchWithTimeout(API_BASE + "/v1/termbase/version", {}, 4000).then(function(r){
     if (!r.ok) throw new Error("ver");
     return r.json();
   }).then(function(v){
     if (v && v.counts && typeof v.counts.official === "number"){
-      note.textContent = "線上檢查詞庫版號 " + (v.version || "") + "，正式條目 " + v.counts.official + " 條（持續擴充中）；下方為精選對照靜態版。";
+      note.textContent = counts + "線上檢查詞庫版號 " + (v.version || "") + "，正式條目 " + v.counts.official + " 條。";
     }
   }).catch(function(){ /* 保持本地標示 */ });
 })();

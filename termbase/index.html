@@ -58,7 +58,7 @@
 
   <div class="card">
     <h3>Current release</h3>
-    <p><span class="big">41</span> official entries, master version v0.4 (2026-12-05), synced to the checker data on 2026-12-18 as data version 1.1-draft. Plus <strong>22 pending entries</strong> that are not yet verified: pending entries are excluded from scoring and only returned when a caller explicitly asks for them. A separate candidate queue of 39 unreviewed pairs is held internally and is not part of the termbase until reviewed.</p>
+    <p><span class="big">45</span> official cloud entries in 1.2-draft (2026-12-20). The 18 pending entries do not count toward the score. The <a href="/en/checker/">checker</a> lists offline and example counts separately.</p>
     <p class="fine">Live counts are always readable at <a class="inline" href="https://locrank-checker-api.z2idugagr.workers.dev/v1/termbase/version">GET /v1/termbase/version</a> and the official list at <a class="inline" href="https://locrank-checker-api.z2idugagr.workers.dev/v1/terms">GET /v1/terms</a>. If this page and the API ever disagree, the API response is the deployed truth.</p>
   </div>
 
@@ -70,10 +70,11 @@
     <tr><td>2026-12-05</td><td>v0.3</td><td>32</td><td>2 food terms added from QC records.</td></tr>
     <tr><td>2026-12-05</td><td>v0.4</td><td>41</td><td>9 entries promoted after review of the candidate queue.</td></tr>
     <tr><td>2026-12-18</td><td>data 1.1-draft</td><td>41 official, 22 pending</td><td>Deployed checker data regenerated from the master file. 10 official entries that were missing from the deployed data were added, and 9 duplicates were removed from the pending list.</td></tr>
+    <tr><td>2026-12-20</td><td>data 1.2-draft</td><td>45 official</td><td>Checked against the published terms list.</td></tr>
   </table>
 
   <h2>Coverage</h2>
-  <p>Official entries by area, grouped from the category field (41 total):</p>
+  <p>Historical breakdown for 1.1-draft by area, grouped from the category field (41 total):</p>
   <table>
     <tr><th>Area</th><th>Entries</th><th>Examples</th></tr>
     <tr><td>Software, IT, and online services</td><td>14</td><td>登錄 to 登入, 軟件 to 軟體, 服務器 to 伺服器, 鼠標 to 滑鼠</td></tr>
@@ -91,7 +92,7 @@
     <li><strong>Review before promotion.</strong> Candidate pairs mined from QC records sit in a pending queue. A human review promotes, rejects, or holds each candidate. Rejected and held candidates stay on record with the reason.</li>
     <li><strong>Pending never scores.</strong> Unverified entries are excluded from the health score and from default API results. Callers who opt in with <code>include_pending=1</code> get them flagged as pending.</li>
     <li><strong>Evidence in every finding.</strong> API findings cite the termbase version and the entry source, so any single correction can be traced back.</li>
-    <li><strong>Honest scale.</strong> 41 verified entries will miss real issues. No findings does not mean a text is fully correct for Taiwan. The set grows from delivery work, not from bulk importing unverified lists.</li>
+    <li><strong>Honest scale.</strong> The verified list can miss real issues. No findings does not mean a text is fully correct for Taiwan. The set grows from delivery work, not from bulk importing unverified lists.</li>
   </ul>
 
   <h2>Update cadence</h2>
