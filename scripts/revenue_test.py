@@ -23,7 +23,7 @@ with sync_playwright() as w:
    p.wait_for_selector('#qty')
    assert p.input_value('#service')==key
    print('PASS',width,path)
-  for key,n,value in [('translate',1000,'80.00'),('localize',1,'40.00'),('toen',1,'30.00'),('subtitle',6,'36.00'),('review',1,'20.00'),('trial',1,'30.00'),('white',12,'660.00'),('white',13,'Manual'),('verify',2,'Manual'),('verify',0,'positive'),('verify',1,'149.00')]:
+  for key,n,value in [('translate',1000,'80.00'),('localize',1,'40.00'),('toen',1,'30.00'),('subtitle',6,'36.00'),('review',1,'20.00'),('trial',1,'30.00'),('white',12,'1320.00'),('white',13,'Manual'),('verify',2,'Manual'),('verify',0,'positive'),('verify',1,'149.00')]:
    p.select_option('#service',key);p.fill('#qty',str(n));assert value in p.inner_text('#usd'),(key,p.inner_text('#usd'))
   p.check('#rush');assert 'Manual' in p.inner_text('#usd');p.uncheck('#rush')
   p.evaluate('window.ev=[];window.gtag=(...a)=>ev.push(a)')
