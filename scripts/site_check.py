@@ -114,7 +114,17 @@ if loc:
     assert "/v1/lead" not in (root / "b2b/index.html").read_text()
     for path, slug in [("en", "srt-bilingual-subtitle-template-pack"), ("resume-en", "bilingual-resume-template-pack")]:
         assert "https://zidug.gumroad.com/l/" + slug in (root / path / "index.html").read_text()
-    assert "mailto:hello@hankloc.com?subject=Free%20Steam" in (root/"en/steam-store-tc-pack/index.html").read_text()
+    # Check customer-facing copy, including social metadata, FAQs and the search index.
+    import re
+    obsolete = re.compile(
+        r"先把\s+常見|免費(?:試[譯審])?一頁|一頁免費|第一頁.{0,6}免費|免費試譯\s*500|"
+        r"free (?:one|first)[ -]page|first page (?:is )?free|trial page costs nothing|"
+        r"free 500[- ]word|Erste Seite kostenlos|Primera página de prueba gratuita|"
+        r"Première page d.essai gratuite|最初の1ページは無料|첫 1페이지는 무료", re.I)
+    for source in [*root.rglob("*.html"), root / "search-index.json", root / "llms.txt"]:
+        if obsolete.search(source.read_text(encoding="utf-8")):
+            errors.append(f"Obsolete sample offer or CTA spacing in {source.relative_to(root)}")
+    assert "mailto:hello@hankloc.com?subject=Steam%20localization%20inquiry" in (root/"en/steam-store-tc-pack/index.html").read_text()
 else:
     for path in ["try", "zh-tw/try"]:
         assert "/subtitle-qa.js" in (root/path/"index.html").read_text()
