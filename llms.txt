@@ -1,6 +1,6 @@
 # Hank Chen — Taiwan Traditional Chinese Localization
 
-> Hank Chen is a Taiwan-based localizer who converts English and Simplified Chinese content into Traditional Chinese as actually used in Taiwan — not character conversion, but Taiwan wording, tone, and usage. Services: website and app localization, marketing copy, bilingual subtitles (SRT), and Simplified-to-Taiwan review. First page free trial.
+> Hank Chen is a Taiwan-based localizer who converts English and Simplified Chinese content into Traditional Chinese as actually used in Taiwan — not character conversion, but Taiwan wording, tone, and usage. Services: website and app localization, marketing copy, bilingual subtitles (SRT), and Simplified-to-Taiwan review. Limited samples subject to approval.
 
 ## Tools
 - [Taiwan Wording Checker (free)](https://locrank.com/en/checker/?utm_source=llms-txt&utm_medium=ai-discovery&utm_campaign=checker): Free online checker, no login and no email required (20 checks/day), that flags Mainland-China wording and Simplified-conversion pitfalls in Traditional Chinese copy and gives the Taiwan-correct term for each hit. The official termbase currently has 45 verified term pairs.
@@ -21,16 +21,16 @@
 - [Subtitle tools](https://locrank.com/subtitle-tools/): Free in-browser SRT/VTT converter, timeline shift and cue health check; files are never uploaded.
 - [Termbase release notes](https://locrank.com/termbase/): Version history and exact official/pending term counts.
 - [LocRank Quality Score](https://locrank.com/quality-score/): Published scoring formula and methodology for checker reports. Pending terms never count toward the score.
-- [AI translation health check](https://locrank.com/ai-check/): Paste AI-translated Traditional Chinese copy for an in-browser Taiwan wording check before publishing; text is not uploaded, and a free first-page human review can follow.
+- [AI translation health check](https://locrank.com/ai-check/): Paste AI-translated Traditional Chinese copy for an in-browser Taiwan wording check before publishing; text is not uploaded, and a limited sample subject to approval can follow.
 
 ## Services
 - [Portfolio](https://locrank.com/portfolio/): 13 service lines with work samples, published price anchors and evidence, including translation, localization review, subtitles, video, design, SEO and termbase work. Demo and own-property work is labelled as such.
 - [Inventory ordering demo](https://locrank.com/inventory-demo/): Interactive demo prototype (sample data) of an enterprise ordering and inventory system with product ordering, order management, multi-warehouse stock and shipping calculation.
 - [English services, rates and FAQ](https://locrank.com/en/): English to Taiwan Traditional Chinese localization for brands, SaaS, and indie games.
 - [Simplified Chinese to Taiwan review](https://locrank.com/simplified-to-taiwan-review/): Review service that rewrites Simplified-converted text into natural Taiwan usage.
-- [English to Taiwan localization](https://locrank.com/english-to-taiwan-localization/): Websites, product pages, marketing copy and IT/API/UI strings localized into Taiwan Traditional Chinese, from US$0.08 per English word (minimum US$40), with a free first-page trial.
-- [Subtitle translation](https://locrank.com/subtitle/): English to Taiwan Traditional Chinese SRT subtitles (and reverse), timing aligned to speech, free 30-second sample first.
-- [Quote calculator](https://locrank.com/quote/): Instant estimate and free first-page trial request.
+- [English to Taiwan localization](https://locrank.com/english-to-taiwan-localization/): Websites, product pages, marketing copy and IT/API/UI strings localized into Taiwan Traditional Chinese, from US$0.08 per English word (minimum US$40), with a limited sample.
+- [Subtitle translation](https://locrank.com/subtitle/): English to Taiwan Traditional Chinese SRT subtitles (and reverse), timing aligned to speech, limited samples subject to approval first.
+- [Quote calculator](https://locrank.com/quote/): Instant estimate and limited sample request.
 - [Paid trial](https://locrank.com/trial/): US$30 paid trial edit or translation to start small before a larger order.
 - [Pricing](https://locrank.com/pricing/): Current service and product pricing, including the US$149 Verify human review tier.
 - [Verify sample report](https://locrank.com/verify-sample/): Full sample of the US$149 Verify Tier 1 human review: an eight-section report with risk level, quoted findings with severity, corrected text, method, limits and a Pass or Fail statement for one document or text set.
@@ -45,7 +45,7 @@
 - [Enterprise localization pilot](https://locrank.com/enterprise-pilot/): Fixed-price entry for game, app, ecommerce and media teams entering Taiwan and Asia: US$30 paid trial, US$149 Verify human review, then pilot production at published unit prices (translation US$0.08/source word, Simplified review US$0.04/word, subtitles US$6/minute), with scope and price confirmed in writing before larger payment.
 
 ## Resources
-- [FAQ](https://locrank.com/faq/): Rates, turnaround, free first-page trial and why Simplified conversion still needs Taiwan review.
+- [FAQ](https://locrank.com/faq/): Rates, turnaround, limited sample and why Simplified conversion still needs Taiwan review.
 - [Blog: Taiwan localization notes](https://locrank.com/blog/): Traditional Chinese articles on brand, game, e-commerce and subtitle localization for the Taiwan market, with pre-launch wording checklists.
 - [Free Taiwan wording cheat sheet](https://locrank.com/free/): Free sample of the Taiwan terminology checklist; the full version is on Gumroad.
 - [Taiwan wording glossary](https://locrank.com/glossary/): Term-by-term pages explaining Mainland terms and the Taiwan wording to use instead.
@@ -64,8 +64,8 @@
 - [Steam localization ROI calculator](https://locrank.com/en/steam-roi-calculator/): Free planning calculator that applies a published localized-vs-English-only wishlist benchmark to your own weekly wishlists, price and conversion assumption; a scenario, not a sales guarantee.
 - [How to localize your game for the Taiwan market (guide)](https://locrank.com/en/localize-game-taiwan-market/): Store page first, then in-game text, Taiwan wording fixes and Steamworks setup (tchinese vs schinese), with published costs and a pre-launch checklist.
 - [Taiwan vs Hong Kong Traditional Chinese (guide)](https://locrank.com/en/taiwan-vs-hong-kong-traditional-chinese/): Vocabulary, character-form and written-Cantonese differences between zh-TW and zh-HK, why platforms default to Taiwan wording, and when one version is enough versus adding a Hong Kong review pass (US$0.04/character).
-- [zh-TW localization with a native Taiwan reviewer (guide)](https://locrank.com/en/zh-tw-native-taiwan-reviewer/): What a native Taiwan reviewer checks beyond proofreading and machine checks, review versus re-localization pricing (review US$0.04/character, localization US$0.08/word), and a free first-page trial review.
-- [Game localization service (Traditional Chinese, Taiwan)](https://locrank.com/game-localization/): English game story text, UI strings with placeholders and length limits preserved, and Steam/store copy localized for Taiwan players at US$0.08/word with a free 500-word trial.
+- [zh-TW localization with a native Taiwan reviewer (guide)](https://locrank.com/en/zh-tw-native-taiwan-reviewer/): What a native Taiwan reviewer checks beyond proofreading and machine checks, review versus re-localization pricing (review US$0.04/character, localization US$0.08/word), and a limited sample.
+- [Game localization service (Traditional Chinese, Taiwan)](https://locrank.com/game-localization/): English game story text, UI strings with placeholders and length limits preserved, and Steam/store copy localized for Taiwan players at US$0.08/word , subject to an agreed scope.
 - [O. Henry short stories in Taiwan Traditional Chinese](https://locrank.com/ebooks/): Three translated O. Henry short stories (The Gift of the Magi, The Ransom of Red Chief, The Last Leaf) as PDF ebooks in Taiwan wording, US$5 each via Gumroad.
 - [Airbnb welcome book template](https://locrank.com/airbnb-welcome-book/): 12-page printable guest guidebook template (US$9.99 PDF) with fill-in blanks for wifi, check-in, house rules and local favorites.
 - [All links](https://locrank.com/links/): Portfolio, Fiverr, social profiles and ebook links for Hank Chen, English to Taiwan Traditional Chinese translator.

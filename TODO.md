@@ -1,4 +1,5 @@
 # Next session
+- Recheck published terms against the release and local lists at each dictionary update.
 - Have the shared inquiry form owner align its legacy offer with the limited sample policy and verify the public form.
 - Check missing URL reports for links worth restoring. Compare 28-day search clicks and verified orders after release.
 - P0 Check availability, form behavior and recent releases before expansion.
